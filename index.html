@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gameday Art Frame</title>
+<meta name="claude:search" content="A full-screen TV art display: a rotating set of old winter landscape paintings inside an ornate gilded frame, with a small brass plaque at the bottom naming the next NFL game and its kickoff time. Open it on a television, press OK or click to fill the screen and start jazz Christmas music; snow falls, chimneys smoke and windows flicker with firelight; the twenty paintings change every few minutes and the arrow keys change the painting or the carol. It looks like a framed oil painting hanging on the wall, similar to a frame TV art mode or ambient screensaver with a sports ticker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one 16:9 stage; gilded frame rails on all four sides, painting in the window, brass plaque centred on the bottom rail. Single visual world, no light theme. */
+  color-scheme: dark;
+  --gold-hi:#f8ebbd; --gold:#d3b872; --gold-mid:#b0904a; --gold-lo:#7d6027; --gold-deep:#3f2f10;
+  --plaque:#281e15; --ink:#f1e5c0; --wall:#000;
+  --display:"Cinzel","Trajan Pro","Times New Roman",serif;
+  --u:min(1vw,1.7778vh);          /* one hundredth of the stage width */
+  --f:calc(var(--u)*5.2);          /* frame thickness */
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;background:var(--wall);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:var(--display);color:var(--ink)}
+body.idle{cursor:none}
+.stage{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*56.25);overflow:hidden;background:#15110a;flex:none}
+
+/* painting */
+.art{position:absolute;inset:var(--f);background:#b9b6c2;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 3s ease}
+.art img.on{opacity:1}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.4s ease}
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 calc(var(--u)*.55) calc(var(--u)*.9) rgba(20,12,0,.55),inset calc(var(--u)*.35) 0 calc(var(--u)*.7) rgba(20,12,0,.38),inset calc(var(--u)*-.2) 0 calc(var(--u)*.5) rgba(20,12,0,.22),inset 0 calc(var(--u)*-.15) calc(var(--u)*.4) rgba(20,12,0,.2)}
+
+/* frame rails: each is a mitred strip whose gradient runs from the outer edge (0%) to the inner lip (100%) */
+.rail{position:absolute;--dir:to bottom;
+  background:linear-gradient(var(--dir),
+    var(--gold-deep) 0,var(--gold-lo) 2.5%,var(--gold) 5%,var(--gold) 29%,
+    var(--gold-lo) 30.5%,var(--gold-hi) 33.5%,var(--gold) 37%,
+    #e6d08f 44%,var(--gold) 56%,var(--gold-mid) 68%,#96772f 74%,
+    var(--gold-hi) 77%,var(--gold) 80%,var(--gold-mid) 95%,var(--gold-deep) 98.5%,#1c1406 100%)}
+.rail.t{left:0;right:0;top:0;height:var(--f);--dir:to bottom;clip-path:polygon(0 0,100% 0,calc(100% - var(--f)) 100%,var(--f) 100%);filter:brightness(1.07)}
+.rail.b{left:0;right:0;bottom:0;height:var(--f);--dir:to top;clip-path:polygon(var(--f) 0,calc(100% - var(--f)) 0,100% 100%,0 100%);filter:brightness(.86)}
+.rail.l{left:0;top:0;bottom:0;width:var(--f);--dir:to right;clip-path:polygon(0 0,100% var(--f),100% calc(100% - var(--f)),0 100%);filter:brightness(1)}
+.rail.r{right:0;top:0;bottom:0;width:var(--f);--dir:to left;clip-path:polygon(0 var(--f),100% 0,100% 100%,0 calc(100% - var(--f)));filter:brightness(.92)}
+.rail i{position:absolute;display:block}
+/* outer scrollwork band (5% to 29% of the rail) */
+.orn{background-size:calc(var(--f)*.8) calc(var(--f)*.24);background-repeat:repeat-x;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 24'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='1.5'%3E%3Cg stroke='%233b2a08' opacity='.55' transform='translate(.9 .9)'%3E%3Cpath d='M0 12C10 2 30 2 40 12S70 22 80 12'/%3E%3Cpath d='M20 4.6c4 1 6 5 3 8c-2 2-5 1-5-1.5c0-1.6 2-2.2 3-1'/%3E%3Cpath d='M60 19.4c4-1 6-5 3-8c-2-2-5-1-5 1.5c0 1.6 2 2.2 3 1'/%3E%3Cpath fill='%233b2a08' d='M31 10q4-6 9-4q-3 5-9 4zM71 14q4 6 8.5 4q-3-5-8.5-4zM4 14q3 5 8 4q-3-4-8-4zM44 10q3-5 8-4q-3 4-8 4z'/%3E%3C/g%3E%3Cg stroke='%23fff6cf' opacity='.8'%3E%3Cpath d='M0 12C10 2 30 2 40 12S70 22 80 12'/%3E%3Cpath d='M20 4.6c4 1 6 5 3 8c-2 2-5 1-5-1.5c0-1.6 2-2.2 3-1'/%3E%3Cpath d='M60 19.4c4-1 6-5 3-8c-2-2-5-1-5 1.5c0 1.6 2 2.2 3 1'/%3E%3Cpath fill='%23fff6cf' d='M31 10q4-6 9-4q-3 5-9 4zM71 14q4 6 8.5 4q-3-5-8.5-4zM4 14q3 5 8 4q-3-4-8-4zM44 10q3-5 8-4q-3 4-8 4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.rail.t .orn{left:0;right:0;top:5%;height:24%}
+.rail.b .orn{left:0;right:0;bottom:5%;height:24%}
+.rail.l .orn,.rail.r .orn{top:0;bottom:0;width:24%;background-size:calc(var(--f)*.24) calc(var(--f)*.8);background-repeat:repeat-y;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 80'%3E%3Cg transform='translate(24 0) rotate(90)' fill='none' stroke-linecap='round' stroke-width='1.5'%3E%3Cg stroke='%233b2a08' opacity='.55' transform='translate(.9 -.9)'%3E%3Cpath d='M0 12C10 2 30 2 40 12S70 22 80 12'/%3E%3Cpath d='M20 4.6c4 1 6 5 3 8c-2 2-5 1-5-1.5c0-1.6 2-2.2 3-1'/%3E%3Cpath d='M60 19.4c4-1 6-5 3-8c-2-2-5-1-5 1.5c0 1.6 2 2.2 3 1'/%3E%3Cpath fill='%233b2a08' d='M31 10q4-6 9-4q-3 5-9 4zM71 14q4 6 8.5 4q-3-5-8.5-4zM4 14q3 5 8 4q-3-4-8-4zM44 10q3-5 8-4q-3 4-8 4z'/%3E%3C/g%3E%3Cg stroke='%23fff6cf' opacity='.8'%3E%3Cpath d='M0 12C10 2 30 2 40 12S70 22 80 12'/%3E%3Cpath d='M20 4.6c4 1 6 5 3 8c-2 2-5 1-5-1.5c0-1.6 2-2.2 3-1'/%3E%3Cpath d='M60 19.4c4-1 6-5 3-8c-2-2-5-1-5 1.5c0 1.6 2 2.2 3 1'/%3E%3Cpath fill='%23fff6cf' d='M31 10q4-6 9-4q-3 5-9 4zM71 14q4 6 8.5 4q-3-5-8.5-4zM4 14q3 5 8 4q-3-4-8-4zM44 10q3-5 8-4q-3 4-8 4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.rail.l .orn{left:5%}
+.rail.r .orn{right:5%}
+/* inner bead row (81% to 94% of the rail) */
+.beads{background-image:radial-gradient(circle at 36% 34%,#fff7d6 0,#f0dc9c 16%,var(--gold) 40%,var(--gold-lo) 62%,rgba(63,47,16,.85) 70%,transparent 73%);
+  background-size:calc(var(--f)*.13) calc(var(--f)*.13)}
+.rail.t .beads{left:0;right:0;top:81%;height:13%;background-repeat:repeat-x}
+.rail.b .beads{left:0;right:0;bottom:81%;height:13%;background-repeat:repeat-x}
+.rail.l .beads{top:0;bottom:0;left:81%;width:13%;background-repeat:repeat-y}
+.rail.r .beads{top:0;bottom:0;right:81%;width:13%;background-repeat:repeat-y}
+/* soft room light across the whole frame, and a thin shadow line on each mitre */
+.sheen{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(45deg,transparent calc(50% - var(--u)*.05),rgba(40,28,6,.35) 50%,transparent calc(50% + var(--u)*.05)) 0 100%/var(--f) var(--f) no-repeat,
+    linear-gradient(45deg,transparent calc(50% - var(--u)*.05),rgba(40,28,6,.35) 50%,transparent calc(50% + var(--u)*.05)) 100% 0/var(--f) var(--f) no-repeat,
+    linear-gradient(-45deg,transparent calc(50% - var(--u)*.05),rgba(40,28,6,.35) 50%,transparent calc(50% + var(--u)*.05)) 0 0/var(--f) var(--f) no-repeat,
+    linear-gradient(-45deg,transparent calc(50% - var(--u)*.05),rgba(40,28,6,.35) 50%,transparent calc(50% + var(--u)*.05)) 100% 100%/var(--f) var(--f) no-repeat,
+    radial-gradient(120% 90% at 22% 0%,rgba(255,250,225,.16),transparent 55%),
+    radial-gradient(90% 70% at 100% 100%,rgba(30,18,0,.22),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% var(--f) no-repeat,linear-gradient(#000 0 0) bottom/100% var(--f) no-repeat,linear-gradient(#000 0 0) left/var(--f) 100% no-repeat,linear-gradient(#000 0 0) right/var(--f) 100% no-repeat;
+          mask:linear-gradient(#000 0 0) top/100% var(--f) no-repeat,linear-gradient(#000 0 0) bottom/100% var(--f) no-repeat,linear-gradient(#000 0 0) left/var(--f) 100% no-repeat,linear-gradient(#000 0 0) right/var(--f) 100% no-repeat}
+
+/* brass plaque */
+.plaque{position:absolute;left:50%;bottom:calc(var(--f)*.5);transform:translate(-50%,50%);
+  min-width:calc(var(--u)*24);max-width:calc(var(--u)*56);height:calc(var(--u)*2.7);box-sizing:border-box;
+  padding:calc(var(--u)*.2);border-radius:calc(var(--u)*.14);
+  background:linear-gradient(to bottom,#f3e2a6,#b9974a 45%,#8a6a26 55%,#d8be78);
+  box-shadow:0 calc(var(--u)*.16) calc(var(--u)*.36) rgba(15,9,0,.6),0 0 0 calc(var(--u)*.05) rgba(50,35,8,.7)}
+.plaque b{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.7);height:100%;box-sizing:border-box;
+  padding:0 calc(var(--u)*2.4);border-radius:calc(var(--u)*.06);white-space:nowrap;
+  background:linear-gradient(to bottom,#33271b,var(--plaque) 55%,#1e160e);
+  box-shadow:inset 0 0 0 calc(var(--u)*.06) rgba(214,186,116,.5),inset 0 calc(var(--u)*.14) calc(var(--u)*.3) rgba(0,0,0,.6);
+  font:700 calc(var(--u)*1.18)/1 var(--display);letter-spacing:.09em;color:var(--ink);
+  text-shadow:0 calc(var(--u)*.06) calc(var(--u)*.1) rgba(0,0,0,.7);font-variant-numeric:lining-nums;transition:opacity .8s ease}
+.plaque b.swap{opacity:0}
+.plaque .dot{opacity:.7}
+.plaque .at{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;
+  border:calc(var(--u)*.08) solid currentColor;font-size:.72em;font-weight:500;letter-spacing:0;line-height:1;opacity:.9}
+.plaque .small{font-weight:500;font-size:.86em;letter-spacing:.07em}
+
+
+.ytbox{position:absolute;left:calc(var(--f) + var(--u)*1.1);bottom:calc(var(--f) + var(--u)*1.1);width:calc(var(--u)*13);height:calc(var(--u)*7.32);
+  background:#000;border:calc(var(--u)*.16) solid var(--gold-mid);box-shadow:0 calc(var(--u)*.2) calc(var(--u)*.6) rgba(10,6,0,.6)}
+.ytbox[hidden],.panel[hidden]{display:none}
+.ytbox iframe{width:100%;height:100%;display:block;border:0}
+.panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--u)*46);box-sizing:border-box;padding:calc(var(--u)*1.6);
+  display:flex;flex-direction:column;gap:calc(var(--u)*.9);background:var(--plaque);border:calc(var(--u)*.16) solid var(--gold-mid);border-radius:calc(var(--u)*.4);
+  font:500 calc(var(--u)*1.05)/1.35 Georgia,"Times New Roman",serif;color:var(--ink);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2) rgba(0,0,0,.6)}
+.panel input{font:inherit;padding:calc(var(--u)*.5) calc(var(--u)*.7);border:calc(var(--u)*.08) solid var(--gold-mid);border-radius:calc(var(--u)*.2);background:#f4ecd2;color:#1d150b}
+.panel .row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.panel button{font:inherit;padding:calc(var(--u)*.45) calc(var(--u)*1);border:calc(var(--u)*.08) solid var(--gold-mid);border-radius:calc(var(--u)*.2);background:#3a2c1c;color:var(--ink);cursor:pointer}
+.panel button[type=submit]{background:var(--gold);color:#1d150b}
+.panel input:focus-visible,.panel button:focus-visible{outline:calc(var(--u)*.2) solid var(--gold-hi);outline-offset:calc(var(--u)*.12)}
+.hint{max-width:calc(var(--u)*46);position:absolute;right:calc(var(--f) + var(--u)*1.2);bottom:calc(var(--f) + var(--u)*1.2);margin:0;
+  padding:calc(var(--u)*.5) calc(var(--u)*.9);border-radius:calc(var(--u)*.3);background:rgba(20,14,6,.72);
+  font:500 calc(var(--u)*.95)/1.3 var(--display);letter-spacing:.05em;color:var(--ink);transition:opacity 1.5s ease}
+.hint.gone{opacity:0}
+.stage:focus-visible{outline:calc(var(--u)*.2) solid var(--gold-hi);outline-offset:calc(var(--u)*-.2)}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" tabindex="0" aria-label="Framed winter painting with a plaque naming the next NFL game">
+  <div class="art" id="art">
+    <img id="imgA" class="on" src="art1.jpg" alt="Winter in the Country, oil painting by George Henry Durrie, about 1858: a snow-covered farm with a yellow house, a barn and cattle">
+    <img id="imgB" src="" alt="">
+    <canvas id="fx" aria-hidden="true"></canvas>
+  </div>
+  <div class="rail t"><i class="orn"></i><i class="beads"></i></div>
+  <div class="rail b"><i class="orn"></i><i class="beads"></i></div>
+  <div class="rail l"><i class="orn"></i><i class="beads"></i></div>
+  <div class="rail r"><i class="orn"></i><i class="beads"></i></div>
+  <div class="sheen"></div>
+  <div class="plaque" aria-live="polite"><b id="plaque"><span>NFL</span><span class="dot">·</span><span>Winter in the Country</span></b></div>
+  <div class="ytbox" id="ytbox" hidden><div id="yt"></div></div>
+  <form class="panel" id="panel" hidden>
+    <label for="ytlink">YouTube link for the music (a video or a playlist)</label>
+    <input id="ytlink" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="row"><button type="submit" id="ytsave">Save and play</button><button type="button" id="ytreset">Use the built-in pick</button><button type="button" id="ytclose">Close</button></div>
+  </form>
+  <p class="hint" id="hint">Press OK or click to start the music and fill the screen.</p>
+</main>
+<script>
+(function(){
+"use strict";
+/* Each painting: file, title, credit, and where the moving touches go (x,y in percent of the picture).
+   smoke: chimney tops ("d" = dark smoke); glow: firelit windows; sun and star: a slow pulse; snow: falling flakes. */
+var ART=[
+ {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[12.5,55],[20.5,56]]},
+ {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",snow:.5},
+ {n:19,title:"Home to Thanksgiving",by:"Currier & Ives after Durrie, 1867",snow:.7,smoke:[[94,17,"g"]],glow:[[94.5,69]]},
+ {n:7,title:"First Snow at Veneux-Nadon",by:"A. Sisley, 1878",snow:1,smoke:[[50.5,23,"g"]]},
+ {n:15,title:"The Farmer's Home, Winter",by:"Currier & Ives after Durrie, 1863",snow:.8,smoke:[[48.5,41],[64.5,25]],glow:[[62,47],[68.5,47]]},
+ {n:14,title:"Skating on the Frozen Amstel",by:"A. van Breen, 1611",snow:.5,smoke:[[32.5,30,"d"]]},
+ {n:3,title:"Winter Scene in New Haven",by:"G. H. Durrie, c. 1858",snow:.8,smoke:[[26,47.5]],glow:[[17.5,78],[31.5,78]]},
+ {n:9,title:"Murol in the Snow",by:"V. Charreton, c. 1920",snow:1,smoke:[[77.5,5]]},
+ {n:17,title:"The Farm-Yard in Winter",by:"Currier & Ives after Durrie, 1861",snow:.7,smoke:[[97.5,51]]},
+ {n:6,title:"Winter in Holland: Skating Scene",by:"A. van der Neer, 1645",snow:.4},
+ {n:2,title:"Winter in the Country",by:"G. H. Durrie, c. 1859",snow:1,smoke:[[17.5,55]]},
+ {n:16,title:"Skating Scene",by:"J. Toole, c. 1835",snow:.6,smoke:[[94,19],[47,45]]},
+ {n:10,title:"A Winter Sky",by:"G. Inness, 1866",sun:[44.5,55]},
+ {n:4,title:"New England Farm in Winter",by:"American, after 1850",snow:.9,smoke:[[97,5]],glow:[[77,51]]},
+ {n:12,title:"The Park, Winter",by:"L. Kroll, 1923",snow:1},
+ {n:20,title:"The Nativity",by:"Duccio, c. 1310",star:[48.5,19]},
+ {n:13,title:"Santa Trinit\u00e0 dei Monti in the Snow",by:"A. Giroux, c. 1827",snow:.6},
+ {n:8,title:"Woods in Winter",by:"C. W. Eaton, 1886",snow:1},
+ {n:18,title:"Returning to Fort Frontenac by Sled",by:"G. Catlin, 1847",snow:.8},
+ {n:11,title:"Winter Landscape",by:"J. Griffier, c. 1700",snow:.7}
+];
+ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;});
+/* Music: U.S. Marine Band jazz combo, Christmas Jazz Medley (2007, public domain, U.S. government recording);
+   Dee Yan-Key, Jazzy Bells (CC BY-NC-SA 4.0); Kevin MacLeod, Deck the Halls A (incompetech.com, CC BY 4.0) */
+var CAROLS=["jazz1.mp3","jazz2.mp3","jazz3.mp3"];
+var ROTATE_MIN=3;                  // minutes each painting stays up
+/* Rest of the 2026 regular season, saved from ESPN's schedule on 7 Dec 2026: [kickoff UTC, away, home, 1 if the time is not set yet] */
+var SCHED=[["2026-12-07T01:20Z","HOU","PIT",0],["2026-12-08T01:15Z","DAL","SEA",0],["2026-12-11T01:15Z","MIN","NE",0],["2026-12-13T18:00Z","ATL","CLE",0],["2026-12-13T18:00Z","CHI","MIA",0],["2026-12-13T18:00Z","DEN","NYJ",0],["2026-12-13T18:00Z","HOU","WSH",0],["2026-12-13T18:00Z","IND","PHI",0],["2026-12-13T18:00Z","KC","CIN",0],["2026-12-13T18:00Z","NO","CAR",0],["2026-12-13T18:00Z","TB","BAL",0],["2026-12-13T18:00Z","TEN","DET",0],["2026-12-13T21:05Z","LAC","LV",0],["2026-12-13T21:25Z","LAR","SF",0],["2026-12-13T21:25Z","NYG","SEA",0],["2026-12-14T01:20Z","BUF","GB",0],["2026-12-15T01:15Z","PIT","JAX",0],["2026-12-18T01:15Z","SF","LAC",0],["2026-12-19T22:00Z","SEA","PHI",0],["2026-12-20T01:20Z","CHI","BUF",0],["2026-12-20T18:00Z","ATL","WSH",0],["2026-12-20T18:00Z","BAL","PIT",0],["2026-12-20T18:00Z","CIN","CAR",0],["2026-12-20T18:00Z","CLE","NYG",0],["2026-12-20T18:00Z","IND","TEN",0],["2026-12-20T18:00Z","JAX","HOU",0],["2026-12-20T18:00Z","MIA","GB",0],["2026-12-20T18:00Z","NO","TB",0],["2026-12-20T21:05Z","NYJ","ARI",0],["2026-12-20T21:25Z","DAL","LAR",0],["2026-12-20T21:25Z","DEN","LV",0],["2026-12-21T01:20Z","DET","MIN",0],["2026-12-22T01:15Z","NE","KC",0],["2026-12-25T01:15Z","HOU","PHI",0],["2026-12-25T18:00Z","GB","CHI",0],["2026-12-25T21:30Z","BUF","DEN",0],["2026-12-26T01:15Z","LAR","SEA",0],["2026-12-27T05:00Z","CAR","PIT",1],["2026-12-27T05:00Z","CIN","IND",1],["2026-12-27T05:00Z","TB","ATL",1],["2026-12-27T05:00Z","WSH","MIN",1],["2026-12-27T18:00Z","ARI","NO",0],["2026-12-27T18:00Z","CLE","BAL",0],["2026-12-27T18:00Z","LAC","MIA",0],["2026-12-27T18:00Z","NE","NYJ",0],["2026-12-27T21:05Z","TEN","LV",0],["2026-12-27T21:25Z","SF","KC",0],["2026-12-28T01:20Z","JAX","DAL",0],["2026-12-29T01:15Z","NYG","DET",0],["2027-01-01T01:15Z","BAL","CIN",0],["2027-01-03T05:00Z","DEN","NE",1],["2027-01-03T05:00Z","KC","LAC",1],["2027-01-03T05:00Z","LAR","TB",1],["2027-01-03T05:00Z","WSH","JAX",1],["2027-01-03T18:00Z","BUF","MIA",0],["2027-01-03T18:00Z","IND","CLE",0],["2027-01-03T18:00Z","MIN","NYJ",0],["2027-01-03T18:00Z","NO","ATL",0],["2027-01-03T18:00Z","NYG","DAL",0],["2027-01-03T18:00Z","PIT","TEN",0],["2027-01-03T18:00Z","SEA","CAR",0],["2027-01-03T21:05Z","LV","ARI",0],["2027-01-03T21:25Z","DET","CHI",0],["2027-01-04T01:20Z","PHI","SF",0],["2027-01-05T01:15Z","HOU","GB",0],["2027-01-10T05:00Z","ATL","CAR",1],["2027-01-10T05:00Z","CHI","MIN",1],["2027-01-10T05:00Z","CLE","CIN",1],["2027-01-10T05:00Z","DAL","WSH",1],["2027-01-10T05:00Z","DET","GB",1],["2027-01-10T05:00Z","JAX","IND",1],["2027-01-10T05:00Z","LAC","DEN",1],["2027-01-10T05:00Z","LV","KC",1],["2027-01-10T05:00Z","MIA","NE",1],["2027-01-10T05:00Z","NYJ","BUF",1],["2027-01-10T05:00Z","PHI","NYG",1],["2027-01-10T05:00Z","PIT","BAL",1],["2027-01-10T05:00Z","SEA","LAR",1],["2027-01-10T05:00Z","SF","ARI",1],["2027-01-10T05:00Z","TB","NO",1],["2027-01-10T05:00Z","TEN","HOU",1]];
+var LIVE_URL="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
+var GAME_MS=3.4*3600*1000;
+
+var stage=document.getElementById("stage"),plaque=document.getElementById("plaque"),hint=document.getElementById("hint");
+var imgs=[document.getElementById("imgA"),document.getElementById("imgB")],front=0,artIx=0;
+var live=null,liveAt=0,queueIx=0,lastText="";
+
+function fit(){var u=Math.min(window.innerWidth,window.innerHeight*16/9)/100;if(u>0)document.documentElement.style.setProperty("--u",u+"px");}
+window.addEventListener("resize",fit);fit();
+
+
+/* moving touches, drawn on a canvas over the painting */
+var cv=document.getElementById("fx"),cx=cv.getContext("2d"),fx=ART[0],flakes=[],puffs=[],emit=0,clock0=0,still=false;
+try{still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){}
+function sprite(r,g,b){var c=document.createElement("canvas");c.width=c.height=64;var k=c.getContext("2d"),gr=k.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba("+r+","+g+","+b+",1)");gr.addColorStop(.45,"rgba("+r+","+g+","+b+",.45)");gr.addColorStop(1,"rgba("+r+","+g+","+b+",0)");k.fillStyle=gr;k.fillRect(0,0,64,64);return c;}
+var SP={l:sprite(246,246,250),g:sprite(150,150,160),d:sprite(52,48,46),w:sprite(255,186,92),s:sprite(255,120,70),t:sprite(255,244,200)};
+function sizeFx(){var w=Math.min(cv.clientWidth*(window.devicePixelRatio||1),1600)|0,h=(w*cv.clientHeight/Math.max(1,cv.clientWidth))|0;if(w>0&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;}}
+function seed(){flakes=[];var n=Math.round(110*(fx.snow||0));for(var i=0;i<n;i++)flakes.push({x:Math.random(),y:Math.random(),r:.0009+Math.random()*.0017,v:.012+Math.random()*.03,p:Math.random()*6.28,a:.45+Math.random()*.45});}
+function setFx(a,now){if(now){fx=a;puffs=[];seed();return;}cv.style.opacity=0;setTimeout(function(){fx=a;puffs=[];seed();cv.style.opacity=1;},1500);}
+function flick(t,k){return .5+.25*Math.sin(t*7.3+k*2.1)+.15*Math.sin(t*13.7+k*5.3)+.1*Math.sin(t*23.1+k);}
+function frame(ms){
+  requestAnimationFrame(frame);
+  if(ms-clock0<33)return;var dt=Math.min(.1,(ms-clock0)/1000),t=ms/1000;clock0=ms;
+  sizeFx();var W=cv.width,H=cv.height;if(!W)return;cx.clearRect(0,0,W,H);
+  /* chimney smoke */
+  emit+=dt;
+  if(fx.smoke&&emit>.22){emit=0;fx.smoke.forEach(function(e){puffs.push({x:e[0]/100,y:e[1]/100,k:e[2]||"l",age:0,life:6+Math.random()*4,vx:.004+Math.random()*.006,vy:-(.012+Math.random()*.008),r:.004+Math.random()*.003,w:Math.random()*6.28});});}
+  for(var i=puffs.length-1;i>=0;i--){var p=puffs[i];p.age+=dt;if(p.age>p.life){puffs.splice(i,1);continue;}
+    var u=p.age/p.life;p.x+=(p.vx*(.6+u)+Math.sin(t*.7+p.w)*.0012)*dt;p.y+=p.vy*(1-.45*u)*dt*(W/H);
+    var r=(p.r+u*.022)*W,al=(p.k==="l"?.5:.42)*Math.sin(Math.min(1,u*4)*1.5708)*(1-u);
+    cx.globalAlpha=al;cx.drawImage(SP[p.k],p.x*W-r,p.y*H-r,r*2,r*2);}
+  /* firelight in windows, low sun, star */
+  cx.globalCompositeOperation="lighter";
+  (fx.glow||[]).forEach(function(g,k){var r=.017*W;cx.globalAlpha=.4+.5*flick(t,k);cx.drawImage(SP.w,g[0]/100*W-r,g[1]/100*H-r,r*2,r*2);});
+  if(fx.sun){var rs=.075*W;cx.globalAlpha=.13+.07*Math.sin(t*.5);cx.drawImage(SP.s,fx.sun[0]/100*W-rs,fx.sun[1]/100*H-rs,rs*2,rs*2);}
+  if(fx.star){var rt=(.012+.006*Math.sin(t*1.7))*W;cx.globalAlpha=.35+.25*Math.sin(t*2.3);cx.drawImage(SP.t,fx.star[0]/100*W-rt,fx.star[1]/100*H-rt,rt*2,rt*2);}
+  cx.globalCompositeOperation="source-over";
+  /* snow */
+  cx.fillStyle="#fff";
+  for(var j=0;j<flakes.length;j++){var f=flakes[j];f.y+=f.v*dt*(W/H);f.x+=Math.sin(t*.6+f.p)*.0035*dt+.002*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random();}if(f.x>1.02)f.x=-.02;
+    cx.globalAlpha=f.a;cx.beginPath();cx.arc(f.x*W,f.y*H,Math.max(.6,f.r*W),0,6.2832);cx.fill();}
+  cx.globalAlpha=1;
+}
+seed();if(!still)requestAnimationFrame(frame);
+
+/* paintings */
+try{var s=parseInt(localStorage.getItem("gaf-art20"),10);if(s>=0&&s<ART.length)artIx=s;}catch(e){}
+function showArt(i,instant){
+  artIx=(i+ART.length)%ART.length;var a=ART[artIx];
+  try{localStorage.setItem("gaf-art20",String(artIx));}catch(e){}
+  if(instant){imgs[front].src=a.src;imgs[front].alt=a.alt;setFx(a,true);render(true);return;}
+  var back=1-front,el=imgs[back];
+  el.onload=function(){el.onload=null;imgs[front].classList.remove("on");el.classList.add("on");front=back;setFx(a);render(true);};
+  el.alt=a.alt;el.src=a.src;
+}
+if(artIx!==0)showArt(artIx,true);
+setInterval(function(){showArt(artIx+1);},ROTATE_MIN*60000);
+
+/* games */
+function fromSched(){return SCHED.map(function(g){return{t:Date.parse(g[0]),away:g[1],home:g[2],tbd:!!g[3],state:null};});}
+function fromLive(d){
+  return (d.events||[]).map(function(e){
+    var c=e.competitions[0],o={t:Date.parse(e.date),tbd:c.timeValid===false,state:c.status.type.state,detail:c.status.type.shortDetail||""};
+    c.competitors.forEach(function(x){var k=x.homeAway==="home"?"home":"away";o[k]=x.team.abbreviation||"TBD";o[k+"Score"]=x.score;});
+    return o;});
+}
+function games(){
+  var base=fromSched();
+  if(!live)return base;
+  var key=function(g){return g.away+"@"+g.home+"|"+Math.round(g.t/864e5);},seen={};
+  live.forEach(function(g){seen[key(g)]=1;});
+  return live.concat(base.filter(function(g){return !seen[key(g)];})).sort(function(a,b){return a.t-b.t;});
+}
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function pick(now){
+  var all=games().filter(function(g){return g.away&&g.home&&g.away!=="TBD"&&g.home!=="TBD";}),today=new Date(now),q=[];
+  all.forEach(function(g){
+    var d=new Date(g.t),st=g.state;
+    if(st==="in"){g.mode="in";q.push(g);}
+    else if(st==="post"){if(sameDay(d,today)||now-g.t<8*3600e3){g.mode="post";q.push(g);}}
+    else if(st===null&&!g.tbd&&now>=g.t&&now<g.t+GAME_MS){g.mode="now";q.push(g);}
+    else if(g.t>now&&sameDay(d,today)&&!g.tbd){g.mode="pre";q.push(g);}
+  });
+  if(q.length)return q;
+  var next=all.filter(function(g){return g.t>now||(g.tbd&&g.t+864e5>now);});
+  if(!next.length)return [];
+  var first=new Date(next[0].t);
+  return next.filter(function(g){return sameDay(new Date(g.t),first);}).map(function(g){g.mode="later";return g;});
+}
+function clock(t){return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+function day(t){return new Date(t).toLocaleDateString("en-US",{weekday:"short"}).toUpperCase();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var DOT='<span class="dot">·</span>',AT='<span class="at">@</span>';
+function line(g){
+  var m=esc(g.away)+" "+AT+" "+esc(g.home);
+  if(g.mode==="pre")return "<span>NFL "+clock(g.t)+"</span>"+DOT+"<span>"+m+"</span>";
+  if(g.mode==="later")return "<span>NFL "+day(g.t)+(g.tbd?"":" "+clock(g.t))+"</span>"+DOT+"<span>"+m+"</span>";
+  if(g.mode==="now")return "<span>NFL</span>"+DOT+"<span>"+m+"</span>"+DOT+"<span>ON NOW</span>";
+  var sc="<span>"+esc(g.away)+" "+esc(g.awayScore)+" "+AT+" "+esc(g.home)+" "+esc(g.homeScore)+"</span>";
+  if(g.mode==="in")return "<span>NFL</span>"+DOT+sc+DOT+"<span>"+esc(String(g.detail).toUpperCase())+"</span>";
+  return "<span>NFL FINAL</span>"+DOT+sc;
+}
+function render(force){
+  var q=pick(Date.now()),html;
+  if(q.length){queueIx=queueIx%q.length;html=line(q[queueIx]);}
+  else{var a=ART[artIx];html="<span>"+esc(a.title)+"</span>"+DOT+'<span class="small">'+esc(a.by)+"</span>";}
+  if(html===lastText)return;
+  lastText=html;
+  if(force||!plaque.innerHTML){plaque.innerHTML=html;return;}
+  plaque.classList.add("swap");
+  setTimeout(function(){plaque.innerHTML=html;plaque.classList.remove("swap");},800);
+}
+setInterval(function(){queueIx++;render();},15000);
+
+/* live scores: used when the page is allowed to reach ESPN; otherwise the saved schedule above carries the plaque */
+function refresh(){
+  var done=function(wait){setTimeout(refresh,wait);};
+  if(typeof fetch!=="function")return;
+  fetch(LIVE_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    live=fromLive(d);liveAt=Date.now();render();
+    var busy=live.some(function(g){return g.state==="in"||(g.state==="pre"&&Math.abs(g.t-Date.now())<20*60000);});
+    done(busy?45000:10*60000);
+  }).catch(function(){if(Date.now()-liveAt>30*60000)live=null;render();done(30*60000);});
+}
+render(true);refresh();
+
+/* music: a YouTube video or playlist where the page is allowed to load YouTube, otherwise the three built-in tracks.
+   Browsers only allow sound after a press, so the first OK or click starts it. */
+var YT_PICKS=["QmvykyCYQ8o","ollqlWr1z8U","6oD1uYkbc9Y"];   /* Vince Guaraldi Trio all-day album; two carol jazz piano sets */
+var audio=new Audio(),order=[],trackIx=0,started=false,ytReady=false,ytPlayer=null,ytOn=false,ytIx=0,ytFails=0,ytOwn=null;
+var ytbox=document.getElementById("ytbox"),panel=document.getElementById("panel"),ytlink=document.getElementById("ytlink");
+audio.volume=.6;audio.preload="none";
+(function(){order=CAROLS.slice();for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t;}})();
+function play(i){trackIx=(i+order.length)%order.length;audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+audio.addEventListener("ended",function(){play(trackIx+1);});
+audio.addEventListener("error",function(){if(started&&!ytOn)setTimeout(function(){play(trackIx+1);},2000);});
+function say(t,ms){hint.textContent=t;hint.classList.remove("gone");clearTimeout(say.t);say.t=setTimeout(function(){hint.classList.add("gone");},ms||5000);}
+function parseYT(u){u=String(u||"").trim();var m;
+  if((m=u.match(/[?&]list=([A-Za-z0-9_-]{10,})/)))return{list:m[1]};
+  if((m=u.match(/(?:v=|youtu\.be\/|\/embed\/|\/live\/|\/shorts\/)([A-Za-z0-9_-]{11})/)))return{v:m[1]};
+  if(/^[A-Za-z0-9_-]{11}$/.test(u))return{v:u};return null;}
+try{ytOwn=parseYT(localStorage.getItem("gaf-yt"));}catch(e){}
+function ytSources(){return ytOwn?[ytOwn]:YT_PICKS.map(function(v){return{v:v};});}
+function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[ytIx];
+  try{if(x.list)ytPlayer.loadPlaylist({list:x.list,listType:"playlist",index:0});else ytPlayer.loadVideoById(x.v);}catch(e){ytGiveUp();}}
+function ytGiveUp(){ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}play(0);say("YouTube would not play here, so the built-in tracks are on.",7000);}
+function ytStart(){ytOn=true;ytFails=0;ytbox.hidden=false;audio.pause();
+  if(ytPlayer){ytLoad(ytIx);return;}
+  ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,origin:location.origin},
+    events:{onReady:function(){ytLoad(0);},
+      onStateChange:function(e){if(e.data===1)ytFails=0;if(e.data===0&&!(ytSources()[ytIx]||{}).list)ytLoad(ytIx+1);},
+      onError:function(){ytFails++;if(ytFails>=ytSources().length)ytGiveUp();else ytLoad(ytIx+1);}}});}
+window.onYouTubeIframeAPIReady=function(){ytReady=true;};
+if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";tag.async=true;tag.onerror=function(){};document.head.appendChild(tag);}
+
+/* remote and mouse */
+function full(){try{if(!document.fullscreenElement){var p=stage.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}catch(e){}
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}catch(e){}}
+function ok(){
+  if(!started){started=true;full();
+    if(ytReady){ytStart();say("OK pauses the music. Left and right change the painting, up and down change the music, M picks a different YouTube link.",12000);}
+    else{play(0);say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: U.S. Marine Band; Dee Yan-Key (CC BY-NC-SA); Kevin MacLeod, incompetech.com (CC BY)",12000);}
+    return;}
+  if(ytOn){try{if(ytPlayer.getPlayerState()===1){ytPlayer.pauseVideo();say("Music paused",2500);}else{ytPlayer.playVideo();say("Music on",2500);}}catch(e){}return;}
+  if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){});say("Music on",2500);}else{audio.pause();say("Music paused",2500);}
+}
+function nextTune(d){if(!started)return;if(ytOn){var x=ytSources()[ytIx]||{};try{if(x.list){if(d>0)ytPlayer.nextVideo();else ytPlayer.previousVideo();}else ytLoad(ytIx+d);}catch(e){}}else play(trackIx+d);}
+function openPanel(){if(!ytReady){say("Picking a YouTube link works once this page is on its own web address.",6000);return;}panel.hidden=false;try{ytlink.value=localStorage.getItem("gaf-yt")||"";}catch(e){}ytlink.focus();}
+panel.addEventListener("submit",function(e){e.preventDefault();var x=parseYT(ytlink.value);
+  if(!x){say("That does not look like a YouTube link. Paste the address of a video or a playlist.",6000);return;}
+  ytOwn=x;try{localStorage.setItem("gaf-yt",ytlink.value.trim());}catch(err){}panel.hidden=true;started=true;ytIx=0;ytStart();stage.focus();});
+document.getElementById("ytreset").addEventListener("click",function(){ytOwn=null;try{localStorage.removeItem("gaf-yt");}catch(e){}panel.hidden=true;started=true;ytIx=0;ytStart();stage.focus();});
+document.getElementById("ytclose").addEventListener("click",function(){panel.hidden=true;stage.focus();});
+panel.addEventListener("click",function(e){e.stopPropagation();});ytbox.addEventListener("click",function(e){e.stopPropagation();});
+stage.addEventListener("click",ok);
+document.addEventListener("keydown",function(e){
+  if(!panel.hidden){if(e.key==="Escape"){panel.hidden=true;stage.focus();}return;}
+  if(e.key==="ArrowRight"){showArt(artIx+1);e.preventDefault();}
+  else if(e.key==="ArrowLeft"){showArt(artIx-1);e.preventDefault();}
+  else if(e.key==="ArrowUp"){nextTune(1);e.preventDefault();}
+  else if(e.key==="ArrowDown"){nextTune(-1);e.preventDefault();}
+  else if(e.key==="Enter"||e.key===" "||e.key==="MediaPlayPause"){ok();e.preventDefault();}
+  else if(e.key==="m"||e.key==="M"){openPanel();e.preventDefault();}
+  else if(e.key==="f"||e.key==="F"){try{if(document.fullscreenElement)document.exitFullscreen();else full();}catch(x){}}
+});
+say.t=setTimeout(function(){if(!started)hint.classList.add("gone");},20000);
+var idle;function wake(){document.body.classList.remove("idle");clearTimeout(idle);idle=setTimeout(function(){document.body.classList.add("idle");},4000);}
+document.addEventListener("mousemove",wake);wake();
+try{stage.focus({preventScroll:true});}catch(e){}
+})();
+</script>
+</body>
+</html>
