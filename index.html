@@ -90,8 +90,11 @@ body.idle{cursor:none}
 .plaque .small{font-weight:500;font-size:.86em;letter-spacing:.07em}
 
 
-.ytbox{position:absolute;left:calc(var(--f) + var(--u)*1.1);bottom:calc(var(--f) + var(--u)*1.1);width:calc(var(--u)*13);height:calc(var(--u)*7.32);
-  background:#000;border:calc(var(--u)*.16) solid var(--gold-mid);box-shadow:0 calc(var(--u)*.2) calc(var(--u)*.6) rgba(10,6,0,.6)}
+.ytbox{position:absolute;left:calc(var(--f) + var(--u)*0.6);bottom:calc(var(--f) - var(--u)*0.4);width:calc(var(--u)*11);height:calc(var(--u)*6.2);
+  background:#000;border:calc(var(--u)*.12) solid var(--gold-mid);box-shadow:0 calc(var(--u)*.15) calc(var(--u)*.4) rgba(10,6,0,.5);
+  z-index:2;opacity:0.92}
+.art,.rail,.sheen,.plaque{z-index:3}
+.hint,.panel{z-index:5}   /* keep the on-screen hints and the YouTube link box in front of the painting */
 .ytbox[hidden],.panel[hidden]{display:none}
 .ytbox iframe{width:100%;height:100%;display:block;border:0}
 .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--u)*46);box-sizing:border-box;padding:calc(var(--u)*1.6);
@@ -366,7 +369,7 @@ function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[
 function ytGiveUp(){ytOn=false;document.body.classList.remove("video");ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}play(0);say("YouTube would not play here, so the built-in tracks are on.",7000);}
 function ytStart(){ytOn=true;ytFails=0;ytbox.hidden=false;audio.pause();document.body.classList.toggle("video",videoMode);
   if(ytPlayer){ytLoad(ytIx);return;}
-  ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,origin:location.origin},
+  ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,origin:location.origin},
     events:{onReady:function(){ytLoad(0);},
       onStateChange:function(e){if(e.data===1)ytFails=0;if(e.data===0&&!(ytSources()[ytIx]||{}).list)ytLoad(ytIx+1);},
       onError:function(){ytFails++;if(ytFails>=ytSources().length)ytGiveUp();else ytLoad(ytIx+1);}}});}
