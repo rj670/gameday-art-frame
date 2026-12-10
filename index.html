@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gameday Art Frame</title>
-<meta name="claude:search" content="A full-screen TV art display: a rotating set of old winter landscape paintings inside an ornate gilded frame, with a small brass plaque at the bottom naming the next NFL game and its kickoff time. Open it on a television, press OK or click to fill the screen and start jazz Christmas music; snow falls, chimneys smoke and windows flicker with firelight; the twenty paintings change every few minutes and the arrow keys change the painting or the music, and V swaps in a moving painting video from YouTube. It looks like a framed oil painting hanging on the wall, similar to a frame TV art mode or ambient screensaver with a sports ticker.">
+<meta name="claude:search" content="A full-screen TV art display: a rotating set of old winter landscape paintings inside an ornate gilded frame, with a small brass plaque at the bottom naming the next NFL game and its kickoff time. Open it on a television, press OK or click to fill the screen and start the Pin HQ All Stars albums (built-in jazz Christmas tracks if YouTube is unavailable); snow falls, chimneys smoke and windows flicker with firelight; the twenty paintings change every few minutes and the arrow keys change the painting or the music, and V swaps in a moving painting video from YouTube. It looks like a framed oil painting hanging on the wall, similar to a frame TV art mode or ambient screensaver with a sports ticker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -346,7 +346,14 @@ render(true);refresh();
 
 /* music: a YouTube video or playlist where the page is allowed to load YouTube, otherwise the three built-in tracks.
    Browsers only allow sound after a press, so the first OK or click starts it. */
-var YT_PICKS=["QmvykyCYQ8o","ollqlWr1z8U","6oD1uYkbc9Y"];
+/* Rj's own records as Pin HQ All Stars, played in album order: Grails (2026), A Pin Trader's Groove, then the singles.
+   Up and down skip a song; after the last single it starts again from the top of Grails. */
+var YT_PICKS=[
+  "20n0bwPswfU","bAWjngwMqOg","cXOB4jv1iLE","P-cVkUHLa2E","tLoCrBKq9D4","l5XwEvmMVD8","kqBLQJ1Hl-Q",   /* Grails: Meet Me At The Trading Board ... I Traded My Grail Away */
+  "SIQU1DgVq0Q","EsBPnBcFs2U","uz2Him9skUg","xzyUURp9UZY","ACvft9tiPZA","9AbbcWEPEVw",                /* She Loves Her Tiffy Blues ... Mystery in My Hand (Alt) */
+  "0AEkj7nyg3Y","lJjNzq5CnRA","1CAGBV0g8gY","DSQBTBnm_pM","FFqn3czOUE8","-T3Vsn7TDQc","aK5zkGiqH7s",  /* A Pin Trader's Groove: Tradin' Anthem ... Didn't Mean A Thing */
+  "16ImtqP4Nhs","2EWDNgDFUuQ",                                                                          /* I Found The One, The Clock and the Canvas */
+  "PjFtj10ioXA","N7tKrZG_6Gk","K77PRzIq_yk"];                                                           /* singles: Where The Pin Traders Roll, Swimmin' With Sharks, That New PinFolio Smell */
 var VID_PICKS=["vKfp-iRdp6o","fe4zTNf4mQg","CppFWixyIEs","pxOcN5WIXlU","Qx3pBiVpT30","zEVifkNnvoU"];   /* framed Christmas village art videos with vintage jazz */
 var videoMode=false;try{videoMode=localStorage.getItem("gaf-mode")==="video";}catch(e){}   /* Vince Guaraldi Trio all-day album; two carol jazz piano sets */
 var audio=new Audio(),order=[],trackIx=0,started=false,ytReady=false,ytPlayer=null,ytOn=false,ytIx=0,ytFails=0,ytOwn=null;
