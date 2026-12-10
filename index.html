@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gameday Art Frame</title>
-<meta name="claude:search" content="A full-screen TV art display: a rotating set of old winter landscape paintings inside an ornate gilded frame, with a small brass plaque at the bottom naming the next NFL game and its kickoff time. Open it on a television, press OK or click to fill the screen and start the Pin HQ All Stars albums (built-in jazz Christmas tracks if YouTube is unavailable); snow falls, chimneys smoke and windows flicker with firelight; the twenty paintings change every few minutes and the arrow keys change the painting or the music, and V swaps in a moving painting video from YouTube. It looks like a framed oil painting hanging on the wall, similar to a frame TV art mode or ambient screensaver with a sports ticker.">
+<meta name="claude:search" content="A full-screen TV art display: a rotating set of old winter landscape paintings inside an ornate gilded frame, with a small brass plaque at the bottom naming the next NFL game and its kickoff time, or the live score and quarter while a game is on. Open it on a television, press OK or click to fill the screen and start the Pin HQ All Stars albums (built-in jazz Christmas tracks if YouTube is unavailable); snow falls, chimneys smoke and windows flicker with firelight; the twenty paintings change every few minutes and the arrow keys change the painting or the music, and V swaps in a moving painting video from YouTube. It looks like a framed oil painting hanging on the wall, similar to a frame TV art mode or ambient screensaver with a sports ticker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -173,7 +173,9 @@ var CAROLS=["jazz1.mp3","jazz2.mp3","jazz3.mp3"];
 var ROTATE_MIN=3;                  // minutes each painting stays up
 /* Rest of the 2026 regular season, saved from ESPN's schedule on 7 Dec 2026: [kickoff UTC, away, home, 1 if the time is not set yet] */
 var SCHED=[["2026-12-07T01:20Z","HOU","PIT",0],["2026-12-08T01:15Z","DAL","SEA",0],["2026-12-11T01:15Z","MIN","NE",0],["2026-12-13T18:00Z","ATL","CLE",0],["2026-12-13T18:00Z","CHI","MIA",0],["2026-12-13T18:00Z","DEN","NYJ",0],["2026-12-13T18:00Z","HOU","WSH",0],["2026-12-13T18:00Z","IND","PHI",0],["2026-12-13T18:00Z","KC","CIN",0],["2026-12-13T18:00Z","NO","CAR",0],["2026-12-13T18:00Z","TB","BAL",0],["2026-12-13T18:00Z","TEN","DET",0],["2026-12-13T21:05Z","LAC","LV",0],["2026-12-13T21:25Z","LAR","SF",0],["2026-12-13T21:25Z","NYG","SEA",0],["2026-12-14T01:20Z","BUF","GB",0],["2026-12-15T01:15Z","PIT","JAX",0],["2026-12-18T01:15Z","SF","LAC",0],["2026-12-19T22:00Z","SEA","PHI",0],["2026-12-20T01:20Z","CHI","BUF",0],["2026-12-20T18:00Z","ATL","WSH",0],["2026-12-20T18:00Z","BAL","PIT",0],["2026-12-20T18:00Z","CIN","CAR",0],["2026-12-20T18:00Z","CLE","NYG",0],["2026-12-20T18:00Z","IND","TEN",0],["2026-12-20T18:00Z","JAX","HOU",0],["2026-12-20T18:00Z","MIA","GB",0],["2026-12-20T18:00Z","NO","TB",0],["2026-12-20T21:05Z","NYJ","ARI",0],["2026-12-20T21:25Z","DAL","LAR",0],["2026-12-20T21:25Z","DEN","LV",0],["2026-12-21T01:20Z","DET","MIN",0],["2026-12-22T01:15Z","NE","KC",0],["2026-12-25T01:15Z","HOU","PHI",0],["2026-12-25T18:00Z","GB","CHI",0],["2026-12-25T21:30Z","BUF","DEN",0],["2026-12-26T01:15Z","LAR","SEA",0],["2026-12-27T05:00Z","CAR","PIT",1],["2026-12-27T05:00Z","CIN","IND",1],["2026-12-27T05:00Z","TB","ATL",1],["2026-12-27T05:00Z","WSH","MIN",1],["2026-12-27T18:00Z","ARI","NO",0],["2026-12-27T18:00Z","CLE","BAL",0],["2026-12-27T18:00Z","LAC","MIA",0],["2026-12-27T18:00Z","NE","NYJ",0],["2026-12-27T21:05Z","TEN","LV",0],["2026-12-27T21:25Z","SF","KC",0],["2026-12-28T01:20Z","JAX","DAL",0],["2026-12-29T01:15Z","NYG","DET",0],["2027-01-01T01:15Z","BAL","CIN",0],["2027-01-03T05:00Z","DEN","NE",1],["2027-01-03T05:00Z","KC","LAC",1],["2027-01-03T05:00Z","LAR","TB",1],["2027-01-03T05:00Z","WSH","JAX",1],["2027-01-03T18:00Z","BUF","MIA",0],["2027-01-03T18:00Z","IND","CLE",0],["2027-01-03T18:00Z","MIN","NYJ",0],["2027-01-03T18:00Z","NO","ATL",0],["2027-01-03T18:00Z","NYG","DAL",0],["2027-01-03T18:00Z","PIT","TEN",0],["2027-01-03T18:00Z","SEA","CAR",0],["2027-01-03T21:05Z","LV","ARI",0],["2027-01-03T21:25Z","DET","CHI",0],["2027-01-04T01:20Z","PHI","SF",0],["2027-01-05T01:15Z","HOU","GB",0],["2027-01-10T05:00Z","ATL","CAR",1],["2027-01-10T05:00Z","CHI","MIN",1],["2027-01-10T05:00Z","CLE","CIN",1],["2027-01-10T05:00Z","DAL","WSH",1],["2027-01-10T05:00Z","DET","GB",1],["2027-01-10T05:00Z","JAX","IND",1],["2027-01-10T05:00Z","LAC","DEN",1],["2027-01-10T05:00Z","LV","KC",1],["2027-01-10T05:00Z","MIA","NE",1],["2027-01-10T05:00Z","NYJ","BUF",1],["2027-01-10T05:00Z","PHI","NYG",1],["2027-01-10T05:00Z","PIT","BAL",1],["2027-01-10T05:00Z","SEA","LAR",1],["2027-01-10T05:00Z","SF","ARI",1],["2027-01-10T05:00Z","TB","NO",1],["2027-01-10T05:00Z","TEN","HOU",1]];
-var LIVE_URL="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
+var LIVE_URLS=["https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",   /* live scores; the next two are backups for when the first will not answer */
+  "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+  "https://cdn.espn.com/core/nfl/scoreboard?xhr=1"],liveSrc=0;
 var GAME_MS=3.4*3600*1000;
 
 var stage=document.getElementById("stage"),plaque=document.getElementById("plaque"),hint=document.getElementById("hint");
@@ -280,9 +282,18 @@ setInterval(function(){showArt(artIx+1);},ROTATE_MIN*60000);
 function fromSched(){return SCHED.map(function(g){return{t:Date.parse(g[0]),away:g[1],home:g[2],tbd:!!g[3],state:null};});}
 function fromLive(d){
   return (d.events||[]).map(function(e){
-    var c=e.competitions[0],o={t:Date.parse(e.date),tbd:c.timeValid===false,state:c.status.type.state,detail:c.status.type.shortDetail||""};
+    var c=e.competitions[0],o={t:Date.parse(e.date),tbd:c.timeValid===false,state:c.status.type.state,detail:gameClock(c.status)};
     c.competitors.forEach(function(x){var k=x.homeAway==="home"?"home":"away";o[k]=x.team.abbreviation||"TBD";o[k+"Score"]=x.score;});
     return o;});
+}
+/* quarter and clock for a game in progress: "Q3 8:14", "OT 5:12", "HALFTIME", "END Q1" */
+function gameClock(st){
+  var ty=st.type||{},n=ty.name||"",p=+st.period||0,ck=st.displayClock||"";
+  var q=p>4?(p===5?"OT":(p-4)+"OT"):"Q"+p;
+  if(n==="STATUS_HALFTIME")return "HALFTIME";
+  if(n==="STATUS_END_PERIOD")return "END "+q;
+  if(ty.state==="in"&&p>0&&ck&&n!=="STATUS_DELAYED")return q+" "+ck;
+  return ty.shortDetail||ty.detail||"LIVE";
 }
 function games(){
   var base=fromSched();
@@ -301,6 +312,8 @@ function pick(now){
     else if(st===null&&!g.tbd&&now>=g.t&&now<g.t+GAME_MS){g.mode="now";q.push(g);}
     else if(g.t>now&&sameDay(d,today)&&!g.tbd){g.mode="pre";q.push(g);}
   });
+  var inPlay=q.filter(function(g){return g.mode==="in"||g.mode==="now";});
+  if(inPlay.length)return inPlay;   /* while games are being played, the plaque shows only those */
   if(q.length)return q;
   var next=all.filter(function(g){return g.t>now||(g.tbd&&g.t+864e5>now);});
   if(!next.length)return [];
@@ -333,14 +346,28 @@ function render(force){
 setInterval(function(){queueIx++;render();},15000);
 
 /* live scores: used when the page is allowed to reach ESPN; otherwise the saved schedule above carries the plaque */
-function refresh(){
+function getJSON(u,ok,bad){
+  if(typeof fetch==="function"){fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(ok).catch(bad);return;}
+  try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=20000;   /* older TV browsers */
+    x.onload=function(){var d;if(x.status!==200)return bad();try{d=JSON.parse(x.responseText);ok(d);}catch(e){bad();}};
+    x.onerror=x.ontimeout=function(){bad();};x.send();}catch(e){bad();}
+}
+function gameWindow(now){return fromSched().some(function(g){return !g.tbd&&now>=g.t-20*60000&&now<g.t+GAME_MS;});}
+function refresh(tries){
   var done=function(wait){setTimeout(refresh,wait);};
-  if(typeof fetch!=="function")return;
-  fetch(LIVE_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-    live=fromLive(d);liveAt=Date.now();render();
-    var busy=live.some(function(g){return g.state==="in"||(g.state==="pre"&&Math.abs(g.t-Date.now())<20*60000);});
-    done(busy?45000:10*60000);
-  }).catch(function(){if(Date.now()-liveAt>30*60000)live=null;render();done(30*60000);});
+  tries=tries||0;
+  getJSON(LIVE_URLS[liveSrc],function(d){
+    var ev=d.events||(d.content&&d.content.sbData&&d.content.sbData.events);
+    if(!ev)throw 0;
+    live=fromLive({events:ev});liveAt=Date.now();render();
+    var now=Date.now(),busy=live.some(function(g){return g.state==="in"||(g.state==="pre"&&Math.abs(g.t-now)<20*60000);});
+    done(live.some(function(g){return g.state==="in";})?30000:busy?45000:10*60000);
+  },function(){
+    liveSrc=(liveSrc+1)%LIVE_URLS.length;
+    if(tries+1<LIVE_URLS.length){refresh(tries+1);return;}   /* try the backups straight away */
+    if(Date.now()-liveAt>30*60000)live=null;render();
+    done(gameWindow(Date.now())?60000:30*60000);
+  });
 }
 render(true);refresh();
 
