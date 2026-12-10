@@ -145,25 +145,25 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
 /* Each painting: file, title, credit, and where the moving touches go (x,y in percent of the picture).
    smoke: chimney tops ("d" = dark smoke); glow: firelit windows; sun and star: a slow pulse; snow: falling flakes. */
 var ART=[
- {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[12.5,55],[20.5,56]],figures:[{x:48.5,y:82,type:"walker",dir:1},{x:46.2,y:84.5,type:"dog"}]},
- {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",snow:.5,figures:[{x:35,y:68,type:"skater"},{x:55,y:72,type:"skater"}]},
- {n:19,title:"Home to Thanksgiving",by:"Currier & Ives after Durrie, 1867",snow:.7,smoke:[[94,17,"g"]],glow:[[94.5,69]],figures:[{x:72,y:78,type:"walker",dir:-1}]},
+ {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[12.5,55],[20.5,56]],figures:[{x:46.2,y:84.5,type:"dog"}]},
+ {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",snow:.5},
+ {n:19,title:"Home to Thanksgiving",by:"Currier & Ives after Durrie, 1867",snow:.7,smoke:[[94,17,"g"]],glow:[[94.5,69]]},
  {n:7,title:"First Snow at Veneux-Nadon",by:"A. Sisley, 1878",snow:1,smoke:[[50.5,23,"g"]]},
- {n:15,title:"The Farmer's Home, Winter",by:"Currier & Ives after Durrie, 1863",snow:.8,smoke:[[48.5,41],[64.5,25]],glow:[[62,47],[68.5,47]],figures:[{x:58,y:72,type:"walker",dir:1},{x:42,y:65,type:"cow"},{x:78,y:58,type:"horse"}]},
- {n:14,title:"Skating on the Frozen Amstel",by:"A. van Breen, 1611",snow:.5,smoke:[[32.5,30,"d"]],figures:[{x:40,y:70,type:"skater"},{x:60,y:68,type:"skater"}]},
- {n:3,title:"Winter Scene in New Haven",by:"G. H. Durrie, c. 1858",snow:.8,smoke:[[26,47.5]],glow:[[17.5,78],[31.5,78]],figures:[{x:45,y:80,type:"walker"}]},
+ {n:15,title:"The Farmer's Home, Winter",by:"Currier & Ives after Durrie, 1863",snow:.8,smoke:[[48.5,41],[64.5,25]],glow:[[62,47],[68.5,47]],figures:[{x:42,y:65,type:"cow"},{x:78,y:58,type:"horse"}]},
+ {n:14,title:"Skating on the Frozen Amstel",by:"A. van Breen, 1611",snow:.5,smoke:[[32.5,30,"d"]]},
+ {n:3,title:"Winter Scene in New Haven",by:"G. H. Durrie, c. 1858",snow:.8,smoke:[[26,47.5]],glow:[[17.5,78],[31.5,78]]},
  {n:9,title:"Murol in the Snow",by:"V. Charreton, c. 1920",snow:1,smoke:[[77.5,5]]},
  {n:17,title:"The Farm-Yard in Winter",by:"Currier & Ives after Durrie, 1861",snow:.7,smoke:[[97.5,51]],figures:[{x:50,y:75,type:"cow"}]},
- {n:6,title:"Winter in Holland: Skating Scene",by:"A. van der Neer, 1645",snow:.4,figures:[{x:30,y:65,type:"skater"}]},
- {n:2,title:"Winter in the Country",by:"G. H. Durrie, c. 1859",snow:1,smoke:[[17.5,55]],figures:[{x:55,y:78,type:"walker"}]},
- {n:16,title:"Skating Scene",by:"J. Toole, c. 1835",snow:.6,smoke:[[94,19],[47,45]],figures:[{x:45,y:70,type:"skater"}]},
+ {n:6,title:"Winter in Holland: Skating Scene",by:"A. van der Neer, 1645",snow:.4},
+ {n:2,title:"Winter in the Country",by:"G. H. Durrie, c. 1859",snow:1,smoke:[[17.5,55]]},
+ {n:16,title:"Skating Scene",by:"J. Toole, c. 1835",snow:.6,smoke:[[94,19],[47,45]]},
  {n:10,title:"A Winter Sky",by:"G. Inness, 1866",sun:[44.5,55]},
- {n:4,title:"New England Farm in Winter",by:"American, after 1850",snow:.9,smoke:[[97,5]],glow:[[77,51]],figures:[{x:60,y:72,type:"walker"}]},
+ {n:4,title:"New England Farm in Winter",by:"American, after 1850",snow:.9,smoke:[[97,5]],glow:[[77,51]]},
  {n:12,title:"The Park, Winter",by:"L. Kroll, 1923",snow:1},
  {n:20,title:"The Nativity",by:"Duccio, c. 1310",star:[48.5,19]},
  {n:13,title:"Santa Trinità dei Monti in the Snow",by:"A. Giroux, c. 1827",snow:.6},
  {n:8,title:"Woods in Winter",by:"C. W. Eaton, 1886",snow:1},
- {n:18,title:"Returning to Fort Frontenac by Sled",by:"G. Catlin, 1847",snow:.8,figures:[{x:48,y:62,type:"walker",dir:1},{x:62,y:65,type:"sled"},{x:68,y:68,type:"dog"}]},
+ {n:18,title:"Returning to Fort Frontenac by Sled",by:"G. Catlin, 1847",snow:.8,figures:[{x:62,y:65,type:"sled"},{x:68,y:68,type:"dog"}]},
  {n:11,title:"Winter Landscape",by:"J. Griffier, c. 1700",snow:.7}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;});
@@ -214,27 +214,13 @@ function frame(ms){
   if(fx.star){var rt=(.012+.006*Math.sin(t*1.7))*W;cx.globalAlpha=.35+.25*Math.sin(t*2.3);cx.drawImage(SP.t,fx.star[0]/100*W-rt,fx.star[1]/100*H-rt,rt*2,rt*2);}
   cx.globalCompositeOperation="source-over";
 
-  /* animated figures: walkers, skaters, animals, sleds */
+  /* animated figures: animals and sleds (people removed at Rj's request, Dec 10 2026) */
   (fx.figures||[]).forEach(function(fig,k){
     var px=fig.x/100*W, py=fig.y/100*H, sc=Math.min(W,H)*0.012;
     var phase=t*3.2 + k;
     var bob=Math.sin(phase)*sc*0.35;
     cx.save(); cx.translate(px, py+bob); if(fig.dir===-1) cx.scale(-1,1);
-    if(fig.type==="walker"||fig.type==="skater"){
-      // simple body
-      cx.fillStyle="rgba(40,30,20,.75)";
-      cx.fillRect(-sc*0.4, -sc*2.2, sc*0.8, sc*1.6);
-      // head
-      cx.beginPath(); cx.arc(0, -sc*2.6, sc*0.55, 0, 6.28); cx.fill();
-      // legs swinging
-      var leg=Math.sin(phase*1.8)*sc*0.6;
-      cx.strokeStyle="rgba(30,20,10,.8)"; cx.lineWidth=sc*0.25;
-      cx.beginPath(); cx.moveTo(-sc*0.2,-sc*0.6); cx.lineTo(-sc*0.2+leg, sc*0.4); cx.stroke();
-      cx.beginPath(); cx.moveTo(sc*0.2,-sc*0.6); cx.lineTo(sc*0.2-leg, sc*0.4); cx.stroke();
-      // arms
-      cx.beginPath(); cx.moveTo(-sc*0.5,-sc*1.6); cx.lineTo(-sc*0.9+leg*0.5, -sc*0.8); cx.stroke();
-      cx.beginPath(); cx.moveTo(sc*0.5,-sc*1.6); cx.lineTo(sc*0.9-leg*0.5, -sc*0.8); cx.stroke();
-    } else if(fig.type==="dog"){
+    if(fig.type==="dog"){
       cx.fillStyle="rgba(30,25,20,.7)";
       cx.beginPath(); cx.ellipse(0,0,sc*1.1,sc*0.45,0,0,6.28); cx.fill();
       cx.beginPath(); cx.arc(sc*0.7,-sc*0.3,sc*0.35,0,6.28); cx.fill();
