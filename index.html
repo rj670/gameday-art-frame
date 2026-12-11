@@ -137,7 +137,7 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
     <input id="ytlink" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=...">
     <div class="row"><button type="submit" id="ytsave">Save and play</button><button type="button" id="ytreset">Use the built-in pick</button><button type="button" id="ytclose">Close</button></div>
   </form>
-  <p class="hint" id="hint">Press OK or click to start the music and fill the screen.</p>
+  <p class="hint" id="hint">Starting the music. If it stays quiet, press OK.</p>
 </main>
 <script>
 (function(){
@@ -401,10 +401,10 @@ order=CAROLS.slice();
 function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(tot>0))return null;
   var p=((ms-EPOCH)/1000)%tot;for(i=0;i<lens.length;i++){if(p<lens[i])return{i:i,at:p};p-=lens[i];}return{i:0,at:0};}
 var manual=false,held=false,seekTo=-1;
-function play(i){trackIx=(i+order.length)%order.length;audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+function play(i){trackIx=(i+order.length)%order.length;audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
 function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,now());seekTo=x.at;
-  if(x.i===trackIx&&audio.src&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}seekTo=-1;var p=audio.play();if(p&&p.catch)p.catch(function(){});}
-  else play(x.i);}
+  if(x.i===trackIx&&audio.src&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}seekTo=-1;var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
+  return play(x.i);}
 audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CAROL_LEN,now());if(x.i===trackIx){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
 audio.addEventListener("ended",function(){if(!ytOn)playSynced();});
 setInterval(function(){   /* keep each TV on the shared schedule */
@@ -447,7 +447,21 @@ if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script")
 /* remote and mouse */
 function full(){try{if(!document.fullscreenElement){var p=stage.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}catch(e){}
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}catch(e){}}
+/* start the music on its own when the frame opens; a press of OK is only needed where the TV's browser blocks sound until then */
+var auto=false,filled=false,autoTry=0;
+function autoStart(){if(started)return;autoTry++;
+  if((videoMode||ytOwn)&&!ytReady&&autoTry<6){setTimeout(autoStart,1500);return;}
+  if(ytReady&&(videoMode||ytOwn)){started=true;auto=true;ytStart();hint.classList.add("gone");return;}
+  var good=function(){if(started)return;started=true;auto=true;say("Music on. OK pauses it, up and down change the tune, left and right change the painting.",8000);},
+      bad=function(){if(started)return;try{audio.pause();}catch(e){}
+        hint.textContent="This TV wants one press of OK to start the music.";hint.classList.remove("gone");clearTimeout(say.t);
+        if(autoTry<8)setTimeout(autoStart,autoTry<4?3000:15000);};
+  var p;try{audio.muted=false;p=playSynced();}catch(e){bad();return;}
+  if(p&&p.then)p.then(good,bad);else setTimeout(function(){if(!audio.paused)good();else bad();},2500);}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!started)autoStart();});
+setTimeout(autoStart,800);
 function ok(){
+  if(started&&auto&&!filled&&!document.fullscreenElement){filled=true;full();say("OK again pauses the music.",4000);return;}
   if(!started){started=true;full();
     if(ytReady&&(videoMode||ytOwn)){unlockAudio();ytStart();say(videoMode?"OK pauses. Up and down change the video, V goes back to the paintings, M picks a different YouTube link.":"OK pauses the music. Left and right change the painting, up and down change the music, V shows a moving YouTube painting.",12000);}
     else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: U.S. Marine Band; Dee Yan-Key (CC BY-NC-SA); Kevin MacLeod, incompetech.com (CC BY)",12000);}
