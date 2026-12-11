@@ -422,7 +422,7 @@ render(true);refresh();
 /* music: the built-in Christmas jazz (12 slow songs, see SONGS above).
    Browsers only allow sound after a press, so the first OK or click starts it. */
 /* The music is the built-in Christmas jazz above (Rj, 10 Dec 2026: YouTube stayed silent in the TV's browser).
-   YouTube is used only for the moving painting (V) or a link picked with M; if it is not playing within 10 s the jazz takes over.
+   YouTube is used only for the moving painting (V), a link picked with M, or George Winston; if it is not playing within 30 s the jazz takes over.
    YT_PICKS (Rj's Pin HQ All Stars albums, in album order) is kept for later and is not played now. */
 var YT_PICKS=[
   "20n0bwPswfU","bAWjngwMqOg","cXOB4jv1iLE","P-cVkUHLa2E","tLoCrBKq9D4","l5XwEvmMVD8","kqBLQJ1Hl-Q",   /* Grails: Meet Me At The Trading Board ... I Traded My Grail Away */
@@ -498,7 +498,7 @@ try{ytOwn=parseYT(localStorage.getItem("gaf-yt"));}catch(e){}
    played from the official uploads on YouTube (George Winston - Topic), nothing copied here. Pick it on a TV by opening the page with
    #music=winston (#music=jazz goes back to the jazz); that TV's browser keeps the choice. Every screen on Winston plays the same spot.
    YouTube wants its player seen and at least 200 px, so a small album picture shows in the lower corner while it plays.
-   If YouTube will not play within 10 s, the jazz takes over. Volumes are per track so it sits at the jazz level
+   If YouTube will not play within 30 s, the jazz takes over and the reason shows on screen for a minute. Volumes are per track so it sits at the jazz level
    (from YouTube's own loudness numbers, 11 Dec 2026). */
 var WINSTON=["vx3nAN5AUUY","AhQSF53o5p8","yNurxbFSuVE","tixs_b7axjo","6ezIAy2Zapw","HeKDGVSKAlI","qGCyvUohdcw","o1szl2y9jzo","J16U04eUSkM","me5CRo9SPdE","LgeGVP0q7AI","4QI6qCqE9NY","HbCKHN-GanM","x0D395xBY78","7YpjdutOtoc","NXHkXSJTIxE","Dv0UoevHh28","Hzk1EopXIzs","mRnKObVDmVs"];
 var WIN_VOL={"vx3nAN5AUUY":13,"AhQSF53o5p8":13,"yNurxbFSuVE":15,"tixs_b7axjo":12,"6ezIAy2Zapw":13,"HeKDGVSKAlI":12,"qGCyvUohdcw":21,"o1szl2y9jzo":23,"J16U04eUSkM":19,"me5CRo9SPdE":19,"LgeGVP0q7AI":36,"4QI6qCqE9NY":21,"HbCKHN-GanM":21,"x0D395xBY78":65,"7YpjdutOtoc":38,"NXHkXSJTIxE":22,"Dv0UoevHh28":15,"Hzk1EopXIzs":18,"mRnKObVDmVs":38};
@@ -521,18 +521,39 @@ setInterval(function(){   /* keep YouTube on the shared schedule too */
   if(!ytOn||!ytPlayer||manual||held)return;var l=ytLens();if(!l)return;
   try{if(ytPlayer.getPlayerState()!==1)return;var x=spot(l,soundNow());if(x.i!==ytIx){ytSynced();return;}
     if(Math.abs(ytPlayer.getCurrentTime()-x.at)>2)ytPlayer.seekTo(x.at,true);}catch(e){}},10000);
-function ytGiveUp(){ytOn=false;document.body.classList.remove("video");ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();say("YouTube would not play here, so the built-in Christmas jazz is on.",7000);}
+/* When YouTube will not play, say why on screen for a minute (Rj, 11 Dec 2026) and play the built-in jazz instead. */
+var ytLastErr=0;
+var YT_ERR={2:"YouTube said the song address was bad (error 2)",5:"YouTube said this TV's browser could not play its video (error 5)",
+  100:"YouTube said the song was removed or private (error 100)",101:"YouTube said the song's owner does not allow it to play inside other pages (error 101)",
+  150:"YouTube said the song's owner does not allow it to play inside other pages (error 150)"};
+var YT_STATE={"-1":"had not started","0":"had stopped","2":"was paused by the TV's browser, which may block sound until a button is pressed","3":"was still loading","5":"was loaded but would not start"};
+function ytWhy(){try{var st=ytPlayer&&ytPlayer.getPlayerState?ytPlayer.getPlayerState():null;
+  if(st===null||st===undefined)return "the YouTube player never opened";return "YouTube "+(YT_STATE[String(st)]||"was stuck (state "+st+")")+" after 30 seconds";}catch(e){return "the YouTube player stopped answering";}}
+function ytGiveUp(why){ytOn=false;ytMuted=false;clearTimeout(ytWatch);clearTimeout(ytWatch2);clearTimeout(ytWatch3);document.body.classList.remove("video");ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}
+  var msg="George Winston could not play: "+(why||ytWhy())+". The built-in Christmas jazz is on instead.";
+  if(!videoMode&&!ytOwn&&MUSIC!=="winston")msg=msg.replace("George Winston","The YouTube music");
+  if(videoMode)msg=msg.replace("George Winston","The moving painting");
+  var p=playSynced();say(msg,60000);
+  if(p&&p.catch)p.catch(function(){say(msg+" Press OK once to start it.",60000);});}
 /* TV browsers allow sound only from a press: start the jazz player silently during the press so it can take over later */
 function unlockAudio(){try{if(audio.src)return;audio.muted=true;audio.src=order[0];var p=audio.play();
   var off=function(){audio.pause();audio.muted=false;};if(p&&p.then)p.then(off,function(){audio.muted=false;});else off();}catch(e){}}
-var ytWatch=0;
-function ytStart(){ytOn=true;ytFails=0;ytbox.hidden=false;audio.pause();document.body.classList.toggle("video",videoMode);
-  clearTimeout(ytWatch);ytWatch=setTimeout(function(){try{if(ytOn&&(!ytPlayer||!ytPlayer.getPlayerState||ytPlayer.getPlayerState()!==1))ytGiveUp();}catch(e){ytGiveUp();}},10000);
+var ytWatch=0,ytWatch2=0,ytWatch3=0,ytMuted=false;
+function ytPlaying(){try{return !!(ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()===1);}catch(e){return false;}}
+/* a song that started with the sound off: turn the sound up now it plays, then check it kept playing with sound */
+function ytUnmute(){ytMuted=false;try{ytPlayer.unMute();}catch(e){}ytVol();
+  setTimeout(function(){if(!ytOn)return;var bad=false;try{bad=ytPlayer.isMuted()||ytPlayer.getPlayerState()!==1;}catch(e){bad=true;}
+    if(bad)ytGiveUp("this TV's browser let YouTube play only with the sound off");},4000);}
+function ytStart(){ytOn=true;ytFails=0;ytMuted=false;ytbox.hidden=false;audio.pause();document.body.classList.toggle("video",videoMode);
+  clearTimeout(ytWatch);clearTimeout(ytWatch2);clearTimeout(ytWatch3);
+  ytWatch=setTimeout(function(){if(ytOn&&!ytPlaying()){try{ytPlayer.playVideo();}catch(e){}}},10000);   /* stuck: try starting it again */
+  ytWatch2=setTimeout(function(){if(ytOn&&!ytPlaying()){try{ytMuted=true;ytPlayer.mute();ytPlayer.playVideo();}catch(e){}}},18000);   /* still stuck: start it silently, sound comes up once it plays */
+  ytWatch3=setTimeout(function(){if(ytOn&&(!ytPlaying()||ytMuted))ytGiveUp();},30000);
   if(ytPlayer){ytSynced();return;}
   ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,origin:location.origin},
     events:{onReady:function(){ytVol();ytSynced();},
-      onStateChange:function(e){if(e.data===1){ytFails=0;ytVol();}if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
-      onError:function(){ytFails++;manual=true;if(ytFails>=ytSources().length)ytGiveUp();else ytLoad(ytIx+1);}}});}
+      onStateChange:function(e){if(e.data===1){ytFails=0;if(ytMuted)ytUnmute();else ytVol();}if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
+      onError:function(e){ytFails++;ytLastErr=e&&e.data;manual=true;if(ytFails>=ytSources().length)ytGiveUp(YT_ERR[ytLastErr]||("YouTube refused every song (error "+ytLastErr+")"));else ytLoad(ytIx+1);}}});}
 window.onYouTubeIframeAPIReady=function(){ytReady=true;};
 if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";tag.async=true;tag.onerror=function(){};document.head.appendChild(tag);}
 
@@ -540,13 +561,16 @@ if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script")
 function full(){try{if(!document.fullscreenElement){var p=stage.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}catch(e){}
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}catch(e){}}
 /* start the music on its own when the frame opens; a press of OK is only needed where the TV's browser blocks sound until then */
-var auto=false,filled=false,autoTry=0;
+var auto=false,filled=false,autoTry=0,autoT0=Date.now();
 function autoStart(){if(started)return;autoTry++;
-  if(wantYT()&&!ytReady&&autoTry<6){setTimeout(autoStart,1500);return;}
+  if(wantYT()&&!ytReady&&Date.now()-autoT0<30000){setTimeout(autoStart,1500);return;}   /* give YouTube up to 30 s to load (was about 8 s) */
   if(ytReady&&wantYT()){started=true;auto=true;ytStart();hint.classList.add("gone");return;}
-  var good=function(){if(started)return;started=true;auto=true;say("Music on. OK pauses it, up and down change the tune, left and right change the painting.",8000);},
+  var noYT=wantYT()&&!ytReady;
+  var good=function(){if(started)return;started=true;auto=true;
+      if(noYT)say((MUSIC==="winston"?"George Winston":"YouTube")+" could not play: YouTube did not load on this TV within 30 seconds. The built-in Christmas jazz is on instead.",60000);
+      else say("Music on. OK pauses it, up and down change the tune, left and right change the painting.",8000);},
       bad=function(){if(started)return;try{audio.pause();}catch(e){}
-        hint.textContent="This TV wants one press of OK to start the music.";hint.classList.remove("gone");clearTimeout(say.t);
+        hint.textContent=(noYT?"YouTube did not load on this TV within 30 seconds, so the built-in jazz will play instead. ":"")+"This TV wants one press of OK to start the music.";hint.classList.remove("gone");clearTimeout(say.t);
         if(autoTry<8)setTimeout(autoStart,autoTry<4?3000:15000);};
   var p;try{audio.muted=false;p=playSynced();}catch(e){bad();return;}
   if(p&&p.then)p.then(good,bad);else setTimeout(function(){if(!audio.paused)good();else bad();},2500);}
