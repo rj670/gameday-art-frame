@@ -399,7 +399,7 @@ var YT_LEN={"20n0bwPswfU":327,"bAWjngwMqOg":209,"cXOB4jv1iLE":230,"P-cVkUHLa2E":
 var videoMode=false;try{videoMode=localStorage.getItem("gaf-mode")==="video";}catch(e){}   /* Vince Guaraldi Trio all-day album; two carol jazz piano sets */
 var audio=new Audio(),order=[],trackIx=0,started=false,ytReady=false,ytPlayer=null,ytOn=false,ytIx=0,ytFails=0,ytOwn=null;
 var ytbox=document.getElementById("ytbox"),panel=document.getElementById("panel"),ytlink=document.getElementById("ytlink");
-audio.volume=.6;audio.preload="none";
+audio.volume=.4;   /* music level: lowered a third (was .6) at Rj's request, Dec 10 2026 */audio.preload="none";
 order=CAROLS.slice();
 /* where a looping list of songs stands right now: which song and how many seconds in */
 function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(tot>0))return null;
@@ -442,7 +442,7 @@ function ytStart(){ytOn=true;ytFails=0;ytbox.hidden=false;audio.pause();document
   clearTimeout(ytWatch);ytWatch=setTimeout(function(){try{if(ytOn&&(!ytPlayer||!ytPlayer.getPlayerState||ytPlayer.getPlayerState()!==1))ytGiveUp();}catch(e){ytGiveUp();}},10000);
   if(ytPlayer){ytSynced();return;}
   ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,origin:location.origin},
-    events:{onReady:function(){ytSynced();},
+    events:{onReady:function(){try{ytPlayer.setVolume(66);}catch(e){}ytSynced();},
       onStateChange:function(e){if(e.data===1)ytFails=0;if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
       onError:function(){ytFails++;manual=true;if(ytFails>=ytSources().length)ytGiveUp();else ytLoad(ytIx+1);}}});}
 window.onYouTubeIframeAPIReady=function(){ytReady=true;};
