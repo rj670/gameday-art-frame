@@ -176,9 +176,17 @@ var ROTATE_MIN=3;                  // minutes each painting stays up
    A skip with the arrows plays on that TV only; it rejoins the others at the next painting change or song end. */
 var EPOCH=Date.UTC(2026,11,1),clockFix=0;
 function now(){return Date.now()+clockFix;}
-/* if this TV's own clock is more than 3 s off, use the web server's clock instead */
-try{var cr=new XMLHttpRequest(),c0=Date.now();cr.open("HEAD",location.href.split("#")[0],true);
-  cr.onload=function(){var d=Date.parse(cr.getResponseHeader("Date")||""),mid=(c0+Date.now())/2;if(d>0&&Math.abs(d+500-mid)>3000)clockFix=d+500-mid;};cr.send();}catch(e){}
+/* set this TV's clock from the web server's clock to about a tenth of a second, so both TVs count the same time:
+   the server's Date header only shows whole seconds, so ask a few times a second and catch the moment the second ticks over */
+function clockSync(){var tries=[],prev=null,n=0;
+  function ask(){var a=Date.now(),x=new XMLHttpRequest();try{x.open("HEAD",location.pathname+"?clk="+a,true);}catch(e){return;}
+    x.onload=function(){var b=Date.now(),d=Date.parse(x.getResponseHeader("Date")||"");n++;
+      if(d>0){if(prev&&d>prev.d&&d-prev.d<=1000)tries.push(d-(prev.b+a)/2);prev={b:b,d:d};}
+      if(tries.length>=3||n>=60){if(tries.length){tries.sort(function(p,q){return p-q;});var off=tries[(tries.length-1)>>1];if(Math.abs(off)<36e5)clockFix=off;}return;}
+      setTimeout(ask,90);};
+    x.onerror=function(){};x.send();}
+  ask();}
+clockSync();setInterval(clockSync,30*60000);
 /* Rest of the 2026 regular season, saved from ESPN's schedule on 7 Dec 2026: [kickoff UTC, away, home, 1 if the time is not set yet] */
 var SCHED=[["2026-12-07T01:20Z","HOU","PIT",0],["2026-12-08T01:15Z","DAL","SEA",0],["2026-12-11T01:15Z","MIN","NE",0],["2026-12-13T18:00Z","ATL","CLE",0],["2026-12-13T18:00Z","CHI","MIA",0],["2026-12-13T18:00Z","DEN","NYJ",0],["2026-12-13T18:00Z","HOU","WSH",0],["2026-12-13T18:00Z","IND","PHI",0],["2026-12-13T18:00Z","KC","CIN",0],["2026-12-13T18:00Z","NO","CAR",0],["2026-12-13T18:00Z","TB","BAL",0],["2026-12-13T18:00Z","TEN","DET",0],["2026-12-13T21:05Z","LAC","LV",0],["2026-12-13T21:25Z","LAR","SF",0],["2026-12-13T21:25Z","NYG","SEA",0],["2026-12-14T01:20Z","BUF","GB",0],["2026-12-15T01:15Z","PIT","JAX",0],["2026-12-18T01:15Z","SF","LAC",0],["2026-12-19T22:00Z","SEA","PHI",0],["2026-12-20T01:20Z","CHI","BUF",0],["2026-12-20T18:00Z","ATL","WSH",0],["2026-12-20T18:00Z","BAL","PIT",0],["2026-12-20T18:00Z","CIN","CAR",0],["2026-12-20T18:00Z","CLE","NYG",0],["2026-12-20T18:00Z","IND","TEN",0],["2026-12-20T18:00Z","JAX","HOU",0],["2026-12-20T18:00Z","MIA","GB",0],["2026-12-20T18:00Z","NO","TB",0],["2026-12-20T21:05Z","NYJ","ARI",0],["2026-12-20T21:25Z","DAL","LAR",0],["2026-12-20T21:25Z","DEN","LV",0],["2026-12-21T01:20Z","DET","MIN",0],["2026-12-22T01:15Z","NE","KC",0],["2026-12-25T01:15Z","HOU","PHI",0],["2026-12-25T18:00Z","GB","CHI",0],["2026-12-25T21:30Z","BUF","DEN",0],["2026-12-26T01:15Z","LAR","SEA",0],["2026-12-27T05:00Z","CAR","PIT",1],["2026-12-27T05:00Z","CIN","IND",1],["2026-12-27T05:00Z","TB","ATL",1],["2026-12-27T05:00Z","WSH","MIN",1],["2026-12-27T18:00Z","ARI","NO",0],["2026-12-27T18:00Z","CLE","BAL",0],["2026-12-27T18:00Z","LAC","MIA",0],["2026-12-27T18:00Z","NE","NYJ",0],["2026-12-27T21:05Z","TEN","LV",0],["2026-12-27T21:25Z","SF","KC",0],["2026-12-28T01:20Z","JAX","DAL",0],["2026-12-29T01:15Z","NYG","DET",0],["2027-01-01T01:15Z","BAL","CIN",0],["2027-01-03T05:00Z","DEN","NE",1],["2027-01-03T05:00Z","KC","LAC",1],["2027-01-03T05:00Z","LAR","TB",1],["2027-01-03T05:00Z","WSH","JAX",1],["2027-01-03T18:00Z","BUF","MIA",0],["2027-01-03T18:00Z","IND","CLE",0],["2027-01-03T18:00Z","MIN","NYJ",0],["2027-01-03T18:00Z","NO","ATL",0],["2027-01-03T18:00Z","NYG","DAL",0],["2027-01-03T18:00Z","PIT","TEN",0],["2027-01-03T18:00Z","SEA","CAR",0],["2027-01-03T21:05Z","LV","ARI",0],["2027-01-03T21:25Z","DET","CHI",0],["2027-01-04T01:20Z","PHI","SF",0],["2027-01-05T01:15Z","HOU","GB",0],["2027-01-10T05:00Z","ATL","CAR",1],["2027-01-10T05:00Z","CHI","MIN",1],["2027-01-10T05:00Z","CLE","CIN",1],["2027-01-10T05:00Z","DAL","WSH",1],["2027-01-10T05:00Z","DET","GB",1],["2027-01-10T05:00Z","JAX","IND",1],["2027-01-10T05:00Z","LAC","DEN",1],["2027-01-10T05:00Z","LV","KC",1],["2027-01-10T05:00Z","MIA","NE",1],["2027-01-10T05:00Z","NYJ","BUF",1],["2027-01-10T05:00Z","PHI","NYG",1],["2027-01-10T05:00Z","PIT","BAL",1],["2027-01-10T05:00Z","SEA","LAR",1],["2027-01-10T05:00Z","SF","ARI",1],["2027-01-10T05:00Z","TB","NO",1],["2027-01-10T05:00Z","TEN","HOU",1]];
 var LIVE_URLS=["https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",   /* live scores; the next two are backups for when the first will not answer */
@@ -411,10 +419,23 @@ function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,now());seekTo
   return play(x.i);}
 audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CAROL_LEN,now());if(x.i===trackIx){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
 audio.addEventListener("ended",function(){if(!ytOn)playSynced();});
-setInterval(function(){   /* keep each TV on the shared schedule */
-  if(!started||ytOn||manual||held||audio.paused||audio.readyState<1)return;
+/* keep each TV on the shared schedule: every 10 s, and again whenever the page comes back into view or the sound restarts after a stall.
+   If the music stopped by itself (not paused with OK), start it again at the right spot; if it is off by more than half a second, jump back into place. */
+var lastSeek=0;
+function resync(force){
+  if(!started||ytOn||manual||held)return;
+  if(audio.paused){playSynced();return;}
+  if(audio.readyState<2)return;
   var x=spot(CAROL_LEN,now());if(x.i!==trackIx){playSynced();return;}
-  if(Math.abs(audio.currentTime-x.at)>1.5){try{audio.currentTime=x.at;}catch(e){}}},10000);
+  var off=Math.abs(audio.currentTime-x.at),t=Date.now();
+  if(off>.5&&(force||off>3||t-lastSeek>30000)){lastSeek=t;try{audio.currentTime=x.at+.1;}catch(e){}}}
+setInterval(function(){resync(false);},10000);
+var stalled=false;
+audio.addEventListener("waiting",function(){stalled=true;});
+audio.addEventListener("playing",function(){if(stalled){stalled=false;setTimeout(function(){resync(true);},1500);}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){resync(true);},1000);});
+window.addEventListener("focus",function(){setTimeout(function(){resync(true);},1000);});
+window.addEventListener("online",function(){clockSync();setTimeout(function(){resync(true);},3000);});
 audio.addEventListener("error",function(){if(started&&!ytOn)setTimeout(function(){manual=true;play(trackIx+1);},2000);});
 function say(t,ms){hint.textContent=t;hint.classList.remove("gone");clearTimeout(say.t);say.t=setTimeout(function(){hint.classList.add("gone");},ms||5000);}
 function parseYT(u){u=String(u||"").trim();var m;
