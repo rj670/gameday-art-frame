@@ -435,6 +435,15 @@ var YT_LEN={"20n0bwPswfU":327,"bAWjngwMqOg":209,"cXOB4jv1iLE":230,"P-cVkUHLa2E":
   "N7tKrZG_6Gk":205,"K77PRzIq_yk":189,
   "QmvykyCYQ8o":29133,"ollqlWr1z8U":6347,"6oD1uYkbc9Y":5420,   /* the earlier Christmas jazz: Charlie Brown Christmas album, two carol jazz sets */
   "vKfp-iRdp6o":10858,"fe4zTNf4mQg":12611,"CppFWixyIEs":11206,"pxOcN5WIXlU":11309,"Qx3pBiVpT30":10998,"zEVifkNnvoU":12003};
+/* Per-TV sound timing: TVs delay their sound by different amounts. Open the page with #lead=500 to play this TV's music
+   500 ms earlier (a minus number plays it later; #lead=0 clears it). The number is kept in this TV's browser, so later
+   reloads keep it even without the #. */
+var LEAD=0;
+function readLead(){var m=String(location.hash||"").match(/lead=(-?\d+(?:\.\d+)?)/i);
+  if(m){LEAD=Math.max(-5000,Math.min(5000,parseFloat(m[1])))||0;try{localStorage.setItem("gaf-lead",String(LEAD));}catch(e){}}
+  else{try{LEAD=parseFloat(localStorage.getItem("gaf-lead"))||0;}catch(e){LEAD=0;}}}
+readLead();
+function soundNow(){return now()+LEAD;}   /* the moment this TV's music should be at */
 var videoMode=false;try{videoMode=localStorage.getItem("gaf-mode")==="video";}catch(e){}   /* Vince Guaraldi Trio all-day album; two carol jazz piano sets */
 var audio=new Audio(),order=[],trackIx=0,started=false,ytReady=false,ytPlayer=null,ytOn=false,ytIx=0,ytFails=0,ytOwn=null;
 var ytbox=document.getElementById("ytbox"),panel=document.getElementById("panel"),ytlink=document.getElementById("ytlink");
@@ -445,10 +454,10 @@ function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(t
   var p=((ms-EPOCH)/1000)%tot;for(i=0;i<lens.length;i++){if(p<lens[i])return{i:i,at:p};p-=lens[i];}return{i:0,at:0};}
 var manual=false,held=false,seekTo=-1;
 function play(i){trackIx=(i+order.length)%order.length;audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
-function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,now());seekTo=x.at;
+function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,soundNow());seekTo=x.at;
   if(x.i===trackIx&&audio.src&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}seekTo=-1;var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
   return play(x.i);}
-audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CAROL_LEN,now());if(x.i===trackIx){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
+audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CAROL_LEN,soundNow());if(x.i===trackIx){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
 audio.addEventListener("ended",function(){if(!ytOn)playSynced();});
 /* keep each TV on the shared schedule: every 10 s, and again whenever the page comes back into view or the sound restarts after a stall.
    If the music stopped by itself (not paused with OK), start it again at the right spot; if it is off by more than half a second, jump back into place. */
@@ -457,10 +466,11 @@ function resync(force){
   if(!started||ytOn||manual||held)return;
   if(audio.paused){playSynced();return;}
   if(audio.readyState<2)return;
-  var x=spot(CAROL_LEN,now());if(x.i!==trackIx){playSynced();return;}
+  var x=spot(CAROL_LEN,soundNow());if(x.i!==trackIx){playSynced();return;}
   var off=Math.abs(audio.currentTime-x.at),t=Date.now();
   if(off>(force?.15:.5)&&(force||off>3||t-lastSeek>30000)){lastSeek=t;try{audio.currentTime=x.at+.05;}catch(e){}}}
 setInterval(function(){resync(false);},10000);
+window.addEventListener("hashchange",function(){readLead();resync(true);});
 var stalled=false;
 audio.addEventListener("waiting",function(){stalled=true;});
 /* a song streamed from far away starts a moment late after the jump into place; once it plays, nudge it the rest of the way */
@@ -480,11 +490,11 @@ function setMode(v){videoMode=!!v;document.body.classList.toggle("video",videoMo
 function ytLens(){var src=ytSources(),l=[];for(var i=0;i<src.length;i++){if(!src[i].v||!YT_LEN[src[i].v])return null;l.push(YT_LEN[src[i].v]);}return l;}
 function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[ytIx];
   try{if(x.list)ytPlayer.loadPlaylist({list:x.list,listType:"playlist",index:0});else ytPlayer.loadVideoById(x.v);}catch(e){ytGiveUp();}}
-function ytSynced(){manual=false;held=false;var l=ytLens();if(!l){ytLoad(ytIx);return;}var x=spot(l,now()),src=ytSources();ytIx=x.i;
+function ytSynced(){manual=false;held=false;var l=ytLens();if(!l){ytLoad(ytIx);return;}var x=spot(l,soundNow()),src=ytSources();ytIx=x.i;
   try{ytPlayer.loadVideoById({videoId:src[x.i].v,startSeconds:Math.floor(x.at)});}catch(e){ytGiveUp();}}
 setInterval(function(){   /* keep YouTube on the shared schedule too */
   if(!ytOn||!ytPlayer||manual||held)return;var l=ytLens();if(!l)return;
-  try{if(ytPlayer.getPlayerState()!==1)return;var x=spot(l,now());if(x.i!==ytIx){ytSynced();return;}
+  try{if(ytPlayer.getPlayerState()!==1)return;var x=spot(l,soundNow());if(x.i!==ytIx){ytSynced();return;}
     if(Math.abs(ytPlayer.getCurrentTime()-x.at)>2)ytPlayer.seekTo(x.at,true);}catch(e){}},10000);
 function ytGiveUp(){ytOn=false;document.body.classList.remove("video");ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();say("YouTube would not play here, so the built-in Christmas jazz is on.",7000);}
 /* TV browsers allow sound only from a press: start the jazz player silently during the press so it can take over later */
@@ -524,7 +534,7 @@ function ok(){
     else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: U.S. Air Force Band (Airmen of Note, Diplomats) and U.S. Marine Band, public domain; Dee Yan-Key (CC BY-NC-SA); Kevin MacLeod, incompetech.com (CC BY)",12000);}
     return;}
   if(ytOn){try{if(ytPlayer.getPlayerState()===1){held=true;ytPlayer.pauseVideo();say("Music paused",2500);}
-    else{held=false;var l=ytLens();if(l&&!manual){var x=spot(l,now());if(x.i===ytIx)ytPlayer.seekTo(x.at,true);else{ytSynced();say("Music on",2500);return;}}ytPlayer.playVideo();say("Music on",2500);}}catch(e){}return;}
+    else{held=false;var l=ytLens();if(l&&!manual){var x=spot(l,soundNow());if(x.i===ytIx)ytPlayer.seekTo(x.at,true);else{ytSynced();say("Music on",2500);return;}}ytPlayer.playVideo();say("Music on",2500);}}catch(e){}return;}
   if(audio.paused){if(manual){held=false;var p=audio.play();if(p&&p.catch)p.catch(function(){});}else playSynced();say("Music on",2500);}else{held=true;audio.pause();say("Music paused",2500);}
 }
 function nextTune(d){if(!started)return;manual=true;held=false;if(ytOn){var x=ytSources()[ytIx]||{};try{if(x.list){if(d>0)ytPlayer.nextVideo();else ytPlayer.previousVideo();}else ytLoad(ytIx+d);}catch(e){}}else play(trackIx+d);}
