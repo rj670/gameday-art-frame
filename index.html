@@ -498,7 +498,7 @@ try{ytOwn=parseYT(localStorage.getItem("gaf-yt"));}catch(e){}
    played from the official uploads on YouTube (George Winston - Topic), nothing copied here. Pick it on a TV by opening the page with
    #music=winston (#music=jazz goes back to the jazz); that TV's browser keeps the choice. Every screen on Winston plays the same spot.
    YouTube wants its player seen and at least 200 px, so a small album picture shows in the lower corner while it plays.
-   If YouTube will not play within 30 s, the jazz takes over and the reason shows on screen for a minute. Volumes are per track so it sits at the jazz level
+   If YouTube will not play within 30 s (time spent on YouTube ads not counted), the jazz takes over and the reason shows on screen for a minute. Volumes are per track so it sits at the jazz level
    (from YouTube's own loudness numbers, 11 Dec 2026). */
 var WINSTON=["vx3nAN5AUUY","AhQSF53o5p8","yNurxbFSuVE","tixs_b7axjo","6ezIAy2Zapw","HeKDGVSKAlI","qGCyvUohdcw","o1szl2y9jzo","J16U04eUSkM","me5CRo9SPdE","LgeGVP0q7AI","4QI6qCqE9NY","HbCKHN-GanM","x0D395xBY78","7YpjdutOtoc","NXHkXSJTIxE","Dv0UoevHh28","Hzk1EopXIzs","mRnKObVDmVs"];
 var WIN_VOL={"vx3nAN5AUUY":13,"AhQSF53o5p8":13,"yNurxbFSuVE":15,"tixs_b7axjo":12,"6ezIAy2Zapw":13,"HeKDGVSKAlI":12,"qGCyvUohdcw":21,"o1szl2y9jzo":23,"J16U04eUSkM":19,"me5CRo9SPdE":19,"LgeGVP0q7AI":36,"4QI6qCqE9NY":21,"HbCKHN-GanM":21,"x0D395xBY78":65,"7YpjdutOtoc":38,"NXHkXSJTIxE":22,"Dv0UoevHh28":15,"Hzk1EopXIzs":18,"mRnKObVDmVs":38};
@@ -509,17 +509,17 @@ function readMusic(){var m=String(location.hash||"").match(/music=(\w+)/i);
   document.body.classList.toggle("winston",MUSIC==="winston");}
 readMusic();
 function wantYT(){return videoMode||!!ytOwn||MUSIC==="winston";}
-function ytVol(){try{var id=(ytPlayer.getVideoData()||{}).video_id;ytPlayer.setVolume(WIN_VOL[id]||66);}catch(e){}}
+function ytVol(){try{var id=ytExpected()||(ytPlayer.getVideoData()||{}).video_id;ytPlayer.setVolume(WIN_VOL[id]||66);}catch(e){}}
 function ytSources(){return ytOwn?[ytOwn]:(videoMode?VID_PICKS:(MUSIC==="winston"?WINSTON:YT_PICKS)).map(function(v){return{v:v};});}
 function setMode(v){videoMode=!!v;document.body.classList.toggle("video",videoMode&&ytOn);try{localStorage.setItem("gaf-mode",videoMode?"video":"art");}catch(e){}}
 function ytLens(){var src=ytSources(),l=[];for(var i=0;i<src.length;i++){if(!src[i].v||!YT_LEN[src[i].v])return null;l.push(YT_LEN[src[i].v]);}return l;}
-function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[ytIx];
+function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[ytIx];ytWant=0;
   try{if(x.list)ytPlayer.loadPlaylist({list:x.list,listType:"playlist",index:0});else ytPlayer.loadVideoById(x.v);}catch(e){ytGiveUp();}}
-function ytSynced(){manual=false;held=false;var l=ytLens();if(!l){ytLoad(ytIx);return;}var x=spot(l,soundNow()),src=ytSources();ytIx=x.i;
-  try{ytPlayer.loadVideoById({videoId:src[x.i].v,startSeconds:Math.floor(x.at)});}catch(e){ytGiveUp();}}
+function ytSynced(){manual=false;held=false;var l=ytLens();if(!l){ytLoad(ytIx);return;}var x=spot(l,soundNow()),src=ytSources();ytIx=x.i;ytWant=Math.floor(x.at);
+  try{ytPlayer.loadVideoById({videoId:src[x.i].v,startSeconds:ytWant});}catch(e){ytGiveUp();}}
 setInterval(function(){   /* keep YouTube on the shared schedule too */
   if(!ytOn||!ytPlayer||manual||held)return;var l=ytLens();if(!l)return;
-  try{if(ytPlayer.getPlayerState()!==1)return;var x=spot(l,soundNow());if(x.i!==ytIx){ytSynced();return;}
+  try{if(ytPlayer.getPlayerState()!==1||ytInAd())return;var x=spot(l,soundNow());if(x.i!==ytIx){ytSynced();return;}
     if(Math.abs(ytPlayer.getCurrentTime()-x.at)>2)ytPlayer.seekTo(x.at,true);}catch(e){}},10000);
 /* When YouTube will not play, say why on screen for a minute (Rj, 11 Dec 2026) and play the built-in jazz instead. */
 var ytLastErr=0;
@@ -529,7 +529,7 @@ var YT_ERR={2:"YouTube said the song address was bad (error 2)",5:"YouTube said 
 var YT_STATE={"-1":"had not started","0":"had stopped","2":"was paused by the TV's browser, which may block sound until a button is pressed","3":"was still loading","5":"was loaded but would not start"};
 function ytWhy(){try{var st=ytPlayer&&ytPlayer.getPlayerState?ytPlayer.getPlayerState():null;
   if(st===null||st===undefined)return "the YouTube player never opened";return "YouTube "+(YT_STATE[String(st)]||"was stuck (state "+st+")")+" after 30 seconds";}catch(e){return "the YouTube player stopped answering";}}
-function ytGiveUp(why){ytOn=false;ytMuted=false;clearTimeout(ytWatch);clearTimeout(ytWatch2);clearTimeout(ytWatch3);document.body.classList.remove("video");ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}
+function ytGiveUp(why){ytOn=false;ytMuted=false;clearInterval(ytMon);clearTimeout(ytWatch);clearTimeout(ytWatch2);clearTimeout(ytWatch3);document.body.classList.remove("video");ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}
   var msg="George Winston could not play: "+(why||ytWhy())+". The built-in Christmas jazz is on instead.";
   if(!videoMode&&!ytOwn&&MUSIC!=="winston")msg=msg.replace("George Winston","The YouTube music");
   if(videoMode)msg=msg.replace("George Winston","The moving painting");
@@ -542,17 +542,33 @@ var ytWatch=0,ytWatch2=0,ytWatch3=0,ytMuted=false;
 function ytPlaying(){try{return !!(ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()===1);}catch(e){return false;}}
 /* a song that started with the sound off: turn the sound up now it plays, then check it kept playing with sound */
 function ytUnmute(){ytMuted=false;try{ytPlayer.unMute();}catch(e){}ytVol();
-  setTimeout(function(){if(!ytOn)return;var bad=false;try{bad=ytPlayer.isMuted()||ytPlayer.getPlayerState()!==1;}catch(e){bad=true;}
+  setTimeout(function chk(){if(!ytOn)return;if(ytInAd()){setTimeout(chk,4000);return;}var bad=false;try{bad=ytPlayer.isMuted()||ytPlayer.getPlayerState()!==1;}catch(e){bad=true;}
     if(bad)ytGiveUp("this TV's browser let YouTube play only with the sound off");},4000);}
+/* YouTube ads (Rj, 11 Dec 2026: on the basement TV two ads ran before Winston and the jazz took over).
+   The player says nothing official about ads, so an ad is spotted when YouTube is playing or loading but the
+   length, the video or the position is not the song that was asked for. While one plays the start clock stops,
+   so ad time does not count toward the 10 s retry, the 18 s silent start or the 30 s limit. After 3 minutes of ads it gives up. */
+var ytWant=0,ytT0=0,ytLast=0,ytAdMs=0,ytStep=0,ytOkMs=0,ytMon=0,YT_AD_MAX=180000;
+function ytExpected(){var x=ytSources()[ytIx];return x&&x.v;}
+function ytInAd(){try{if(!ytPlayer||!ytPlayer.getPlayerState)return false;var st=ytPlayer.getPlayerState();if(st!==1&&st!==3)return false;
+  var id=ytExpected();if(!id)return false;var vd=(ytPlayer.getVideoData&&ytPlayer.getVideoData())||{};if(vd.video_id&&vd.video_id!==id)return true;
+  var len=YT_LEN[id],d=ytPlayer.getDuration();if(len&&d>0&&Math.abs(d-len)>3)return true;
+  if(st===1&&ytWant>8&&ytPlayer.getCurrentTime()<ytWant-5)return true;}catch(e){}return false;}
+function ytAdEnded(){try{var id=ytExpected(),len=YT_LEN[id],t=ytPlayer.getCurrentTime();return !!(len&&t<len-5);}catch(e){return false;}}
+function ytTick(){if(!ytOn){clearInterval(ytMon);return;}var t=Date.now(),dt=t-ytLast;ytLast=t;
+  if(ytInAd()){ytAdMs+=dt;ytOkMs=0;if(ytAdMs>YT_AD_MAX)ytGiveUp("YouTube kept playing ads for more than 3 minutes");return;}
+  if(ytPlaying()&&!ytMuted){ytOkMs+=dt;if(ytOkMs>=5000)clearInterval(ytMon);return;}   /* the song is playing with sound: done watching */
+  ytOkMs=0;var run=t-ytT0-ytAdMs;   /* time spent waiting, not counting ads */
+  if(ytStep<1&&run>=10000){ytStep=1;if(!ytPlaying()){try{ytPlayer.playVideo();}catch(e){}}}   /* stuck: try starting it again */
+  if(ytStep<2&&run>=18000){ytStep=2;if(!ytPlaying()){try{ytMuted=true;ytPlayer.mute();ytPlayer.playVideo();}catch(e){}}}   /* still stuck: start it silently, sound comes up once it plays */
+  if(run>=30000&&(!ytPlaying()||ytMuted))ytGiveUp(ytAdMs>0?ytWhy()+" (after "+Math.round(ytAdMs/1000)+" seconds of ads, which were not counted)":null);}
 function ytStart(){ytOn=true;ytFails=0;ytMuted=false;ytbox.hidden=false;audio.pause();document.body.classList.toggle("video",videoMode);
-  clearTimeout(ytWatch);clearTimeout(ytWatch2);clearTimeout(ytWatch3);
-  ytWatch=setTimeout(function(){if(ytOn&&!ytPlaying()){try{ytPlayer.playVideo();}catch(e){}}},10000);   /* stuck: try starting it again */
-  ytWatch2=setTimeout(function(){if(ytOn&&!ytPlaying()){try{ytMuted=true;ytPlayer.mute();ytPlayer.playVideo();}catch(e){}}},18000);   /* still stuck: start it silently, sound comes up once it plays */
-  ytWatch3=setTimeout(function(){if(ytOn&&(!ytPlaying()||ytMuted))ytGiveUp();},30000);
+  clearTimeout(ytWatch);clearTimeout(ytWatch2);clearTimeout(ytWatch3);clearInterval(ytMon);
+  ytT0=Date.now();ytLast=ytT0;ytAdMs=0;ytStep=0;ytOkMs=0;ytMon=setInterval(ytTick,1000);
   if(ytPlayer){ytSynced();return;}
   ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,origin:location.origin},
     events:{onReady:function(){ytVol();ytSynced();},
-      onStateChange:function(e){if(e.data===1){ytFails=0;if(ytMuted)ytUnmute();else ytVol();}if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
+      onStateChange:function(e){if(e.data===1){ytFails=0;if(ytMuted)ytUnmute();else ytVol();}if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytAdEnded()){setTimeout(function(){try{if(ytOn&&ytPlayer.getPlayerState()===0){if(ytLens())ytSynced();else ytLoad(ytIx+1);}}catch(x){}},15000);return;}if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
       onError:function(e){ytFails++;ytLastErr=e&&e.data;manual=true;if(ytFails>=ytSources().length)ytGiveUp(YT_ERR[ytLastErr]||("YouTube refused every song (error "+ytLastErr+")"));else ytLoad(ytIx+1);}}});}
 window.onYouTubeIframeAPIReady=function(){ytReady=true;};
 if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";tag.async=true;tag.onerror=function(){};document.head.appendChild(tag);}
