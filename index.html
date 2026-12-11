@@ -109,6 +109,7 @@ body.idle{cursor:none}
 /* YouTube picture mode: the video is the picture, nothing sits in front of it, and the plaque hangs beneath like a gallery label */
 body.video .art,body.video .rail,body.video .sheen{display:none}
 body.video .stage{background:#0b0906}
+body.winston:not(.video) .ytbox{z-index:6;opacity:1;width:max(calc(var(--u)*17.8),356px);height:max(calc(var(--u)*10),200px)}
 body.video .ytbox{left:calc(var(--u)*4.22);top:0;bottom:auto;width:calc(var(--u)*91.56);height:calc(var(--u)*51.5);border:0;box-shadow:none}
 body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-width:calc(var(--u)*35);padding:0;background:none;font-size:calc(var(--u)*.78)}
 .hint{max-width:calc(var(--u)*46);position:absolute;right:calc(var(--f) + var(--u)*1.2);bottom:calc(var(--f) + var(--u)*1.2);margin:0;
@@ -436,7 +437,8 @@ var YT_LEN={"20n0bwPswfU":327,"bAWjngwMqOg":209,"cXOB4jv1iLE":230,"P-cVkUHLa2E":
   "1CAGBV0g8gY":187,"DSQBTBnm_pM":192,"FFqn3czOUE8":201,"-T3Vsn7TDQc":213,"aK5zkGiqH7s":248,"16ImtqP4Nhs":226,"2EWDNgDFUuQ":480,"PjFtj10ioXA":172,
   "N7tKrZG_6Gk":205,"K77PRzIq_yk":189,
   "QmvykyCYQ8o":29133,"ollqlWr1z8U":6347,"6oD1uYkbc9Y":5420,   /* the earlier Christmas jazz: Charlie Brown Christmas album, two carol jazz sets */
-  "vKfp-iRdp6o":10858,"fe4zTNf4mQg":12611,"CppFWixyIEs":11206,"pxOcN5WIXlU":11309,"Qx3pBiVpT30":10998,"zEVifkNnvoU":12003};
+  "vKfp-iRdp6o":10858,"vx3nAN5AUUY":624.2,"AhQSF53o5p8":405.2,"yNurxbFSuVE":523.8,"tixs_b7axjo":253.7,"6ezIAy2Zapw":463.4,"HeKDGVSKAlI":161.6,"qGCyvUohdcw":339.1,"o1szl2y9jzo":248.2,"J16U04eUSkM":157.9,"me5CRo9SPdE":195.8,"LgeGVP0q7AI":76.8,"4QI6qCqE9NY":240.3,"HbCKHN-GanM":116.8,"x0D395xBY78":114.7,"7YpjdutOtoc":136.3,"NXHkXSJTIxE":323.7,"Dv0UoevHh28":296.6,"Hzk1EopXIzs":232.5,"mRnKObVDmVs":246.3,
+  "fe4zTNf4mQg":12611,"CppFWixyIEs":11206,"pxOcN5WIXlU":11309,"Qx3pBiVpT30":10998,"zEVifkNnvoU":12003};
 /* Per-TV sound timing: TVs delay their sound by different amounts. Open the page with #lead=500 to play this TV's music
    500 ms earlier (a minus number plays it later; #lead=0 clears it). The number is kept in this TV's browser, so later
    reloads keep it even without the #. */
@@ -473,7 +475,11 @@ function resync(force){
   var off=Math.abs(audio.currentTime-x.at),t=Date.now();
   if(off>(force?.15:.5)&&(force||off>3||t-lastSeek>30000)){lastSeek=t;try{audio.currentTime=x.at+.05;}catch(e){}}}
 setInterval(function(){resync(false);},10000);
-window.addEventListener("hashchange",function(){readLead();resync(true);});
+window.addEventListener("hashchange",function(){readLead();var was=MUSIC;readMusic();
+  if(was!==MUSIC&&started){manual=false;held=false;ytIx=0;
+    if(wantYT()&&ytReady){unlockAudio();ytStart();say(MUSIC==="winston"?"George Winston: Autumn and December.":"Back to the Christmas jazz.",6000);}
+    else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();say("Christmas jazz.",4000);}return;}
+  resync(true);});
 var stalled=false;
 audio.addEventListener("waiting",function(){stalled=true;});
 /* a song streamed from far away starts a moment late after the jump into place; once it plays, nudge it the rest of the way */
@@ -488,7 +494,23 @@ function parseYT(u){u=String(u||"").trim();var m;
   if((m=u.match(/(?:v=|youtu\.be\/|\/embed\/|\/live\/|\/shorts\/)([A-Za-z0-9_-]{11})/)))return{v:m[1]};
   if(/^[A-Za-z0-9_-]{11}$/.test(u))return{v:u};return null;}
 try{ytOwn=parseYT(localStorage.getItem("gaf-yt"));}catch(e){}
-function ytSources(){return ytOwn?[ytOwn]:(videoMode?VID_PICKS:YT_PICKS).map(function(v){return{v:v};});}
+/* George Winston playlist (Rj, 11 Dec 2026): his solo piano albums Autumn (1980) then December (1982), in album order, about 85 minutes,
+   played from the official uploads on YouTube (George Winston - Topic), nothing copied here. Pick it on a TV by opening the page with
+   #music=winston (#music=jazz goes back to the jazz); that TV's browser keeps the choice. Every screen on Winston plays the same spot.
+   YouTube wants its player seen and at least 200 px, so a small album picture shows in the lower corner while it plays.
+   If YouTube will not play within 10 s, the jazz takes over. Volumes are per track so it sits at the jazz level
+   (from YouTube's own loudness numbers, 11 Dec 2026). */
+var WINSTON=["vx3nAN5AUUY","AhQSF53o5p8","yNurxbFSuVE","tixs_b7axjo","6ezIAy2Zapw","HeKDGVSKAlI","qGCyvUohdcw","o1szl2y9jzo","J16U04eUSkM","me5CRo9SPdE","LgeGVP0q7AI","4QI6qCqE9NY","HbCKHN-GanM","x0D395xBY78","7YpjdutOtoc","NXHkXSJTIxE","Dv0UoevHh28","Hzk1EopXIzs","mRnKObVDmVs"];
+var WIN_VOL={"vx3nAN5AUUY":13,"AhQSF53o5p8":13,"yNurxbFSuVE":15,"tixs_b7axjo":12,"6ezIAy2Zapw":13,"HeKDGVSKAlI":12,"qGCyvUohdcw":21,"o1szl2y9jzo":23,"J16U04eUSkM":19,"me5CRo9SPdE":19,"LgeGVP0q7AI":36,"4QI6qCqE9NY":21,"HbCKHN-GanM":21,"x0D395xBY78":65,"7YpjdutOtoc":38,"NXHkXSJTIxE":22,"Dv0UoevHh28":15,"Hzk1EopXIzs":18,"mRnKObVDmVs":38};
+var MUSIC="jazz";
+function readMusic(){var m=String(location.hash||"").match(/music=(\w+)/i);
+  if(m){MUSIC=/^winston/i.test(m[1])?"winston":"jazz";try{localStorage.setItem("gaf-music",MUSIC);}catch(e){}}
+  else{try{MUSIC=localStorage.getItem("gaf-music")==="winston"?"winston":"jazz";}catch(e){MUSIC="jazz";}}
+  document.body.classList.toggle("winston",MUSIC==="winston");}
+readMusic();
+function wantYT(){return videoMode||!!ytOwn||MUSIC==="winston";}
+function ytVol(){try{var id=(ytPlayer.getVideoData()||{}).video_id;ytPlayer.setVolume(WIN_VOL[id]||66);}catch(e){}}
+function ytSources(){return ytOwn?[ytOwn]:(videoMode?VID_PICKS:(MUSIC==="winston"?WINSTON:YT_PICKS)).map(function(v){return{v:v};});}
 function setMode(v){videoMode=!!v;document.body.classList.toggle("video",videoMode&&ytOn);try{localStorage.setItem("gaf-mode",videoMode?"video":"art");}catch(e){}}
 function ytLens(){var src=ytSources(),l=[];for(var i=0;i<src.length;i++){if(!src[i].v||!YT_LEN[src[i].v])return null;l.push(YT_LEN[src[i].v]);}return l;}
 function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[ytIx];
@@ -508,8 +530,8 @@ function ytStart(){ytOn=true;ytFails=0;ytbox.hidden=false;audio.pause();document
   clearTimeout(ytWatch);ytWatch=setTimeout(function(){try{if(ytOn&&(!ytPlayer||!ytPlayer.getPlayerState||ytPlayer.getPlayerState()!==1))ytGiveUp();}catch(e){ytGiveUp();}},10000);
   if(ytPlayer){ytSynced();return;}
   ytPlayer=new YT.Player("yt",{width:"100%",height:"100%",playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,origin:location.origin},
-    events:{onReady:function(){try{ytPlayer.setVolume(66);}catch(e){}ytSynced();},
-      onStateChange:function(e){if(e.data===1)ytFails=0;if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
+    events:{onReady:function(){ytVol();ytSynced();},
+      onStateChange:function(e){if(e.data===1){ytFails=0;ytVol();}if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
       onError:function(){ytFails++;manual=true;if(ytFails>=ytSources().length)ytGiveUp();else ytLoad(ytIx+1);}}});}
 window.onYouTubeIframeAPIReady=function(){ytReady=true;};
 if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";tag.async=true;tag.onerror=function(){};document.head.appendChild(tag);}
@@ -520,8 +542,8 @@ function full(){try{if(!document.fullscreenElement){var p=stage.requestFullscree
 /* start the music on its own when the frame opens; a press of OK is only needed where the TV's browser blocks sound until then */
 var auto=false,filled=false,autoTry=0;
 function autoStart(){if(started)return;autoTry++;
-  if((videoMode||ytOwn)&&!ytReady&&autoTry<6){setTimeout(autoStart,1500);return;}
-  if(ytReady&&(videoMode||ytOwn)){started=true;auto=true;ytStart();hint.classList.add("gone");return;}
+  if(wantYT()&&!ytReady&&autoTry<6){setTimeout(autoStart,1500);return;}
+  if(ytReady&&wantYT()){started=true;auto=true;ytStart();hint.classList.add("gone");return;}
   var good=function(){if(started)return;started=true;auto=true;say("Music on. OK pauses it, up and down change the tune, left and right change the painting.",8000);},
       bad=function(){if(started)return;try{audio.pause();}catch(e){}
         hint.textContent="This TV wants one press of OK to start the music.";hint.classList.remove("gone");clearTimeout(say.t);
@@ -533,7 +555,7 @@ setTimeout(autoStart,800);setTimeout(full,600);   /* go full screen on its own w
 function ok(){
   if(started&&auto&&!filled&&!document.fullscreenElement){filled=true;full();say("OK again pauses the music.",4000);return;}
   if(!started){started=true;full();
-    if(ytReady&&(videoMode||ytOwn)){unlockAudio();ytStart();say(videoMode?"OK pauses. Up and down change the video, V goes back to the paintings, M picks a different YouTube link.":"OK pauses the music. Left and right change the painting, up and down change the music, V shows a moving YouTube painting.",12000);}
+    if(ytReady&&wantYT()){unlockAudio();ytStart();say(videoMode?"OK pauses. Up and down change the video, V goes back to the paintings, M picks a different YouTube link.":"OK pauses the music. Left and right change the painting, up and down change the music, V shows a moving YouTube painting.",12000);}
     else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: Kevin MacLeod, incompetech.com (CC BY 4.0); U.S. Air Force Band (Airmen of Note, Diplomats), public domain; Dee Yan-Key (CC BY-NC-SA)",12000);}
     return;}
   if(ytOn){try{if(ytPlayer.getPlayerState()===1){held=true;ytPlayer.pauseVideo();say("Music paused",2500);}
@@ -546,7 +568,7 @@ panel.addEventListener("submit",function(e){e.preventDefault();unlockAudio();var
   if(!x){say("That does not look like a YouTube link. Paste the address of a video or a playlist.",6000);return;}
   ytOwn=x;try{localStorage.setItem("gaf-yt",ytlink.value.trim());}catch(err){}panel.hidden=true;started=true;ytIx=0;ytStart();stage.focus();});
 document.getElementById("ytreset").addEventListener("click",function(){ytOwn=null;try{localStorage.removeItem("gaf-yt");}catch(e){}panel.hidden=true;started=true;ytIx=0;
-  if(videoMode){unlockAudio();ytStart();}else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(x){}playSynced();}stage.focus();});
+  if(wantYT()){unlockAudio();ytStart();}else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(x){}playSynced();}stage.focus();});
 document.getElementById("ytclose").addEventListener("click",function(){panel.hidden=true;stage.focus();});
 panel.addEventListener("click",function(e){e.stopPropagation();});ytbox.addEventListener("click",function(e){e.stopPropagation();});
 stage.addEventListener("click",ok);
@@ -560,7 +582,7 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="m"||e.key==="M"){openPanel();e.preventDefault();}
   else if(e.key==="v"||e.key==="V"){if(!ytReady){say("The moving YouTube painting works once this page is on its own web address.",6000);}
     else{setMode(!videoMode);started=true;ytIx=0;full();
-      if(videoMode||ytOwn){unlockAudio();ytStart();}else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(x){}playSynced();}
+      if(wantYT()){unlockAudio();ytStart();}else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(x){}playSynced();}
       say(videoMode?"Moving painting from YouTube. Up and down change it, V goes back to the paintings.":"Back to the paintings.",6000);}e.preventDefault();}
   else if(e.key==="f"||e.key==="F"){try{if(document.fullscreenElement)document.exitFullscreen();else full();}catch(x){}}
 });
