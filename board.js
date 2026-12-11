@@ -1,5 +1,5 @@
 /* Gameday Art Frame: morning board.
-   From 6:30 to 9:30 AM (Eastern) a card over the painting shows today's weather
+   From 8:00 to 10:00 AM (Eastern) a card over the painting shows today's weather
    and yesterday's sales. The rest of the day the frame is only art.
 
    Privacy: this file and the public page hold no sales figures. The figures are
@@ -16,7 +16,7 @@
 (function () {
   "use strict";
   var PLACE = "Durham", LAT = 36.05, LON = -78.915, TZ = "America/New_York";
-  var START = 6 * 60 + 30, END = 9 * 60 + 30;           // minutes after midnight, Eastern
+  var START = 8 * 60, END = 10 * 60;           // minutes after midnight, Eastern
   var DATA_URL = "https://sbxogzducelntnseyfrp.supabase.co/rest/v1/rpc/gaf_board";   // private: answers only a TV that sends a valid board key
   var DATA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNieG9nemR1Y2VsbnRuc2V5ZnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODQ4NjIsImV4cCI6MjExMTQ2MDg2Mn0.w_Y1I1UM7IpusFskicQzOfZr8jTM9tpiwiJauEmmqug";  // public by design; opens nothing here without the board key
   var KEY_STORE = "gaf-board-key", OFF_STORE = "gaf-board-off", CACHE = "gaf-board-cache";
