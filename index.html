@@ -167,9 +167,40 @@ var ART=[
  {n:11,title:"Winter Landscape",by:"J. Griffier, c. 1700",snow:.7}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;});
-/* Music: U.S. Marine Band jazz combo, Christmas Jazz Medley (2007, public domain, U.S. government recording);
-   Dee Yan-Key, Jazzy Bells (CC BY-NC-SA 4.0); Kevin MacLeod, Deck the Halls A (incompetech.com, CC BY 4.0) */
-var CAROLS=["jazz1.mp3","jazz2.mp3","jazz3.mp3"],CAROL_LEN=[491.724,161.176,247.51];   /* seconds */
+/* Music, all free to use on a public page:
+   U.S. Marine Band jazz combo, Christmas Jazz Medley (2007, public domain, U.S. government recording);
+   Dee Yan-Key, Jazzy Bells (CC BY-NC-SA 4.0); Kevin MacLeod, Deck the Halls A (incompetech.com, CC BY 4.0);
+   U.S. Air Force Band jazz ensembles, the Airmen of Note and the Diplomats (public domain, U.S. government recordings),
+   played straight from Wikimedia Commons, where they are kept. Lengths in seconds, measured 11 Dec 2026. */
+var WM="https://upload.wikimedia.org/wikipedia/commons/";
+function wm(dir,name){return WM+dir+"/"+encodeURIComponent(name.replace(/ /g,"_"));}
+var SONGS=[["jazz1.mp3",491.724],["jazz2.mp3",161.176],["jazz3.mp3",247.51],
+  [wm("4/44","Hark, the Herald Angels Sing - Airmen of Note - United States Air Force Band.mp3"),477.784],
+  [wm("5/5c","O Christmas Tree - Airmen of Note - United States Air Force Band.mp3"),347.407],
+  [wm("9/90","We Three Kings - Airmen of Note - United States Air Force Band.mp3"),360.599],
+  [wm("7/77","Go Tell It on the Mountain - Airmen of Note - United States Air Force Band.mp3"),452.837],
+  [wm("a/a8","Good King Wenceslas and His Merry Band - Airmen of Note - United States Air Force Band.mp3"),245.319],
+  [wm("2/2b","December Makes Me Feel This Way - Airmen of Note - United States Air Force Band.mp3"),515.975],
+  [wm("6/6c","Away in a Manger - Airmen of Note - United States Air Force Band.mp3"),340.035],
+  [wm("8/82","05-The Airmen of Note-Christmas Time is Here-Winter Wonderland.mp3"),363.733],
+  [wm("6/65","11-The Airmen of Note-Christmas Time is Here-Frosty the Snowman.mp3"),366.708],
+  [wm("4/4b","Auld Lang Cha Cha Cha.ogg"),217.073],
+  [wm("6/6f","It Came Upon the Midnight Clear - Diplomats - United States Air Force Band.mp3"),359.555],
+  [wm("c/c9","Go Tell It on the Mountain - Diplomats - United States Air Force Band.mp3"),304.775],
+  [wm("3/3a","O Come, O Come Emmanuel - Diplomats - United States Air Force Band.mp3"),279.724],
+  [wm("5/51","Joy to the World - Diplomats - United States Air Force Band.mp3"),268.256]];
+/* The playing order: eight shuffled passes through all the songs (about 13 hours), worked out the same way on every TV,
+   so both play the same song at the same moment. A song never plays twice in a row, also where one pass meets the next
+   and where the 13 hours start over. */
+var CAROLS=[],CAROL_LEN=[];
+(function(){var seed=20261201;
+  function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;}
+  var n=SONGS.length,P=8,first=-1,last=-1;
+  for(var p=0;p<P;p++){var o=[],i;for(i=0;i<n;i++)o.push(i);
+    for(var g=0;g<100;g++){for(i=n-1;i>0;i--){var k=Math.floor(rnd()*(i+1)),t=o[i];o[i]=o[k];o[k]=t;}
+      if(o[0]!==last&&(p<P-1||o[n-1]!==first))break;}
+    if(p===0)first=o[0];last=o[n-1];
+    for(i=0;i<n;i++){CAROLS.push(SONGS[o[i]][0]);CAROL_LEN.push(SONGS[o[i]][1]);}}})();
 var ROTATE_MIN=3;                  // minutes each painting stays up
 /* Sync: every TV works out the painting, the plaque line and the song (and the point in the song) from the clock,
    counted from one shared start, so all screens show and play the same thing at the same moment.
@@ -385,7 +416,7 @@ function refresh(tries){
 }
 render(true);refresh();
 
-/* music: the three built-in Christmas jazz tracks.
+/* music: the built-in Christmas jazz (17 songs, see SONGS above).
    Browsers only allow sound after a press, so the first OK or click starts it. */
 /* The music is the built-in Christmas jazz above (Rj, 10 Dec 2026: YouTube stayed silent in the TV's browser).
    YouTube is used only for the moving painting (V) or a link picked with M; if it is not playing within 10 s the jazz takes over.
@@ -428,11 +459,12 @@ function resync(force){
   if(audio.readyState<2)return;
   var x=spot(CAROL_LEN,now());if(x.i!==trackIx){playSynced();return;}
   var off=Math.abs(audio.currentTime-x.at),t=Date.now();
-  if(off>.5&&(force||off>3||t-lastSeek>30000)){lastSeek=t;try{audio.currentTime=x.at+.1;}catch(e){}}}
+  if(off>(force?.15:.5)&&(force||off>3||t-lastSeek>30000)){lastSeek=t;try{audio.currentTime=x.at+.05;}catch(e){}}}
 setInterval(function(){resync(false);},10000);
 var stalled=false;
 audio.addEventListener("waiting",function(){stalled=true;});
-audio.addEventListener("playing",function(){if(stalled){stalled=false;setTimeout(function(){resync(true);},1500);}});
+/* a song streamed from far away starts a moment late after the jump into place; once it plays, nudge it the rest of the way */
+audio.addEventListener("playing",function(){stalled=false;setTimeout(function(){resync(true);},1500);});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){resync(true);},1000);});
 window.addEventListener("focus",function(){setTimeout(function(){resync(true);},1000);});
 window.addEventListener("online",function(){clockSync();setTimeout(function(){resync(true);},3000);});
@@ -489,7 +521,7 @@ function ok(){
   if(started&&auto&&!filled&&!document.fullscreenElement){filled=true;full();say("OK again pauses the music.",4000);return;}
   if(!started){started=true;full();
     if(ytReady&&(videoMode||ytOwn)){unlockAudio();ytStart();say(videoMode?"OK pauses. Up and down change the video, V goes back to the paintings, M picks a different YouTube link.":"OK pauses the music. Left and right change the painting, up and down change the music, V shows a moving YouTube painting.",12000);}
-    else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: U.S. Marine Band; Dee Yan-Key (CC BY-NC-SA); Kevin MacLeod, incompetech.com (CC BY)",12000);}
+    else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: U.S. Air Force Band (Airmen of Note, Diplomats) and U.S. Marine Band, public domain; Dee Yan-Key (CC BY-NC-SA); Kevin MacLeod, incompetech.com (CC BY)",12000);}
     return;}
   if(ytOn){try{if(ytPlayer.getPlayerState()===1){held=true;ytPlayer.pauseVideo();say("Music paused",2500);}
     else{held=false;var l=ytLens();if(l&&!manual){var x=spot(l,now());if(x.i===ytIx)ytPlayer.seekTo(x.at,true);else{ytSynced();say("Music on",2500);return;}}ytPlayer.playVideo();say("Music on",2500);}}catch(e){}return;}
