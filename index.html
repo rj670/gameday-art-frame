@@ -74,18 +74,18 @@ body.idle{cursor:none}
 .st-flor .orn.bl{background-image:url(orn-flor-bl.webp?v=1)}.st-flor .orn.br{background-image:url(orn-flor-br.webp?v=1)}
 .st-flor .orn.t,.st-flor .orn.l,.st-flor .orn.r{display:none}
 
-/* brass plaque (Dec 12 2026: 20% smaller, and about 80% see-through: a faint brass rim and a light smoky glass field the frame shows through;
-   the lettering stays solid with a dark halo so it reads from across the room) */
+/* brass plaque (Dec 12 2026: 20% smaller and partly see-through. Rj found the 80% see-through field too faint on the basement TV, so the
+   smoky glass is now about 70% dark (the frame still shows through a little) and the brass rim is firmer; lettering solid with a dark halo) */
 .plaque{position:absolute;left:50%;bottom:calc(var(--f)*.27);transform:translate(-50%,50%);
   min-width:calc(var(--u)*20.8);max-width:calc(var(--u)*48);height:calc(var(--u)*2.4);box-sizing:border-box;padding:0;
   border:calc(var(--u)*.14) solid transparent;
-  border-image:linear-gradient(to bottom,rgba(243,226,166,.45),rgba(185,151,74,.4) 45%,rgba(138,106,38,.4) 55%,rgba(216,190,120,.45)) 1;
+  border-image:linear-gradient(to bottom,rgba(243,226,166,.8),rgba(185,151,74,.75) 45%,rgba(138,106,38,.75) 55%,rgba(216,190,120,.8)) 1;
   background:none;
-  box-shadow:0 0 0 calc(var(--u)*.04) rgba(50,35,8,.35)}
+  box-shadow:0 0 0 calc(var(--u)*.04) rgba(50,35,8,.5),0 calc(var(--u)*.1) calc(var(--u)*.4) rgba(0,0,0,.35)}
 .plaque b{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.56);height:100%;box-sizing:border-box;
   padding:0 calc(var(--u)*1.92);white-space:nowrap;
-  background:linear-gradient(to bottom,rgba(51,39,27,.22),rgba(40,30,21,.18) 55%,rgba(30,22,14,.22));
-  box-shadow:inset 0 0 0 calc(var(--u)*.05) rgba(214,186,116,.3);
+  background:linear-gradient(to bottom,rgba(40,30,20,.72),rgba(30,22,14,.68) 55%,rgba(22,16,10,.74));
+  box-shadow:inset 0 0 0 calc(var(--u)*.05) rgba(214,186,116,.4);
   font:700 calc(var(--u)*1.04)/1 var(--display);letter-spacing:.09em;color:var(--ink);
   text-shadow:0 0 calc(var(--u)*.3) rgba(0,0,0,.95),0 0 calc(var(--u)*.12) rgba(0,0,0,.95),0 calc(var(--u)*.05) calc(var(--u)*.08) rgba(0,0,0,.9);font-variant-numeric:lining-nums;transition:opacity .8s ease}
 .plaque b.swap{opacity:0}
