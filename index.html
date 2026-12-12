@@ -321,6 +321,17 @@ var ART=[
  ,{n:136,title:"Starry Night Over the Rhône",by:"V. van Gogh, 1888",set:"hw",lantern:[[17.5,45.3,.7],[27.5,41.5,.7],[37.6,42,.7],[45.5,42,.7],[55.5,43.4,.6],[22,40.9,.4]]}
  ,{n:137,title:"The Race Track (Death on a Pale Horse)",by:"A. P. Ryder, c. 1900",set:"hw"}
  ,{n:138,title:"The Course of Empire: Desolation",by:"T. Cole, 1836",set:"hw"}
+  /* Thanksgiving set (Nov 1 to Thanksgiving Day), added Dec 12 2026: Pilgrim feasts, harvest fields and autumn color; chimney, cooking-fire and train smoke, the Potato Eaters' lamp glows */
+ ,{n:139,title:"Thanksgiving at Plymouth",by:"J. Brownscombe, 1925",set:"tg",smoke:[[93.1,14.5,"l"]]}
+ ,{n:140,title:"The First Thanksgiving, 1621",by:"J. L. G. Ferris, c. 1915",set:"tg",smoke:[[43.5,18,"g"]]}
+ ,{n:141,title:"Catching the Turkey",by:"Grandma Moses",set:"tg",smoke:[[45.1,52.5,"l"],[82.7,63.5,"l"]]}
+ ,{n:142,title:"The Gleaners",by:"J.-F. Millet, 1857",set:"tg"}
+ ,{n:143,title:"The Angelus",by:"J.-F. Millet, 1859",set:"tg"}
+ ,{n:144,title:"The Potato Eaters",by:"V. van Gogh, 1885",set:"tg",lantern:[[44.8,25,1.2]]}
+ ,{n:145,title:"Autumn on the Hudson River",by:"J. F. Cropsey, 1860",set:"tg"}
+ ,{n:146,title:"Starrucca Viaduct, Pennsylvania",by:"J. F. Cropsey, 1865",set:"tg",smoke:[[45.3,55,"l"]]}
+ ,{n:147,title:"The Return of the Herd",by:"P. Bruegel the Elder, 1565",set:"tg"}
+ ,{n:148,title:"Autumn Oaks",by:"G. Inness, c. 1878",set:"tg"}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
@@ -747,8 +758,9 @@ setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();
    July 4th: Jul 1 to Jul 7
    Summer: Jun 1 to Aug 31 (Jul 1-7 shows the July 4th set)
    Halloween: Oct 1 to Oct 31
+   Thanksgiving: Nov 1 to Thanksgiving Day
    Any other day: winter pictures only (later holiday sets will add their own windows here).
-   Add #set=ny (or val, sp, ea, spring, jul4, summer, hw, xmas, winter) to the address to preview a set. */
+   Add #set=ny (or val, sp, ea, spring, jul4, summer, hw, tg, xmas, winter) to the address to preview a set. */
 var ALL=ART;
 function thanksgiving(y){var w=new Date(y,10,1).getDay();return 1+(4-w+7)%7+21;}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
@@ -764,11 +776,12 @@ function seasonOf(d){var m=d.getMonth()+1,day=d.getDate();
   if(m===7&&day<=7)return "jul4";
   if(m>=6&&m<=8)return "summer";
   if(m===10)return "hw";
+  if(m===11&&day<=thanksgiving(d.getFullYear()))return "tg";
   if(m===12||(m===11&&day>thanksgiving(d.getFullYear())))return "xmas";
   return "winter";}
 function setList(k){var l=ALL.filter(function(a){var s=a.set||"winter";return k==="xmas"?(s==="winter"||s==="xmas"):s===k;});
   return l.length?l:ALL.filter(function(a){return !a.set;});}
-var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|spring|sp|ea|jul4|summer|hw|winter)/i)||[])[1];
+var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|spring|sp|ea|jul4|summer|hw|tg|winter)/i)||[])[1];
 var SEASON=SET_FORCED?SET_FORCED.toLowerCase():seasonOf(new Date(now()));
 ART=setList(SEASON);
 function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEASON){SEASON=s;ART=setList(s);artIx=-1;}}

@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), hw = Halloween (Oct 1-31); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), hw = Halloween (Oct 1-31), tg = Thanksgiving (Nov 1 to Thanksgiving Day); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
  "paintings": [
   {
    "n": 1,
@@ -3427,6 +3427,136 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
    "license": "Public domain",
    "set": "hw"
+  },
+  {
+   "n": 139,
+   "file": "art139.jpg",
+   "title": "Thanksgiving at Plymouth",
+   "artist": "Jennie Augusta Brownscombe",
+   "byline": "J. Brownscombe, 1925",
+   "year": "1925",
+   "place": "Plymouth, Massachusetts",
+   "museum": "National Museum of Women in the Arts, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Thanksgiving_at_Plymouth,_1925,_Brownscombe.jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 140,
+   "file": "art140.jpg",
+   "title": "The First Thanksgiving, 1621",
+   "artist": "Jean Leon Gerome Ferris",
+   "byline": "J. L. G. Ferris, c. 1915",
+   "year": "c. 1912-1915",
+   "place": "Plymouth, Massachusetts",
+   "museum": "",
+   "source": "https://commons.wikimedia.org/wiki/File:The_First_Thanksgiving_cph.3g04961FXD.jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 141,
+   "file": "art141.jpg",
+   "title": "Catching the Turkey",
+   "artist": "Grandma Moses (Anna Mary Robertson Moses)",
+   "byline": "Grandma Moses",
+   "year": "",
+   "place": "New England farm",
+   "museum": "",
+   "source": "https://uploads4.wikiart.org/images/grandma-moses/not_detected_251645.jpg",
+   "license": "In copyright; personal display only (image from WikiArt)",
+   "set": "tg"
+  },
+  {
+   "n": 142,
+   "file": "art142.jpg",
+   "title": "The Gleaners",
+   "artist": "Jean-François Millet",
+   "byline": "J.-F. Millet, 1857",
+   "year": "1857",
+   "place": "Normandy, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_Gleaners_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 143,
+   "file": "art143.jpg",
+   "title": "The Angelus",
+   "artist": "Jean-François Millet",
+   "byline": "J.-F. Millet, 1859",
+   "year": "1857-1859",
+   "place": "Barbizon, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 144,
+   "file": "art144.jpg",
+   "title": "The Potato Eaters",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1885",
+   "year": "1885",
+   "place": "Nuenen, Netherlands",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Potato_Eaters_-_Vincent_Van_Gogh.jpg",
+   "license": "Public domain (photo on Wikimedia Commons)",
+   "set": "tg"
+  },
+  {
+   "n": 145,
+   "file": "art145.jpg",
+   "title": "Autumn on the Hudson River",
+   "artist": "Jasper Francis Cropsey",
+   "byline": "J. F. Cropsey, 1860",
+   "year": "1860",
+   "place": "Hudson River, New York",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Autumn--On_the_Hudson_River-1860-Jasper_Francis_Cropsey.jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 146,
+   "file": "art146.jpg",
+   "title": "Starrucca Viaduct, Pennsylvania",
+   "artist": "Jasper Francis Cropsey",
+   "byline": "J. F. Cropsey, 1865",
+   "year": "1865",
+   "place": "Lanesboro, Pennsylvania",
+   "museum": "Toledo Museum of Art",
+   "source": "https://commons.wikimedia.org/wiki/File:Jasper_Francis_Cropsey_-_Starrucca_Viaduct,_Pennsylvania_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 147,
+   "file": "art147.jpg",
+   "title": "The Return of the Herd",
+   "artist": "Pieter Bruegel the Elder",
+   "byline": "P. Bruegel the Elder, 1565",
+   "year": "1565",
+   "place": "Flemish countryside",
+   "museum": "Kunsthistorisches Museum, Vienna",
+   "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_(I)_-_The_Return_of_the_Herd_(1565).jpg",
+   "license": "Public domain",
+   "set": "tg"
+  },
+  {
+   "n": 148,
+   "file": "art148.jpg",
+   "title": "Autumn Oaks",
+   "artist": "George Inness",
+   "byline": "G. Inness, c. 1878",
+   "year": "c. 1878",
+   "place": "",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Autumn_Oaks_MET_ap87.8.8.jpg",
+   "license": "CC0",
+   "set": "tg"
   }
  ]
 }
