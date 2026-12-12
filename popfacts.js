@@ -17,7 +17,9 @@
    Which fact comes first moves on each time the painting comes round.
 
    Light on the TV: no script animation loop. One small element, CSS transform and opacity only; the bubble's shape is one SVG path
-   drawn when it appears. Placement keeps clear of the info card, the scrolling strip, the plaque and the on-screen hints,
+   drawn when it appears. Dec 12, after the basement TV ran busier: between bubbles the element is hidden outright (nothing to draw or
+   blend), the wobble swings four times after the pop-in and then holds still, the spot pings once, and no audio player is kept:
+   one is made for each pop and emptied when it ends. Placement keeps clear of the info card, the scrolling strip, the plaque and the on-screen hints,
    and stays inside the painting; a spot that can't fit a bubble is skipped.
 
    Address extras, all after "#":
@@ -67,7 +69,8 @@
              ["#ade0ff", "#2c84d4", "#0d2c4a"], ["#ffc98f", "#e2762a", "#4a2307"]];
   var css = document.createElement("style");
   css.textContent =
-    ".popf{position:absolute;z-index:4;left:0;top:0;pointer-events:none;--pu:calc(var(--u)*.8);opacity:0;transform:scale(.05)}" +
+    ".popf{position:absolute;z-index:4;left:0;top:0;pointer-events:none;--pu:calc(var(--u)*.8);opacity:0;transform:scale(.05);visibility:hidden}" +
+    ".popf.on,.popf.out{visibility:visible}" +
     ".popf.on{animation:pfIn .6s linear forwards}" +
     "@keyframes pfIn{0%{opacity:0;transform:scale(.05);animation-timing-function:cubic-bezier(.2,.8,.4,1)}12%{opacity:1}" +
     "50%{transform:scale(1.17);animation-timing-function:ease-in-out}70%{transform:scale(.92);animation-timing-function:ease-in-out}" +
@@ -75,7 +78,7 @@
     ".popf.out{animation:pfOut .22s ease-in forwards}" +
     "@keyframes pfOut{0%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(1.13)}100%{opacity:0;transform:scale(1.32)}}" +
     ".popf .pw{position:absolute;left:0;top:0;width:100%;height:100%}" +
-    ".popf.on .pw{animation:pfWob 2.4s ease-in-out .6s infinite alternate}" +
+    ".popf.on .pw{animation:pfWob 1.2s ease-in-out .6s 4 alternate}" +
     "@keyframes pfWob{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.6deg)}}" +
     ".popf svg{position:absolute;left:0;top:0;overflow:visible}" +
     ".popf .ps{fill:rgba(18,12,8,.2)}" +
@@ -83,7 +86,7 @@
     ".popf .ph{fill:#fff;opacity:.28}" +
     ".popf .pr{fill:var(--pff);stroke:var(--pfr)}" +
     ".popf .pp{fill:none;stroke:var(--pff);transform-box:fill-box;transform-origin:center;opacity:0}" +
-    ".popf.on .pp{animation:pfPing 1.1s ease-out .15s 2}" +
+    ".popf.on .pp{animation:pfPing 1.1s ease-out .15s 1}" +
     "@keyframes pfPing{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}" +
     ".popf p{position:absolute;margin:0;box-sizing:border-box;width:max-content;max-width:calc(var(--pu)*20);text-align:center;" +
     "padding:calc(var(--pu)*.85) calc(var(--pu)*1.5);font:600 calc(var(--pu)*1.26)/1.28 Fredoka,'Baloo 2','Comic Sans MS','Chalkboard SE',sans-serif;" +
@@ -106,12 +109,11 @@
 
   /* ---------- the bloop ---------- */
   /* bloop.wav (a bright two-step "bl-oop", 0.24 s) played through ordinary audio players, the same kind the jazz plays through, so the
-     TV browser lets it sound without a key press, just as it lets the music start. Two players take turns so a quick second pop still
-     sounds. Loudness follows the music's own volume (window.gafPop.music(), 0 when nothing plays): BLOOP x music volume, which puts the
+     TV browser lets it sound without a key press, just as it lets the music start. Each pop gets its own short-lived player.
+     Loudness follows the music's own volume (window.gafPop.music(), 0 when nothing plays): BLOOP x music volume, which puts the
      pop a little above the jazz, clearly heard on a TV speaker or soundbar; silent when the music is off.
      If the audio player refuses, a synthesized pop through Web Audio is tried instead (that path needs a key press on most TVs). */
-  var BLOOP = 0.55, players = [], pIx = 0;
-  try { for (var bi = 0; bi < 2; bi++) { var au = new Audio("bloop.wav?v=1"); au.preload = "auto"; players.push(au); } } catch (e) {}
+  var BLOOP = 0.55;
   var ac = null;
   function ctx() {
     if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { ac = new A(); } catch (e) { return null; } }
@@ -134,14 +136,18 @@
   }
   function bloop() {
     var lv = musicLevel(); if (!(lv > 0)) return;
-    var p = players[pIx++ % (players.length || 1)];
+    /* a player exists only for the pop itself: made when the bubble appears, emptied once the pop has played (the browser keeps
+       bloop.wav in its cache, so the next pop needs no new download) */
+    var p = null;
+    try { p = new Audio("bloop.wav?v=1"); } catch (e) {}
     if (!p) { synth(lv); return; }
+    function done() { try { p.onended = p.onerror = null; p.removeAttribute("src"); p.load(); } catch (e) {} }
     try {
       p.volume = Math.min(1, lv * BLOOP);
-      try { p.currentTime = 0; } catch (e) {}
+      p.onended = done; p.onerror = done;
       var r = p.play();
-      if (r && r.catch) r.catch(function () { synth(lv); });
-    } catch (e) { synth(lv); }
+      if (r && r.catch) r.catch(function () { done(); synth(lv); });
+    } catch (e) { done(); synth(lv); }
   }
 
   /* ---------- where things are on screen ---------- */
