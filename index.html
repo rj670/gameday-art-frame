@@ -295,6 +295,17 @@ var ART=[
  ,{n:116,title:"Niagara",by:"F. E. Church, 1857",set:"jul4"}
  ,{n:117,title:"The Oxbow",by:"T. Cole, 1836",set:"jul4"}
  ,{n:118,title:"Westward the Course of Empire Takes Its Way",by:"E. Leutze, 1861",set:"jul4"}
+  /* Summer set (Jun 1 to Aug 31, outside Jul 1-7), added Dec 12 2026: river parties, the sea and harvest; smoke from Constable's cottage, Monet's steamers and Seurat's factory */
+ ,{n:119,title:"The Hay Wain",by:"J. Constable, 1821",set:"summer",smoke:[[18.1,32.3,"l"],[2.1,20.6,"l"]]}
+ ,{n:120,title:"The Harvesters",by:"P. Bruegel the Elder, 1565",set:"summer"}
+ ,{n:121,title:"Luncheon of the Boating Party",by:"P.-A. Renoir, 1881",set:"summer"}
+ ,{n:122,title:"Garden at Sainte-Adresse",by:"C. Monet, 1867",set:"summer",smoke:[[63.2,37.3,"d"],[68.7,35.6,"d"],[81.3,37.3,"d"]]}
+ ,{n:123,title:"Breezing Up (A Fair Wind)",by:"W. Homer, 1876",set:"summer"}
+ ,{n:124,title:"Ground Swell",by:"E. Hopper, 1939",set:"summer"}
+ ,{n:125,title:"La Grenouillère",by:"P.-A. Renoir, 1869",set:"summer"}
+ ,{n:126,title:"Bathers at La Grenouillère",by:"C. Monet, 1869",set:"summer"}
+ ,{n:127,title:"Bathers at Asnières",by:"G. Seurat, 1884",set:"summer",smoke:[[45.6,17.1,"d"],[29.5,27,"l"]]}
+ ,{n:128,title:"Regattas at Argenteuil",by:"C. Monet, 1872",set:"summer"}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
@@ -619,8 +630,9 @@ setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();
    St. Patrick's: Mar 1 to Mar 17      Easter: Palm Sunday to Easter Monday (Mar 17 itself stays St. Patrick's)
    Spring: Mar 18 to May 31 (Easter week shows the Easter set)
    July 4th: Jul 1 to Jul 7
+   Summer: Jun 1 to Aug 31 (Jul 1-7 shows the July 4th set)
    Any other day: winter pictures only (later holiday sets will add their own windows here).
-   Add #set=ny (or val, sp, ea, spring, jul4, xmas, winter) to the address to preview a set. */
+   Add #set=ny (or val, sp, ea, spring, jul4, summer, xmas, winter) to the address to preview a set. */
 var ALL=ART;
 function thanksgiving(y){var w=new Date(y,10,1).getDay();return 1+(4-w+7)%7+21;}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
@@ -634,11 +646,12 @@ function seasonOf(d){var m=d.getMonth()+1,day=d.getDate();
   if(t>=es-7*864e5&&t<=es+1*864e5+36e5)return "ea";
   if((m===3&&day>=18)||m===4||m===5)return "spring";
   if(m===7&&day<=7)return "jul4";
+  if(m>=6&&m<=8)return "summer";
   if(m===12||(m===11&&day>thanksgiving(d.getFullYear())))return "xmas";
   return "winter";}
 function setList(k){var l=ALL.filter(function(a){var s=a.set||"winter";return k==="xmas"?(s==="winter"||s==="xmas"):s===k;});
   return l.length?l:ALL.filter(function(a){return !a.set;});}
-var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|spring|sp|ea|jul4|winter)/i)||[])[1];
+var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|spring|sp|ea|jul4|summer|winter)/i)||[])[1];
 var SEASON=SET_FORCED?SET_FORCED.toLowerCase():seasonOf(new Date(now()));
 ART=setList(SEASON);
 function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEASON){SEASON=s;ART=setList(s);artIx=-1;}}

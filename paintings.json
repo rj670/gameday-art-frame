@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -1484,6 +1484,136 @@
    "source": "https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
    "license": "Public domain",
    "set": "jul4"
+  },
+  {
+   "n": 119,
+   "file": "art119.jpg",
+   "title": "The Hay Wain",
+   "artist": "John Constable",
+   "byline": "J. Constable, 1821",
+   "year": "1821",
+   "place": "Flatford, Suffolk, England",
+   "museum": "National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 120,
+   "file": "art120.jpg",
+   "title": "The Harvesters",
+   "artist": "Pieter Bruegel the Elder",
+   "byline": "P. Bruegel the Elder, 1565",
+   "year": "1565",
+   "place": "Flanders",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 121,
+   "file": "art121.jpg",
+   "title": "Luncheon of the Boating Party",
+   "artist": "Pierre-Auguste Renoir",
+   "byline": "P.-A. Renoir, 1881",
+   "year": "1880-1881",
+   "place": "Chatou, on the Seine near Paris",
+   "museum": "The Phillips Collection, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 122,
+   "file": "art122.jpg",
+   "title": "Garden at Sainte-Adresse",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1867",
+   "year": "1867",
+   "place": "Sainte-Adresse, Normandy",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Jardin_à_Sainte-Adresse.jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 123,
+   "file": "art123.jpg",
+   "title": "Breezing Up (A Fair Wind)",
+   "artist": "Winslow Homer",
+   "byline": "W. Homer, 1876",
+   "year": "1873-1876",
+   "place": "Off Gloucester, Massachusetts",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Breezing_Up_(A_Fair_Wind).jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 124,
+   "file": "art124.jpg",
+   "title": "Ground Swell",
+   "artist": "Edward Hopper",
+   "byline": "E. Hopper, 1939",
+   "year": "1939",
+   "place": "Cape Cod, Massachusetts",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Ground_swell_2014.79.23.jpg",
+   "license": "CC0 (National Gallery of Art)",
+   "set": "summer"
+  },
+  {
+   "n": 125,
+   "file": "art125.jpg",
+   "title": "La Grenouillère",
+   "artist": "Pierre-Auguste Renoir",
+   "byline": "P.-A. Renoir, 1869",
+   "year": "1869",
+   "place": "Croissy-sur-Seine, near Paris",
+   "museum": "Nationalmuseum, Stockholm",
+   "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_La_Grenouillère.jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 126,
+   "file": "art126.jpg",
+   "title": "Bathers at La Grenouillère",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1869",
+   "year": "1869",
+   "place": "Croissy-sur-Seine, near Paris",
+   "museum": "National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Bathers_at_La_Grenouillère.jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 127,
+   "file": "art127.jpg",
+   "title": "Bathers at Asnières",
+   "artist": "Georges Seurat",
+   "byline": "G. Seurat, 1884",
+   "year": "1884",
+   "place": "Asnières-sur-Seine, near Paris",
+   "museum": "National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:Baigneurs_a_Asnieres.jpg",
+   "license": "Public domain",
+   "set": "summer"
+  },
+  {
+   "n": 128,
+   "file": "art128.jpg",
+   "title": "Regattas at Argenteuil",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1872",
+   "year": "1872",
+   "place": "Argenteuil, near Paris",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Regattas_at_Argenteuil_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "summer"
   }
  ]
 }
