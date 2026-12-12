@@ -242,17 +242,28 @@ window.addEventListener("resize",fit);fit();
 
 /* moving touches, drawn on a canvas over the painting */
 var cv=document.getElementById("fx"),cx=cv.getContext("2d"),fx=ART[0],flakes=[],puffs=[],emit=0,clock0=0,still=false;
+/* Smoothness on TV browsers (Dec 12 2026): the effects canvas is kept small (640 px wide, the browser scales it up) and redrawn
+   20 times a second, an even step of every third refresh on a 60 Hz screen. #fx=off turns the moving touches off on one TV (#fx=on back). */
+var FX_W=640,FX_MS=45,FX_OFF=false,DG={raf:0,draws:0,ms:0,max:0,gaps:0,last:0};
+function readFx(){var m=String(location.hash||"").match(/fx=(off|on)/i);
+  if(m){FX_OFF=/off/i.test(m[1]);try{localStorage.setItem("gaf-fx",FX_OFF?"off":"on");}catch(e){}}
+  else{try{FX_OFF=localStorage.getItem("gaf-fx")==="off";}catch(e){FX_OFF=false;}}
+  cv.style.display=FX_OFF?"none":"";}
+readFx();
 try{still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){}
 function sprite(r,g,b){var c=document.createElement("canvas");c.width=c.height=64;var k=c.getContext("2d"),gr=k.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,"rgba("+r+","+g+","+b+",1)");gr.addColorStop(.45,"rgba("+r+","+g+","+b+",.45)");gr.addColorStop(1,"rgba("+r+","+g+","+b+",0)");k.fillStyle=gr;k.fillRect(0,0,64,64);return c;}
 var SP={l:sprite(246,246,250),g:sprite(150,150,160),d:sprite(96,90,86),w:sprite(255,186,92),s:sprite(255,120,70),t:sprite(255,244,200)};
-function sizeFx(){var w=Math.min(cv.clientWidth*(window.devicePixelRatio||1),960)|0,h=(w*cv.clientHeight/Math.max(1,cv.clientWidth))|0;if(w>0&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;}}
+function sizeFx(){var w=Math.min(cv.clientWidth*(window.devicePixelRatio||1),FX_W)|0,h=(w*cv.clientHeight/Math.max(1,cv.clientWidth))|0;if(w>0&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;}}
 function seed(){flakes=[];var n=Math.round(110*(fx.snow||0));for(var i=0;i<n;i++)flakes.push({x:Math.random(),y:Math.random(),r:.0009+Math.random()*.0017,v:.012+Math.random()*.03,p:Math.random()*6.28,a:.45+Math.random()*.45});}
 function setFx(a,now){if(now){fx=a;puffs=[];seed();return;}cv.style.opacity=0;setTimeout(function(){fx=a;puffs=[];seed();cv.style.opacity=1;},1500);}
 function flick(t,k){return .5+.25*Math.sin(t*7.3+k*2.1)+.15*Math.sin(t*13.7+k*5.3)+.1*Math.sin(t*23.1+k);}
 function frame(ms){
   requestAnimationFrame(frame);
-  if(ms-clock0<28)return;   /* about 30 frames a second, evenly spaced on a 60 Hz screen */var dt=Math.min(.1,(ms-clock0)/1000),t=ms/1000;clock0=ms;
+  DG.raf++;if(DG.last&&ms-DG.last>70)DG.gaps++;DG.last=ms;
+  if(FX_OFF||ms-clock0<FX_MS)return;   /* about 20 frames a second, evenly spaced on a 60 Hz screen */var dt=Math.min(.15,(ms-clock0)/1000),t=ms/1000;clock0=ms;
+  var t0=performance.now();draw(dt,t);var dd=performance.now()-t0;DG.draws++;DG.ms+=dd;if(dd>DG.max)DG.max=dd;}
+function draw(dt,t){
   sizeFx();var W=cv.width,H=cv.height;if(!W)return;cx.clearRect(0,0,W,H);
   /* chimney smoke */
   emit+=dt;
@@ -310,6 +321,19 @@ function frame(ms){
   cx.globalAlpha=1;
 }
 seed();if(!still)requestAnimationFrame(frame);
+/* #diag shows how this TV is coping, top left, updated every 2 s: screen refreshes and effect frames per second, drawing time,
+   hitches (a gap of more than 70 ms), the browser's graphics, and the music's sync (offset, speed, jumps, re-buffers). */
+var diagBox=null,GPU="";
+function gpuName(){try{var c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");if(!g)return "no WebGL";
+  var e=g.getExtension("WEBGL_debug_renderer_info");return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):String(g.getParameter(g.RENDERER));}catch(x){return "unknown";}}
+function diagOn(){return /(^|[#&])diag\b/i.test(String(location.hash||""));}
+function diag(){var on=diagOn();if(!on){if(diagBox){diagBox.remove();diagBox=null;}return;}
+  if(!diagBox){diagBox=document.createElement("pre");diagBox.style.cssText="position:fixed;left:8px;top:8px;z-index:9;margin:0;padding:6px 9px;background:rgba(0,0,0,.75);color:#fff;font:14px/1.35 monospace;pointer-events:none";document.body.appendChild(diagBox);if(!GPU)GPU=gpuName();}
+  var s=2;diagBox.textContent="refresh "+(DG.raf/s).toFixed(0)+"/s  fx "+(DG.draws/s).toFixed(0)+"/s  draw "+(DG.draws?DG.ms/DG.draws:0).toFixed(1)+" ms (max "+DG.max.toFixed(1)+")  hitches "+DG.gaps+
+    "\nscreen "+window.innerWidth+"x"+window.innerHeight+" @"+(window.devicePixelRatio||1)+"  canvas "+cv.width+"x"+cv.height+(FX_OFF?" (fx off)":"")+"\ngpu "+GPU+
+    "\nmusic "+(audio.paused?"paused":"playing")+"  off "+AU.off.toFixed(2)+" s  speed "+AU.rate.toFixed(3)+"  jumps "+AU.seeks+"  rebuffers "+AU.stalls;
+  DG.raf=0;DG.draws=0;DG.ms=0;DG.max=0;}
+setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();diag();});
 
 /* paintings */
 var ROT_MS=ROTATE_MIN*60000;
@@ -458,7 +482,7 @@ function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(t
   var p=((ms-EPOCH)/1000)%tot;for(i=0;i<lens.length;i++){if(p<lens[i])return{i:i,at:p};p-=lens[i];}return{i:0,at:0};}
 var manual=false,held=false,seekTo=-1;
 var BASE_VOL=.4;
-function play(i){trackIx=(i+order.length)%order.length;audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[trackIx]||1));audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
+function play(i){setRate(1);trackIx=(i+order.length)%order.length;audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[trackIx]||1));audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
 function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,soundNow());seekTo=x.at;
   if(x.i===trackIx&&audio.src&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}seekTo=-1;var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
   return play(x.i);}
@@ -466,22 +490,28 @@ audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CARO
 audio.addEventListener("ended",function(){if(!ytOn)playSynced();});
 /* keep each TV on the shared schedule: every 10 s, and again whenever the page comes back into view or the sound restarts after a stall.
    If the music stopped by itself (not paused with OK), start it again at the right spot; if it is off by more than half a second, jump back into place. */
-var lastSeek=0;
+/* Dec 12 2026: jumping the song back into place every few seconds made it stutter on a slow TV (each jump starts a re-buffer, which
+   puts it behind again, which asked for another jump). Now a small drift is taken up by playing up to 3% faster or slower, which you
+   cannot hear; the song only jumps when it is more than 3 s out, and at most once a minute. */
+var lastSeek=0,AU={seeks:0,stalls:0,off:0,rate:1};
+function setRate(r){if(Math.abs(audio.playbackRate-r)<.002)return;try{audio.preservesPitch=true;audio.webkitPreservesPitch=true;}catch(e){}try{audio.playbackRate=r;}catch(e){}AU.rate=r;}
 function resync(force){
   if(!started||ytOn||manual||held)return;
   if(audio.paused){playSynced();return;}
   if(audio.readyState<2)return;
-  var x=spot(CAROL_LEN,soundNow());if(x.i!==trackIx){playSynced();return;}
-  var off=Math.abs(audio.currentTime-x.at),t=Date.now();
-  if(off>(force?.15:.5)&&(force||off>3||t-lastSeek>30000)){lastSeek=t;try{audio.currentTime=x.at+.05;}catch(e){}}}
-setInterval(function(){resync(false);},10000);
+  var x=spot(CAROL_LEN,soundNow());if(x.i!==trackIx){setRate(1);playSynced();return;}
+  var d=x.at-audio.currentTime,off=Math.abs(d),t=Date.now();AU.off=d;   /* d > 0: this TV is behind */
+  if(off>3&&t-lastSeek>60000){lastSeek=t;AU.seeks++;setRate(1);try{audio.currentTime=x.at+.05;}catch(e){}return;}
+  if(off<.08){setRate(1);return;}
+  setRate(1+Math.max(-.03,Math.min(.03,d/12)));}
+setInterval(function(){resync(false);},5000);
 window.addEventListener("hashchange",function(){readLead();var was=MUSIC;readMusic();
   if(was!==MUSIC&&started){manual=false;held=false;ytIx=0;
     if(wantYT()&&ytReady){unlockAudio();ytStart();say(MUSIC==="winston"?"George Winston: Autumn and December.":"Back to the Christmas jazz.",6000);}
     else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();say("Christmas jazz.",4000);}return;}
   resync(true);});
 var stalled=false;
-audio.addEventListener("waiting",function(){stalled=true;});
+audio.addEventListener("waiting",function(){stalled=true;AU.stalls++;});
 /* a song streamed from far away starts a moment late after the jump into place; once it plays, nudge it the rest of the way */
 audio.addEventListener("playing",function(){stalled=false;setTimeout(function(){resync(true);},1500);});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){resync(true);},1000);});
