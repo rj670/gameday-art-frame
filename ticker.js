@@ -74,7 +74,9 @@
   /* d is one day from the private function:
      { day, store:{net,orders}, shopify:{net,orders}, whatnot:{show,net,orders,packages},
        last_week_total, month_total, packages, units, avg_seconds, packers, clean_pct,
-       leaders:[{name,packages}], fastest:{name,avg_seconds}, biggest:{name,units}, sales_updated } */
+       leaders:[{name,packages}], fastest:{name,avg_seconds}, biggest:{name,units}, sales_updated,
+       last_packed:"6:40 PM" (Eastern, time of the day's last package),
+       packing_done: true once no package has been packed for an hour, or the day is over } */
   function build(d, label) {
     var out = [], tot = 0, have = false;
     out.push(item(label + " · " + dayLabel(d.day), null, "day"));
@@ -92,6 +94,7 @@
       out.push(item("TOTAL SALES", "<em>" + money(tot) + "</em>" + (+d.last_week_total > 0 ? change(tot, d.last_week_total) + " vs last " + wd : "")));
     }
     if (d.packages) out.push(item("PACKAGES OUT", "<em>" + num(d.packages) + "</em>" + (d.units ? " · " + num(d.units) + " items" : "")));
+    if (d.last_packed) out.push(item(d.packing_done ? "DONE PACKING" : "LAST PACKED", "<em>" + esc(d.last_packed) + "</em>"));
     if (d.avg_seconds) out.push(item("AVG PICK & PACK", "<em>" + secs(d.avg_seconds) + "</em> a package"));
     if (d.leaders && d.leaders.length) {
       var l = d.leaders.slice(0, 3).map(function (p, i) { return (i === 0 ? "&#9733; " : "") + esc(p.name) + " <em>" + num(p.packages) + "</em>"; }).join(" · ");
