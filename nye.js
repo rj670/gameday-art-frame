@@ -250,16 +250,16 @@ var ALS_F="Auld_Lang_Syne_New_Year's_Eve.ogg",ALS_URL=WM+"transcoded/a/ae/"+enco
 var alsSeek=-1,alsFail=false,ytHush=false,alsSoon=null;
 function alsPos(){var t=soundNow()+OFF,M=midOf(t),p=(t-M)/1000;return !OFFLINE&&p>=0&&p<ALS_LEN-.4?p:-1;}
 function isALS(){return String(audio.src||"").indexOf("Auld_Lang_Syne")>=0;}
-function alsOK(){return started&&!manual&&!held&&!alsFail;}
+function alsOK(){return started&&!manual&&!held&&!alsFail&&!(typeof asleep!=="undefined"&&asleep);}   /* not while the TV is off (Dec 12) */
 function playALS(p){setRate(1);seekTo=-1;audio.volume=Math.min(1,BASE_VOL*ALS_GAIN);
   if(!isALS()){alsSeek=p;audio.src=ALS_URL;}else{try{audio.currentTime=p;}catch(e){}}
   var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});return pr;}
 audio.addEventListener("loadedmetadata",function(){if(isALS()&&alsSeek>=0){var p=alsPos();if(p>=0){try{audio.currentTime=p;}catch(e){}}alsSeek=-1;}});
 /* back to the jazz: the player still thinks the song it had before midnight is loaded, so make it load the right one again */
 function toJazz(){if(isALS())trackIx=-1;return PS0();}
-audio.addEventListener("error",function(){if(isALS()){alsFail=true;setTimeout(function(){if(started&&!ytOn)toJazz();},2600);}});
+audio.addEventListener("error",function(){if(isALS()){alsFail=true;setTimeout(function(){if(started&&!ytOn&&!(typeof asleep!=="undefined"&&asleep))toJazz();},2600);}});
 var PS0=playSynced;playSynced=function(){var p=alsPos();if(p>=0&&!alsFail&&!ytOn){manual=false;held=false;return playALS(p);}if(isALS())return toJazz();return PS0.apply(this,arguments);};
-var RS0=resync;resync=function(force){var p=alsPos();
+var RS0=resync;resync=function(force){if(typeof asleep!=="undefined"&&asleep)return;var p=alsPos();
   if(p>=0&&alsOK()&&(!ytOn||ytHush)){if(!isALS()||audio.paused)return playALS(p);
     if(audio.readyState>=2&&Math.abs(p-audio.currentTime)>1.5){try{audio.currentTime=p;}catch(e){}}return;}
   if(isALS()&&p<0&&!ytOn){if(!manual&&!held)return toJazz();}

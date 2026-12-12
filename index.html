@@ -1018,7 +1018,7 @@ function eveTick(){EVE=eveAt(now());var ev=document.getElementById("eve");if(ev)
 eveTick();setInterval(eveTick,60000);
 window.gafEve={at:eveAt,sun:sunTimes,set:function(v){EVE=v;var ev=document.getElementById("eve");if(ev)ev.style.opacity=v;}};   /* for checking the look on a computer */
 /* for popfacts.js (Dec 12 2026): the shared clock, the painting timing, and how loud the music is right now (0 when nothing plays), so the bubbles' bloop can sit under it */
-window.gafPop={now:now,epoch:EPOCH,rot:ROT_MS,music:function(){try{if(ytOn){return ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()===1&&!ytPlayer.isMuted()?(ytPlayer.getVolume()/100)*BASE_VOL/.66:0;}return !audio.paused&&!audio.muted?audio.volume:0;}catch(e){return 0;}}};
+window.gafPop={now:now,epoch:EPOCH,rot:ROT_MS,music:function(){try{if(asleep)return 0;if(ytOn){return ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()===1&&!ytPlayer.isMuted()?(ytPlayer.getVolume()/100)*BASE_VOL/.66:0;}return !audio.paused&&!audio.muted?audio.volume:0;}catch(e){return 0;}}};
 order=CAROLS.slice();
 /* where a looping list of songs stands right now: which song and how many seconds in */
 function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(tot>0))return null;
@@ -1030,7 +1030,7 @@ function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,soundNow());s
   if(x.i===trackIx&&audio.src&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}seekTo=-1;var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
   return play(x.i);}
 audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CAROL_LEN,soundNow());if(x.i===trackIx){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
-audio.addEventListener("ended",function(){if(!ytOn)playSynced();});
+audio.addEventListener("ended",function(){if(!ytOn&&!asleep)playSynced();});
 /* keep each TV on the shared schedule: every 10 s, and again whenever the page comes back into view or the sound restarts after a stall.
    If the music stopped by itself (not paused with OK), start it again at the right spot; if it is off by more than half a second, jump back into place. */
 /* Dec 12 2026: jumping the song back into place every few seconds made it stutter on a slow TV (each jump starts a re-buffer, which
@@ -1039,7 +1039,7 @@ audio.addEventListener("ended",function(){if(!ytOn)playSynced();});
 var lastSeek=0,AU={seeks:0,stalls:0,off:0,rate:1};
 function setRate(r){if(Math.abs(audio.playbackRate-r)<.002)return;try{audio.preservesPitch=true;audio.webkitPreservesPitch=true;}catch(e){}try{audio.playbackRate=r;}catch(e){}AU.rate=r;}
 function resync(force){
-  if(!started||ytOn||manual||held)return;
+  if(asleep||!started||ytOn||manual||held)return;
   if(audio.paused){playSynced();return;}
   if(audio.readyState<2)return;
   var x=spot(CAROL_LEN,soundNow());if(x.i!==trackIx){setRate(1);playSynced();return;}
@@ -1060,6 +1060,24 @@ audio.addEventListener("playing",function(){stalled=false;setTimeout(function(){
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){resync(true);},1000);});
 window.addEventListener("focus",function(){setTimeout(function(){resync(true);},1000);});
 window.addEventListener("online",function(){clockSync();setTimeout(function(){resync(true);},3000);});
+/* Dec 12 2026: Rj "When I turn off the tv, the sound should go off too - it doesn't". On the basement Hisense the remote's off only
+   darkens the panel: the TV stays awake and TV Bro goes behind the home screen, still playing. So all sound (the jazz, YouTube, the
+   bubbles' bloop, Auld Lang Syne) pauses when the page says it is out of sight (hidden, page hide, freeze), and also when the screen
+   stops drawing: once a second the page asks for one screen refresh, and if none comes for 5 s it is treated as out of sight.
+   When it is back in sight it picks up at the right spot on the shared schedule, unless OK had paused it. */
+var asleep=false,sleepWhy="",hbAsk=0,hbGot=0,PN=window.performance&&performance.now?function(){return performance.now();}:Date.now;
+function sleepNow(why){if(asleep)return;asleep=true;sleepWhy=why;AU.sleeps=(AU.sleeps||0)+1;
+  try{audio.pause();}catch(e){}try{if(ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}clearInterval(ytMon);}
+function wakeNow(){if(!asleep)return;asleep=false;sleepWhy="";if(!started){autoStart();return;}if(held)return;
+  if(ytOn){try{ytStart();}catch(e){}}else setTimeout(function(){resync(true);},300);}
+document.addEventListener("visibilitychange",function(){if(document.hidden)sleepNow("hidden");else wakeNow();});
+window.addEventListener("pagehide",function(){sleepNow("pagehide");});
+window.addEventListener("pageshow",function(){if(!document.hidden)wakeNow();});
+document.addEventListener("freeze",function(){sleepNow("freeze");});
+document.addEventListener("resume",function(){if(!document.hidden)wakeNow();});
+setInterval(function(){var t=PN();
+  if(hbGot<hbAsk){if(t-hbAsk>5000)sleepNow("nodraw");return;}   /* still waiting for the last refresh */
+  hbAsk=t;requestAnimationFrame(function(){hbGot=PN();if(asleep&&!document.hidden)wakeNow();});},1000);
 audio.addEventListener("error",function(){if(started&&!ytOn)setTimeout(function(){manual=true;play(trackIx+1);},2000);});
 function say(t,ms){hint.textContent=t;hint.classList.remove("gone");clearTimeout(say.t);say.t=setTimeout(function(){hint.classList.add("gone");},ms||5000);}
 function parseYT(u){u=String(u||"").trim();var m;
@@ -1128,7 +1146,7 @@ function ytInAd(){try{if(!ytPlayer||!ytPlayer.getPlayerState)return false;var st
   var len=YT_LEN[id],d=ytPlayer.getDuration();if(len&&d>0&&Math.abs(d-len)>3)return true;
   if(st===1&&ytWant>8&&ytPlayer.getCurrentTime()<ytWant-5)return true;}catch(e){}return false;}
 function ytAdEnded(){try{var id=ytExpected(),len=YT_LEN[id],t=ytPlayer.getCurrentTime();return !!(len&&t<len-5);}catch(e){return false;}}
-function ytTick(){if(!ytOn){clearInterval(ytMon);return;}var t=Date.now(),dt=t-ytLast;ytLast=t;
+function ytTick(){if(!ytOn||asleep){clearInterval(ytMon);return;}var t=Date.now(),dt=t-ytLast;ytLast=t;
   if(ytInAd()){ytAdMs+=dt;ytOkMs=0;if(ytAdMs>YT_AD_MAX)ytGiveUp("YouTube kept playing ads for more than 3 minutes");return;}
   if(ytPlaying()&&!ytMuted){ytOkMs+=dt;if(ytOkMs>=5000)clearInterval(ytMon);return;}   /* the song is playing with sound: done watching */
   ytOkMs=0;var run=t-ytT0-ytAdMs;   /* time spent waiting, not counting ads */
@@ -1151,7 +1169,7 @@ function full(){try{if(!document.fullscreenElement){var p=stage.requestFullscree
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}catch(e){}}
 /* start the music on its own when the frame opens; a press of OK is only needed where the TV's browser blocks sound until then */
 var auto=false,filled=false,autoTry=0,autoT0=Date.now();
-function autoStart(){if(started)return;autoTry++;
+function autoStart(){if(started||asleep)return;autoTry++;
   if(wantYT()&&!ytReady&&Date.now()-autoT0<30000){setTimeout(autoStart,1500);return;}   /* give YouTube up to 30 s to load (was about 8 s) */
   if(ytReady&&wantYT()){started=true;auto=true;ytStart();hint.classList.add("gone");return;}
   var noYT=wantYT()&&!ytReady;
@@ -1210,7 +1228,7 @@ window.gafScope=function(c){return eval(c);};   /* lets nye.js (New Year's Eve) 
 <script src="ticker.js?v=2"></script>
 <script src="fireworks.js"></script>
 <script src="paintinfo.js?v=3"></script>
-<script src="nye.js?v=1"></script>
+<script src="nye.js?v=2"></script>
 <script src="popfacts.js?v=4"></script>
 <script src="hanukkah.js?v=1"></script>
 <script src="santa.js?v=1"></script>
