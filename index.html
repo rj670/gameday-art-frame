@@ -27,6 +27,8 @@ body.idle{cursor:none}
 .art{position:absolute;inset:var(--f);background:#b9b6c2;overflow:hidden}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 3s ease}
 .art img.on{opacity:1}
+.art video.loop{position:absolute;object-fit:fill;opacity:0;transition:opacity 1.5s ease;pointer-events:none;display:block}   /* moving paintings: a short Grok loop laid exactly over the still */
+.art video.loop.on{opacity:1}
 .art canvas{position:absolute;left:var(--cl,0);top:var(--ct,0);width:var(--cw,100%);height:var(--ch,100%);pointer-events:none;transition:opacity 1.4s ease;will-change:transform,opacity;transform:translateZ(0)}
 .art::after{content:"";position:absolute;inset:0;pointer-events:none;will-change:transform;transform:translateZ(0);
   box-shadow:inset 0 calc(var(--u)*.55) calc(var(--u)*.9) rgba(20,12,0,.55),inset calc(var(--u)*.35) 0 calc(var(--u)*.7) rgba(20,12,0,.38),inset calc(var(--u)*-.2) 0 calc(var(--u)*.5) rgba(20,12,0,.22),inset 0 calc(var(--u)*-.15) calc(var(--u)*.4) rgba(20,12,0,.2)}
@@ -146,28 +148,28 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
 /* Each painting: file, title, credit, and where the moving touches go (x,y in percent of the picture).
    smoke: chimney tops ("d" = dark smoke); glow: firelit windows [left, top, width, height]; sun and star: a slow pulse; snow: falling flakes. */
 var ART=[
- {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[9.7,53.9,1,3.8],[20.1,53.4,1,4]],figures:[{x:46.2,y:84.5,type:"dog"}]},
+ {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",loop:{vt:0.040865,vs:1.08616},snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[9.7,53.9,1,3.8],[20.1,53.4,1,4]],figures:[{x:46.2,y:84.5,type:"dog"}]},
  {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",snow:.5},
  {n:19,title:"Home to Thanksgiving",by:"Currier & Ives after Durrie, 1867",snow:.7,smoke:[[94,17,"g"]],glow:[[95.1,63.3,4.7,12.5]]},
  {n:7,title:"First Snow at Veneux-Nadon",by:"A. Sisley, 1878",snow:1,smoke:[[50.5,23,"g"]]},
- {n:15,title:"The Farmer's Home, Winter",by:"Currier & Ives after Durrie, 1863",snow:.8,smoke:[[48.5,41],[64.5,25]],glow:[[61.4,43.9,1.6,6.1],[68.6,43.5,1.3,6.5]],figures:[{x:42,y:65,type:"cow"},{x:78,y:58,type:"horse"}]},
- {n:14,title:"Skating on the Frozen Amstel",by:"A. van Breen, 1611",snow:.5,smoke:[[32.5,30,"d"]]},
+ {n:15,title:"The Farmer's Home, Winter",by:"Currier & Ives after Durrie, 1863",loop:{vt:0.040865,vs:1.08616},snow:.8,smoke:[[48.5,41],[64.5,25]],glow:[[61.4,43.9,1.6,6.1],[68.6,43.5,1.3,6.5]],figures:[{x:42,y:65,type:"cow"},{x:78,y:58,type:"horse"}]},
+ {n:14,title:"Skating on the Frozen Amstel",by:"A. van Breen, 1611",loop:{vt:0.040865,vs:1.08616},snow:.5,smoke:[[32.5,30,"d"]]},
  {n:3,title:"Winter Scene in New Haven",by:"G. H. Durrie, c. 1858",snow:.8,smoke:[[26,47.5]],glow:[[16.6,72.8,1.9,6.2],[30.8,72.1,2.1,6.9]]},
  {n:9,title:"Murol in the Snow",by:"V. Charreton, c. 1920",snow:1,smoke:[[77.5,5]]},
  {n:17,title:"The Farm-Yard in Winter",by:"Currier & Ives after Durrie, 1861",snow:.7,smoke:[[97.5,51]],figures:[{x:50,y:75,type:"cow"}]},
  {n:6,title:"Winter in Holland: Skating Scene",by:"A. van der Neer, 1645",snow:.4},
  {n:2,title:"Winter in the Country",by:"G. H. Durrie, c. 1859",snow:1,smoke:[[17.5,55]]},
- {n:16,title:"Skating Scene",by:"J. Toole, c. 1835",snow:.6,smoke:[[94,19],[47,45]]},
+ {n:16,title:"Skating Scene",by:"J. Toole, c. 1835",loop:{vt:0.040865,vs:1.08616},snow:.6,smoke:[[94,19],[47,45]]},
  {n:10,title:"A Winter Sky",by:"G. Inness, 1866",sun:[44.5,55]},
  {n:4,title:"New England Farm in Winter",by:"American, after 1850",snow:.9,smoke:[[97,5]],glow:[[75.1,48.9,4.45,10.6]]},
  {n:12,title:"The Park, Winter",by:"L. Kroll, 1923",snow:1},
  {n:20,title:"The Nativity",by:"Duccio, c. 1310",star:[48.5,19]},
  {n:13,title:"Santa Trinità dei Monti in the Snow",by:"A. Giroux, c. 1827",snow:.6},
  {n:8,title:"Woods in Winter",by:"C. W. Eaton, 1886",snow:1},
- {n:18,title:"Returning to Fort Frontenac by Sled",by:"G. Catlin, 1847",snow:.8,figures:[{x:62,y:65,type:"sled"},{x:68,y:68,type:"dog"}]},
+ {n:18,title:"Returning to Fort Frontenac by Sled",by:"G. Catlin, 1847",loop:{vt:0.047222,vs:1.10260},snow:.8,figures:[{x:62,y:65,type:"sled"},{x:68,y:68,type:"dog"}]},
  {n:11,title:"Winter Landscape",by:"J. Griffier, c. 1700",snow:.7}
 ];
-ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;});
+ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
    Kevin MacLeod (incompetech.com), CC BY 4.0: Deck the Halls A, Silent Night, Oh Holy Night, O Little Town of Bethlehem,
    Angels We Have Heard on High (piano, and clarinet/horn/strings), It Came Upon a Midnight Clear, Jingle Bells (Calm), Jesu, Joy of Man's Desiring;
@@ -236,7 +238,9 @@ var live=null,liveAt=0,queueIx=0,lastText="";
 function fit(){var W=window.innerWidth,H=window.innerHeight,u=Math.min(W,H*16/9)/100,R=document.documentElement.style;if(!(u>0))return;
   R.setProperty("--u",u+"px");R.setProperty("--sw",W+"px");R.setProperty("--sh",H+"px");
   var f=u*5.2,bw=W-2*f,bh=H-2*f,IR=2560/1310,cw,ch;if(bw/bh>IR){cw=bw;ch=bw/IR;}else{ch=bh;cw=bh*IR;}
-  R.setProperty("--cw",cw+"px");R.setProperty("--ch",ch+"px");R.setProperty("--cl",(bw-cw)/2+"px");R.setProperty("--ct",(bh-ch)/2+"px");}
+  R.setProperty("--cw",cw+"px");R.setProperty("--ch",ch+"px");R.setProperty("--cl",(bw-cw)/2+"px");R.setProperty("--ct",(bh-ch)/2+"px");
+  BOX={l:(bw-cw)/2,t:(bh-ch)/2,w:cw,h:ch};if(typeof placeLoop==="function")placeLoop();}
+var BOX=null;
 window.addEventListener("resize",fit);fit();
 
 
@@ -283,7 +287,7 @@ function draw(dt,t){
   cx.globalCompositeOperation="source-over";
 
   /* animated figures: animals and sleds (people removed at Rj's request, Dec 10 2026) */
-  (fx.figures||[]).forEach(function(fig,k){
+  (loopOn?[]:(fx.figures||[])).forEach(function(fig,k){
     var px=fig.x/100*W, py=fig.y/100*H, sc=Math.min(W,H)*0.012;
     var phase=t*3.2 + k;
     var bob=Math.sin(phase)*sc*0.35;
@@ -339,11 +343,28 @@ setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();
 var ROT_MS=ROTATE_MIN*60000;
 function artAt(ms){return Math.floor((ms-EPOCH)/ROT_MS)%ART.length;}
 artIx=artAt(now());
+/* Moving paintings (Dec 12 2026): paintings 1, 14, 15, 16 and 18 have a 6-second Grok loop (loopN.mp4) of one figure, laid exactly
+   over the still once the still is up, muted and repeating; it fades in only once it is actually playing, so a TV that cannot play it
+   just keeps the still. Only one loop element exists at a time, and it is removed when the painting changes.
+   The clip has black bars top and bottom: vt is the bar's share of the clip height, vs the clip height over the painting height. */
+var loopEl=null,loopOn=false;
+function placeLoop(){if(!loopEl||!BOX)return;var L=loopEl._L,h=BOX.h*L.vs,s=loopEl.style;
+  s.left=BOX.l+"px";s.width=BOX.w+"px";s.height=h+"px";s.top=(BOX.t-L.vt*h)+"px";}
+function loopPlay(){if(!loopEl)return;if(document.body.classList.contains("video"))loopEl.pause();else{var p=loopEl.play();if(p&&p.catch)p.catch(function(){});}}
+function dropLoop(){loopOn=false;if(!loopEl)return;var v=loopEl;loopEl=null;v.classList.remove("on");setTimeout(function(){v.pause();v.removeAttribute("src");v.load();v.remove();},1600);}
+function startLoop(a){dropLoop();if(!a.loop||still||FX_OFF)return;
+  var v=document.createElement("video");v.className="loop";v._L=a.loop;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+  v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.preload="auto";
+  v.addEventListener("playing",function(){if(loopEl===v){v.classList.add("on");loopOn=true;}});
+  v.addEventListener("error",function(){if(loopEl===v)dropLoop();});
+  loopEl=v;placeLoop();document.getElementById("art").insertBefore(v,cv);v.src=a.loop.f;loopPlay();}
+try{new MutationObserver(loopPlay).observe(document.body,{attributes:true,attributeFilter:["class"]});}catch(e){}
 function showArt(i,instant){
   artIx=(i+ART.length)%ART.length;var a=ART[artIx];
-  if(instant){imgs[front].src=a.src;imgs[front].alt=a.alt;setFx(a,true);render(true);return;}
+  if(instant){imgs[front].src=a.src;imgs[front].alt=a.alt;setFx(a,true);render(true);startLoop(a);return;}
   var back=1-front,el=imgs[back];
-  el.onload=function(){el.onload=null;imgs[front].classList.remove("on");el.classList.add("on");front=back;setFx(a);render(true);};
+  dropLoop();
+  el.onload=function(){el.onload=null;imgs[front].classList.remove("on");el.classList.add("on");front=back;setFx(a);render(true);setTimeout(function(){if(ART[artIx]===a)startLoop(a);},3000);};
   el.alt=a.alt;el.src=a.src;
 }
 showArt(artIx,true);
