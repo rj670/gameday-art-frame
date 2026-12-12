@@ -74,7 +74,7 @@
 
   /* d is one day from the private function:
      { day, store:{net,orders}, shopify:{net,orders}, whatnot:{show,net,orders,packages},
-       last_week_total, month_total, packages, units, avg_seconds, packers, clean_pct,
+       last_week_total, month_total, packages, units, avg_seconds, packers, packer_names:[name, ...], clean_pct,
        leaders:[{name,packages}], fastest:{name,avg_seconds}, biggest:{name,units}, sales_updated,
        last_packed:"6:40 PM" (Eastern, time of the day's last package),
        packing_done: true once no package has been packed for an hour, or the day is over } */
@@ -104,7 +104,12 @@
     if (d.fastest && d.fastest.name) out.push(item("FASTEST", esc(d.fastest.name) + " <em>" + secs(d.fastest.avg_seconds) + "</em> avg"));
     if (d.clean_pct != null && d.packages) out.push(item("CLEAN PACKS", "<em>" + Math.round(d.clean_pct) + "%</em> no wrong scans"));
     if (d.biggest && d.biggest.units) out.push(item("BIGGEST PACKAGE", "<em>" + num(d.biggest.units) + " items</em>" + (d.biggest.name ? " by " + esc(d.biggest.name) : "")));
-    if (d.packers) out.push(item("ON THE FLOOR", "<em>" + num(d.packers) + "</em> packers"));
+    /* everyone who packed that day, most packages first (names from Dec 12 2026; an older answer without names shows the count) */
+    if (d.packer_names && d.packer_names.length) {
+      var pn = d.packer_names.slice(0, 5).map(function (n) { return "<em>" + esc(n) + "</em>"; }).join(" · ");
+      if (d.packer_names.length > 5) pn += " · +" + (d.packer_names.length - 5);
+      out.push(item("ON THE FLOOR", pn));
+    } else if (d.packers) out.push(item("ON THE FLOOR", "<em>" + num(d.packers) + "</em> packers"));
     if (d.month_total) out.push(item(MONTHS[+d.day.slice(5, 7) - 1] + " SO FAR", "<em>" + money(d.month_total) + "</em> all channels"));
     return out.length > 1 ? out : [];
   }
