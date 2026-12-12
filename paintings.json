@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -1081,6 +1081,136 @@
    "source": "https://uploads8.wikiart.org/00316/images/walter-osborne/walter-osborne-galway-market-scene.jpg",
    "license": "Public domain (image from WikiArt)",
    "set": "sp"
+  },
+  {
+   "n": 88,
+   "file": "art88.jpg",
+   "title": "The Last Supper",
+   "artist": "Leonardo da Vinci",
+   "byline": "Leonardo da Vinci, 1495-98",
+   "year": "1495-98",
+   "place": "Milan, Italy",
+   "museum": "Santa Maria delle Grazie, Milan",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_Leonardo_Da_Vinci_-_High_Resolution.jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 89,
+   "file": "art89.jpg",
+   "title": "Supper at Emmaus",
+   "artist": "Caravaggio",
+   "byline": "Caravaggio, 1601",
+   "year": "1601",
+   "place": "Emmaus",
+   "museum": "National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 90,
+   "file": "art90.jpg",
+   "title": "Noli me Tangere (Landscape with Christ appearing to Mary Magdalene)",
+   "artist": "Claude Lorrain",
+   "byline": "Claude Lorrain, 1681",
+   "year": "1681",
+   "place": "",
+   "museum": "Städel Museum, Frankfurt",
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Landscape_with_Christ_appearing_to_St._Mary_Magdalene_(\"Noli_me_tangere\")_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 91,
+   "file": "art91.jpg",
+   "title": "Noli me Tangere",
+   "artist": "Fra Angelico",
+   "byline": "Fra Angelico, c. 1440",
+   "year": "c. 1440-42",
+   "place": "Jerusalem",
+   "museum": "Convent of San Marco, Florence",
+   "source": "https://commons.wikimedia.org/wiki/File:Fra_Angelico,_Noli_Me_Tangere,_1440-41;_Convent_of_San_Marco,_Florence_(1).jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 92,
+   "file": "art92.jpg",
+   "title": "The Agony in the Garden",
+   "artist": "Andrea Mantegna",
+   "byline": "A. Mantegna, c. 1455",
+   "year": "c. 1455-56",
+   "place": "Garden of Gethsemane, Jerusalem",
+   "museum": "National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:Mantegna,_Andrea_-_Agony_in_the_Garden_-_National_Gallery,_London.jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 93,
+   "file": "art93.jpg",
+   "title": "The Last Supper",
+   "artist": "Domenico Ghirlandaio",
+   "byline": "D. Ghirlandaio, 1480",
+   "year": "1480",
+   "place": "Florence, Italy",
+   "museum": "Ognissanti refectory, Florence",
+   "source": "https://commons.wikimedia.org/wiki/File:Ognissanti_Last_Supper.JPG",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 94,
+   "file": "art94.jpg",
+   "title": "The Procession to Calvary",
+   "artist": "Pieter Bruegel the Elder",
+   "byline": "P. Bruegel the Elder, 1564",
+   "year": "1564",
+   "place": "Flanders",
+   "museum": "Kunsthistorisches Museum, Vienna",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Procession_to_Calvary_(Bruegel).jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 95,
+   "file": "art95.jpg",
+   "title": "Scenes from the Passion of Christ",
+   "artist": "Hans Memling",
+   "byline": "H. Memling, c. 1470",
+   "year": "c. 1470-71",
+   "place": "Jerusalem",
+   "museum": "Galleria Sabauda, Turin",
+   "source": "https://commons.wikimedia.org/wiki/File:Hans_Memling_Passione.jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 96,
+   "file": "art96.jpg",
+   "title": "Easter Procession in a Village",
+   "artist": "Vasily Perov",
+   "byline": "V. Perov, 1861",
+   "year": "1861",
+   "place": "Russian village",
+   "museum": "Tretyakov Gallery, Moscow",
+   "source": "https://commons.wikimedia.org/wiki/File:Wassilij_Grigorjewitsch_Perow_006.jpg",
+   "license": "Public domain",
+   "set": "ea"
+  },
+  {
+   "n": 97,
+   "file": "art97.jpg",
+   "title": "Advent and Triumph of Christ",
+   "artist": "Hans Memling",
+   "byline": "H. Memling, 1480",
+   "year": "1480",
+   "place": "",
+   "museum": "Alte Pinakothek, Munich",
+   "source": "https://commons.wikimedia.org/wiki/File:Hans_Memling_056.jpg",
+   "license": "Public domain",
+   "set": "ea"
   }
  ]
 }

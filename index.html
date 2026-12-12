@@ -261,6 +261,17 @@ var ART=[
  ,{n:85,title:"Mount Kennedy, County Wicklow",by:"W. Ashford, 1785",set:"sp",smoke:[[42,55],[45.4,56.2]]}
  ,{n:86,title:"The Dublin Streets: a Vendor of Books",by:"W. Osborne, 1889",set:"sp",smoke:[[37,28,"g"],[47.6,28.5,"g"]]}
  ,{n:87,title:"Galway Market Scene",by:"W. Osborne",set:"sp",smoke:[[37,3.5],[46.8,3],[64,18.8],[73.4,16.4]]}
+  /* Easter set (Palm Sunday to Easter Monday), added Dec 12 2026: Holy Week and Resurrection; halos where they are painted, torches and a procession lantern that flicker, gold on the icon */
+ ,{n:88,title:"The Last Supper",by:"Leonardo da Vinci, 1495-98",set:"ea"}
+ ,{n:89,title:"Supper at Emmaus",by:"Caravaggio, 1601",set:"ea"}
+ ,{n:90,title:"Noli me Tangere",by:"Claude Lorrain, 1681",set:"ea"}
+ ,{n:91,title:"Noli me Tangere",by:"Fra Angelico, c. 1440",set:"ea",halo:[[69,25.8,7.4],[25.4,85.2,6.5]]}
+ ,{n:92,title:"The Agony in the Garden",by:"A. Mantegna, c. 1455",set:"ea",halo:[[36,25,3.2,.7]]}
+ ,{n:93,title:"The Last Supper",by:"D. Ghirlandaio, 1480",set:"ea",halo:[[46.4,60.2,2.4],[11.8,60.9,1.9,.5],[16.4,60.6,1.9,.5],[25.2,60.9,1.9,.5],[30.8,60.6,1.9,.5],[38.4,61.4,1.9,.5],[49.4,64.8,1.9,.5],[58.4,61.4,1.9,.5],[66.4,61.4,1.9,.5],[72.8,64,1.9,.5],[81.2,61.4,1.9,.5],[87.8,61.4,1.9,.5]]}
+ ,{n:94,title:"The Procession to Calvary",by:"P. Bruegel the Elder, 1564",set:"ea"}
+ ,{n:95,title:"Scenes from the Passion of Christ",by:"H. Memling, c. 1470",set:"ea",candle:[[16.7,57.5,.8],[16,71.4,.8],[22.7,71.1,.8]]}
+ ,{n:96,title:"Easter Procession in a Village",by:"V. Perov, 1861",set:"ea",lantern:[[21.8,40.9,1.2]],gold:[[47.6,63.3,8.8,14]]}
+ ,{n:97,title:"Advent and Triumph of Christ",by:"H. Memling, 1480",set:"ea",halo:[[86.8,68.5,1.4,.6],[79,56,1.2,.5]]}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
@@ -582,19 +593,25 @@ setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();
 /* Seasonal sets (Dec 12 2026), by the TV's own date:
    Christmas: the day after Thanksgiving to Dec 31 (winter + Christmas pictures)
    New Year's: Jan 1 to Jan 7          Valentine's: Feb 1 to Feb 14
+   St. Patrick's: Mar 1 to Mar 17      Easter: Palm Sunday to Easter Monday (Mar 17 itself stays St. Patrick's)
    Any other day: winter pictures only (later holiday sets will add their own windows here).
-   Add #set=ny (or val, xmas, winter) to the address to preview a set. */
+   Add #set=ny (or val, sp, ea, xmas, winter) to the address to preview a set. */
 var ALL=ART;
 function thanksgiving(y){var w=new Date(y,10,1).getDay();return 1+(4-w+7)%7+21;}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31);
+  return new Date(y,mo-1,((h+l-7*m+114)%31)+1);}
 function seasonOf(d){var m=d.getMonth()+1,day=d.getDate();
   if(m===1&&day<=7)return "ny";
   if(m===2&&day<=14)return "val";
   if(m===3&&day<=17)return "sp";
+  var e=easter(d.getFullYear()),t=new Date(d.getFullYear(),m-1,day).getTime(),es=e.getTime();
+  if(t>=es-7*864e5&&t<=es+1*864e5+36e5)return "ea";
   if(m===12||(m===11&&day>thanksgiving(d.getFullYear())))return "xmas";
   return "winter";}
 function setList(k){var l=ALL.filter(function(a){var s=a.set||"winter";return k==="xmas"?(s==="winter"||s==="xmas"):s===k;});
   return l.length?l:ALL.filter(function(a){return !a.set;});}
-var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|sp|winter)/i)||[])[1];
+var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|sp|ea|winter)/i)||[])[1];
 var SEASON=SET_FORCED?SET_FORCED.toLowerCase():seasonOf(new Date(now()));
 ART=setList(SEASON);
 function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEASON){SEASON=s;ART=setList(s);artIx=-1;}}
