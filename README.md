@@ -6,7 +6,7 @@ A full-screen digital art frame for televisions and large displays. It shows rot
 
 ## Features
 
-- **20 public-domain / open-access winter paintings** (National Gallery of Art, Cleveland Museum of Art, Smithsonian, Met). Each 2560×1310, cropped to the 16:9 frame window.
+- **56 public-domain / open-access winter and Christmas paintings**: the first 20 from the National Gallery of Art, Cleveland Museum of Art, Smithsonian and Met, plus 36 famous ones (Bruegel, Monet, Pissarro, Caillebotte, Hiroshige, Friedrich, Homer, Courbet, Turner, Van Gogh and more) from Wikimedia Commons. Titles, artists, museums and sources are in `paintings.json`. Each 2560×1310, cropped to the 16:9 frame window.
 - **Code-drawn gilded frame** (rails, scrollwork, bead row, brass plaque) that scales to any 16:9 screen.
 - **Motion overlays** on the paintings:
   - Snow (up to 110 flakes) on 18 paintings
@@ -36,7 +36,7 @@ A full-screen digital art frame for televisions and large displays. It shows rot
 ## Files
 
 - `index.html` — the complete page (≈34 KB original, enhanced version larger)
-- `art1.jpg` … `art20.jpg` — the paintings
+- `art1.jpg` … `art56.jpg` — the paintings (details in `paintings.json`)
 - `jazz1.mp3`, `jazz2.mp3`, `jazz3.mp3` — fallback music
 - `README.md` — this file
 
