@@ -31,11 +31,12 @@
   }
 
   /* ---------- look ---------- */
+  /* Dec 12 2026 (Rj): strip about 80% see-through; the lettering keeps a soft dark glow so it reads over the painting. */
   var css = document.createElement("style");
   css.textContent =
     ".ticker{position:absolute;z-index:4;left:var(--f);right:var(--f);bottom:var(--f);height:calc(var(--u)*2.5);overflow:hidden;" +
-    "background:linear-gradient(to bottom,rgba(34,25,16,.9),rgba(22,16,10,.92));" +
-    "box-shadow:inset 0 calc(var(--u)*.08) 0 rgba(214,186,116,.55),0 calc(var(--u)*-.25) calc(var(--u)*.8) rgba(0,0,0,.35);" +
+    "background:linear-gradient(to bottom,rgba(34,25,16,.22),rgba(22,16,10,.24));" +
+    "box-shadow:inset 0 calc(var(--u)*.08) 0 rgba(214,186,116,.4),0 calc(var(--u)*-.25) calc(var(--u)*.8) rgba(0,0,0,.12);" +
     "opacity:0;transition:opacity 1.4s ease;pointer-events:none;" +
     "-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}" +
     ".ticker.on{opacity:1}" +
@@ -43,11 +44,11 @@
     ".ticker .run>span{display:inline-flex;align-items:center;height:100%}" +
     ".ticker i{font-style:normal;display:inline-flex;align-items:center;gap:calc(var(--u)*.55);padding:0 calc(var(--u)*1.6);" +
     "font:500 calc(var(--u)*1.12)/1 Georgia,'Times New Roman',serif;color:var(--ink,#f1e5c0);font-variant-numeric:lining-nums tabular-nums;" +
-    "text-shadow:0 calc(var(--u)*.06) calc(var(--u)*.1) rgba(0,0,0,.7)}" +
+    "text-shadow:0 0 calc(var(--u)*.1) #000,0 0 calc(var(--u)*.3) rgba(0,0,0,.95),0 0 calc(var(--u)*.7) rgba(0,0,0,.85),0 0 calc(var(--u)*1.2) rgba(0,0,0,.6)}" +
     ".ticker i b{font:700 calc(var(--u)*.9)/1 var(--display,serif);letter-spacing:.14em;color:var(--gold-hi,#f8ebbd)}" +
     ".ticker i em{font-style:normal;font-weight:700;font-family:var(--display,serif);letter-spacing:.03em}" +
     ".ticker i .up{color:#b9dba0}.ticker i .down{color:#e6a58f}" +
-    ".ticker i.day{background:linear-gradient(to bottom,#7d6130,#5a4320);height:100%;padding:0 calc(var(--u)*1.2);box-shadow:inset 0 0 0 calc(var(--u)*.06) rgba(248,235,189,.45)}" +
+    ".ticker i.day{background:linear-gradient(to bottom,rgba(125,97,48,.4),rgba(90,67,32,.4));height:100%;padding:0 calc(var(--u)*1.2);box-shadow:inset 0 0 0 calc(var(--u)*.06) rgba(248,235,189,.45)}" +
     ".ticker i.day b{color:#fff4d2}" +
     ".ticker .sep{color:var(--gold-mid,#b0904a);font-size:calc(var(--u)*.8);opacity:.9}" +
     "body.video .ticker{display:none}";
