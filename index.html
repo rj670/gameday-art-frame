@@ -29,6 +29,8 @@ body.idle{cursor:none}
 .art img.on{opacity:1}
 .art video.loop{position:absolute;object-fit:fill;opacity:0;transition:opacity 1.5s ease;pointer-events:none;display:block}   /* moving paintings: a short Grok loop laid exactly over the still */
 .art video.loop.on{opacity:1}
+.art canvas.wheel{position:absolute;opacity:0;transition:opacity 1.5s ease;pointer-events:none;display:block}   /* a turning mill wheel, laid over just its corner of the painting */
+.art canvas.wheel.on{opacity:1}
 /* evening warmth (Dec 12 2026): after local sunset a faint amber wash settles over the painting, fading in and out over two minutes */
 .art .eve{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 120s linear;background:linear-gradient(to bottom,rgba(255,150,70,.11),rgba(150,70,10,.15))}
 .art canvas{position:absolute;left:var(--cl,0);top:var(--ct,0);width:var(--cw,100%);height:var(--ch,100%);pointer-events:none;transition:opacity 1.4s ease;will-change:transform,opacity;transform:translateZ(0)}
@@ -212,7 +214,7 @@ var ART=[
  {n:33,title:"Evening Snow at Kambara",by:"Hiroshige, 1833-34",snow:.9},
  {n:34,title:"Clear Weather after Snow at Kameyama",by:"Hiroshige, 1833-34"},
  {n:35,title:"Winter Landscape",by:"C. D. Friedrich, 1811",snow:.7},
- {n:36,title:"Winter Landscape with Snowfall near Antwerp",by:"L. van Valckenborch, 1575",snow:1,smoke:[[5.4,36.5,"g"],[11.0,36.2,"g"],[49.3,41.1,"g"]],glow:[[3.6,45.0,1.1,2.5],[1.2,58.1,1.5,2.1],[15.8,40.7,1.1,2.8],[48.7,58.0,1.1,1.6]]},
+ {n:36,title:"Winter Landscape with Snowfall near Antwerp",by:"L. van Valckenborch, 1575",wheel:{f:"wheel36.webp",b:[20.117,75.191,11.133,24.809],w:285,h:325,c:[140,160],k:.867,v:-24},snow:1,smoke:[[5.4,36.5,"g"],[11.0,36.2,"g"],[49.3,41.1,"g"]],glow:[[3.6,45.0,1.1,2.5],[1.2,58.1,1.5,2.1],[15.8,40.7,1.1,2.8],[48.7,58.0,1.1,1.6]]},
  {n:37,title:"Sleigh Ride",by:"W. Homer, c. 1890-95",snow:.7},
  {n:38,title:"Winter Harmony",by:"J. H. Twachtman, c. 1890-1900",snow:.5},
  {n:39,title:"Shrovetide (Maslenitsa)",by:"B. Kustodiev, 1919",snow:.5,smoke:[[38.0,51.4,"g"],[73.9,52.3,"g"]],glow:[[35.0,58.2,0.4,1.7],[36.05,58.2,0.4,1.7],[37.05,58.2,0.4,1.7],[38.17,58.2,0.4,1.7],[39.3,58.2,0.4,1.7]]},
@@ -557,7 +559,7 @@ function flick(t,k){return .5+.25*Math.sin(t*7.3+k*2.1)+.15*Math.sin(t*13.7+k*5.
 function frame(ms){
   requestAnimationFrame(frame);
   DG.raf++;if(DG.last&&ms-DG.last>70)DG.gaps++;DG.last=ms;
-  if(FX_OFF||ms-clock0<FX_MS)return;   /* about 20 frames a second, evenly spaced on a 60 Hz screen */var dt=Math.min(.15,(ms-clock0)/1000),t=ms/1000;clock0=ms;
+  if(FX_OFF||ms-clock0<FX_MS)return;   /* about 20 frames a second, evenly spaced on a 60 Hz screen */var dt=Math.min(.15,(ms-clock0)/1000),t=ms/1000;clock0=ms;if(whOn)drawWheel(ms);
   var t0=performance.now();draw(dt,t);room(dt,t);var dd=performance.now()-t0;DG.draws++;DG.ms+=dd;if(dd>DG.max)DG.max=dd;}
 function draw(dt,t){
   sizeFx();var W=cv.width,H=cv.height;if(!W)return;cx.clearRect(0,0,W,H);
@@ -808,17 +810,38 @@ artIx=artAt(now());
    just keeps the still. Only one loop element exists at a time, and it is removed when the painting changes.
    The clip has black bars top and bottom: vt is the bar's share of the clip height, vs the clip height over the painting height. */
 var loopEl=null,loopOn=false;
+/* Turning mill wheel (Dec 12 2026): painting 36's water wheel turns. wheel36.webp holds three panels side by side, each the size of the
+   wheel's corner of the painting (b: left, top, width, height in percent; w, h in pixels): the wall with the paddles painted out, the
+   wheel alone (its hidden lower part filled in from the part that shows), and the figures in front of it. Each effects frame draws the
+   wall, then the wheel turned about its hub (c, in panel pixels) and squashed to the wheel's oval (k, width over height), then the
+   figures, on one small canvas laid over that corner. v is degrees a second (negative turns it anticlockwise); it starts at rest, as
+   painted, and eases up to speed. Off with #fx=off or the still view. */
+var whEl=null,whOn=false;
+function placeWheel(){if(!whEl||!BOX)return;var b=whEl._w.b,s=whEl.style;
+  s.left=(BOX.l+BOX.w*b[0]/100)+"px";s.top=(BOX.t+BOX.h*b[1]/100)+"px";s.width=(BOX.w*b[2]/100)+"px";s.height=(BOX.h*b[3]/100)+"px";}
+function dropWheel(){whOn=false;if(!whEl)return;var c=whEl;whEl=null;c.classList.remove("on");setTimeout(function(){c.remove();},1600);}
+function startWheel(a){dropWheel();if(!a.wheel||still||FX_OFF)return;var w=a.wheel,im=new Image();
+  var c=document.createElement("canvas");c.className="wheel";c.width=w.w;c.height=w.h;c._w=w;c._x=c.getContext("2d");c._img=im;c._t0=0;whEl=c;
+  im.onload=function(){if(whEl!==c)return;placeWheel();document.getElementById("art").insertBefore(c,cv);whOn=true;drawWheel(performance.now());
+    requestAnimationFrame(function(){if(whEl===c)c.classList.add("on");});};
+  im.onerror=function(){if(whEl===c)dropWheel();};im.src=w.f;}
+function drawWheel(ms){var c=whEl;if(!c||document.body.classList.contains("video"))return;var w=c._w,x=c._x,im=c._img,W=w.w,H=w.h;
+  if(!c._t0)c._t0=ms;var e=(ms-c._t0)/1000-1.5;e=e<=0?0:(e<3?e*e/6:e-1.5);   /* 1.5 s at rest while it fades in, then 3 s easing up */
+  var th=(e*w.v%360)*Math.PI/180,co=Math.cos(th),si=Math.sin(th),k=w.k,cx=w.c[0],cy=w.c[1],A=co,B=si/k,C=-k*si,D=co;
+  x.setTransform(1,0,0,1,0,0);x.drawImage(im,0,0,W,H,0,0,W,H);
+  x.setTransform(A,B,C,D,cx-A*cx-C*cy,cy-B*cx-D*cy);x.drawImage(im,W,0,W,H,0,0,W,H);
+  x.setTransform(1,0,0,1,0,0);x.drawImage(im,2*W,0,W,H,0,0,W,H);}
 /* Sharpness (Dec 12 2026): the clips are much lower resolution than the paintings, so each clip shows only over the part that
    moves (m: [centre x, centre y, half width, half height] in percent of the painting, measured from the clip's frame-to-frame change),
    fading out softly from 55% to 100% of that oval; everywhere else the full-resolution still shows. */
 function loopMask(L){if(!L.m)return "";return L.m.map(function(e){var cy=(L.vt+e[1]/100/L.vs)*100,ry=e[3]/L.vs;
   return "radial-gradient(ellipse "+e[2]+"% "+ry.toFixed(2)+"% at "+e[0]+"% "+cy.toFixed(2)+"%,#000 55%,rgba(0,0,0,.6) 75%,transparent 100%)";}).join(",");}
-function placeLoop(){if(!loopEl||!BOX)return;var L=loopEl._L,h=BOX.h*L.vs,s=loopEl.style,mk=loopMask(L);
+function placeLoop(){placeWheel();if(!loopEl||!BOX)return;var L=loopEl._L,h=BOX.h*L.vs,s=loopEl.style,mk=loopMask(L);
   s.left=BOX.l+"px";s.width=BOX.w+"px";s.height=h+"px";s.top=(BOX.t-L.vt*h)+"px";
   if(mk&&s.webkitMaskImage!==mk){s.webkitMaskImage=mk;s.maskImage=mk;s.webkitMaskRepeat=s.maskRepeat="no-repeat";s.webkitMaskSize=s.maskSize="100% 100%";}}
 function loopPlay(){if(!loopEl)return;if(document.body.classList.contains("video"))loopEl.pause();else{var p=loopEl.play();if(p&&p.catch)p.catch(function(){});}}
-function dropLoop(){loopOn=false;if(!loopEl)return;var v=loopEl;loopEl=null;v.classList.remove("on");setTimeout(function(){v.pause();v.removeAttribute("src");v.load();v.remove();},1600);}
-function startLoop(a){dropLoop();if(!a.loop||still||FX_OFF)return;
+function dropLoop(){dropWheel();loopOn=false;if(!loopEl)return;var v=loopEl;loopEl=null;v.classList.remove("on");setTimeout(function(){v.pause();v.removeAttribute("src");v.load();v.remove();},1600);}
+function startLoop(a){dropLoop();startWheel(a);if(!a.loop||still||FX_OFF)return;
   var v=document.createElement("video");v.className="loop";v._L=a.loop;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
   v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.preload="auto";
   v.addEventListener("playing",function(){if(loopEl===v){v.classList.add("on");loopOn=true;}});
