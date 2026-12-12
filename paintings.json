@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), hw = Halloween (Oct 1-31), tg = Thanksgiving (Nov 1 to Thanksgiving Day); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), fall = early autumn (Sep 1-30), hw = Halloween (Oct 1-31), tg = Thanksgiving (Nov 1 to Thanksgiving Day); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
  "paintings": [
   {
    "n": 1,
@@ -3774,6 +3774,348 @@
      "https://www.presidency.ucsb.edu/documents/proclamation-241-thanksgiving-day-1878",
      "https://blogs.loc.gov/families/2024/11/the-real-history-of-thanksgiving/",
      "https://www.pilgrimhall.org/?p=1051"
+    ]
+   }
+  },
+  {
+   "n": 149,
+   "file": "art149.jpg",
+   "title": "Snap the Whip",
+   "artist": "Winslow Homer",
+   "byline": "W. Homer, 1872",
+   "year": "1872",
+   "place": "Hurley, New York (reportedly)",
+   "museum": "Butler Institute of American Art, Youngstown",
+   "source": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Snap_the_Whip_(Butler_Institute_of_American_Art).jpg",
+   "license": "Public domain",
+   "set": "fall",
+   "card": {
+    "title": "Snap the Whip",
+    "artist": "Winslow Homer (American, 1836-1910)",
+    "date": "1872",
+    "medium": "Oil on canvas",
+    "museum": "Butler Institute of American Art, Youngstown, Ohio",
+    "place": "A field before a little red schoolhouse, reportedly inspired by Hurley, New York",
+    "about": "Barefoot boys play crack the whip in front of a little red schoolhouse, a nostalgic look at country life as Americans moved to the cities. Museum founder Joseph G. Butler bought it in 1919, the year the museum opened.",
+    "era": "Back to school in rural America, 1870s",
+    "facts": [
+     "Homer's wood engraving of the same game, \"Snap-the-Whip,\" was published in Harper's Weekly on September 20, 1873.",
+     "Country schools ran two terms, summer and winter. Women generally taught the younger children in summer while older children helped on the farm; men taught in winter, when the older pupils joined the class.",
+     "Districts often hired teachers cheaply. One 19th-century account says the school was \"struck off\" to the lowest bidder, and teachers who \"kept school\" for a term were seldom re-elected."
+    ],
+    "sources": [
+     "https://en.wikipedia.org/wiki/Snap_the_Whip",
+     "https://vindy.com/news/local-news/2021/03/homer-comes-home-again-snap-the-whip-back-at-butler",
+     "https://www.metmuseum.org/art/collection/search/11140",
+     "https://americanart.si.edu/node/44278",
+     "https://ophelia.sdsu.edu:8443/henryford_org/03-23-2014/education/pdf/teacherGuide_OneRoomSchool.pdf",
+     "https://edweek.org/education/from-an-antiquated-schoolhouse-teaching-in-the-1800s/1989/05"
+    ]
+   }
+  },
+  {
+   "n": 150,
+   "file": "art150.jpg",
+   "title": "The Country School",
+   "artist": "Winslow Homer",
+   "byline": "W. Homer, 1871",
+   "year": "1871",
+   "place": "Hurley, New York (probably)",
+   "museum": "Saint Louis Art Museum",
+   "source": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Country_School_(1871).jpg",
+   "license": "Public domain",
+   "set": "fall",
+   "card": {
+    "title": "The Country School",
+    "artist": "Winslow Homer (American, 1836-1910)",
+    "date": "1871",
+    "medium": "Oil on canvas",
+    "museum": "Saint Louis Art Museum",
+    "place": "A one-room school, probably in Hurley, New York",
+    "about": "Pupils sit at worn benches, some studying and some distracted, while fresh flowers stand on the teacher's desk and a green hill glows outside. It looks back fondly at one-room schoolhouses, which were disappearing after the Civil War.",
+    "era": "Back to school in America, 1870s",
+    "facts": [
+     "The McGuffey Eclectic Readers, commissioned by the Cincinnati firm Truman and Smith, first appeared in 1836-1837. About 120 million copies were sold between 1836 and 1960.",
+     "With so many young men killed in the Civil War, fewer young women expected to marry, and more of them took up teaching.",
+     "Boys and girls sat on opposite sides of the room. Hurley historians read the boy on the right as being punished by having to sit with the girls."
+    ],
+    "sources": [
+     "https://www.slam.org/collection/objects/36767/",
+     "https://ohio.edu/cas/node/47086",
+     "https://www.hurleyheritagesociety.org/museum/winslow-homers-hurley/one-room-schoolhouse/the-country-school/"
+    ]
+   }
+  },
+  {
+   "n": 151,
+   "file": "art151.jpg",
+   "title": "Wheat Field with Cypresses",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1889",
+   "year": "1889",
+   "place": "Saint-Rémy-de-Provence, France",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Wheat_Field_with_Cypresses_MET_DT1567.jpg",
+   "license": "CC0",
+   "set": "fall",
+   "card": {
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh (Dutch, 1853-1890)",
+    "date": "1889",
+    "medium": "Oil on canvas",
+    "museum": "Metropolitan Museum of Art, New York",
+    "place": "Saint-Remy-de-Provence, France",
+    "about": "Painted outdoors at Saint-Remy in summer 1889, this on-the-spot study is known for its thick, textured brushwork. Van Gogh counted it among his best summer landscapes and called the cypresses \"a splash of black in a sunny landscape.\"",
+    "era": "Early autumn in Provence, 1889",
+    "facts": [
+     "In September 1889 Van Gogh painted this composition twice more in his studio: one at the same size and a smaller replica for his mother and sister.",
+     "On September 5 or 6, 1889, he wrote to Theo about a reaper in a yellow wheat field: \"I see in him the image of death, in the sense that humanity might be the wheat he is reaping.\"",
+     "France's grape harvest waits for the ban des vendanges, the official order that allows picking to begin. The date generally falls about 100 days after the vines flower."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/436535",
+     "https://en.wikipedia.org/wiki/Wheatfield_with_Cypresses",
+     "https://www.webexhibits.org/vangogh/letter/20/604.htm",
+     "https://www.france.fr/en/article/dates-grape-harvest-who-decides/"
+    ]
+   }
+  },
+  {
+   "n": 152,
+   "file": "art152.jpg",
+   "title": "Haystacks, End of Summer",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1891",
+   "year": "1891",
+   "place": "Giverny, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "fall",
+   "card": {
+    "title": "Haystacks, End of Summer",
+    "artist": "Claude Monet (French, 1840-1926)",
+    "date": "1891",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "A field beside Monet's house at Giverny, Normandy",
+    "about": "Monet painted the grain stacks near his Giverny home again and again, using them to study changing light; here soft evening sun casts a red glow at their bases. It is number W1266, the first in the catalogue of the series.",
+    "era": "Harvest's end in Normandy, 1890",
+    "facts": [
+     "Monet began the series near the end of summer 1890. The stacks belonged to his farmer neighbor, Monsieur Queruel, and his stepdaughter Blanche Hoschede wheeled canvases back and forth as the light changed.",
+     "Sheaves were stacked after harvest to stay dry until threshing, and because threshing machines traveled from village to village, some stacks stood until the next spring. In Normandy they were often round with steep thatched roofs."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/kwEzbSwMb-5teQ",
+     "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+     "https://www.artic.edu/artworks/64818/stacks-of-wheat-end-of-summer"
+    ]
+   }
+  },
+  {
+   "n": 153,
+   "file": "art153.jpg",
+   "title": "The Lackawanna Valley",
+   "artist": "George Inness",
+   "byline": "G. Inness, c. 1856",
+   "year": "c. 1856",
+   "place": "Scranton, Pennsylvania",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:George_Inness,_The_Lackawanna_Valley,_c._1856,_NGA_30776.jpg",
+   "license": "CC0",
+   "set": "fall",
+   "card": {
+    "title": "The Lackawanna Valley",
+    "artist": "George Inness (American, 1825-1894)",
+    "date": "c. 1856",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Scranton, Pennsylvania, in the Lackawanna Valley",
+    "about": "The Delaware, Lackawanna, and Western Railroad commissioned this view around 1856 to promote its line. A train crosses a new bridge beside the company's first roundhouse at Scranton, while stumps in the meadow show woodland cleared for industry.",
+    "era": "Early autumn in Pennsylvania coal country, 1850s",
+    "facts": [
+     "The railroad's first line, from Scranton north to Great Bend, opened on December 20, 1851, and it became the Delaware, Lackawanna and Western on March 11, 1853. It was built mainly to carry anthracite coal to New York City.",
+     "Pennsylvania's state fair grew out of a successful agricultural fair held in Harrisburg in October 1851. It then moved to a new host city each year, Scranton among them, until the last one in 1899."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/30776-lackawanna-valley",
+     "https://www.nga.gov/stories/articles/rediscovering-george-innesss-lackawanna-valley",
+     "https://en.wikipedia.org/wiki/Delaware,_Lackawanna_and_Western_Railroad",
+     "https://pafoodways.omeka.net/exhibits/show/pennsylvania-farm-show/history/history-page1"
+    ]
+   }
+  },
+  {
+   "n": 154,
+   "file": "art154.jpg",
+   "title": "View on the Catskill, Early Autumn",
+   "artist": "Thomas Cole",
+   "byline": "T. Cole, 1837",
+   "year": "1836-1837",
+   "place": "Catskill, New York",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:View_on_the_Catskill%E2%80%94Early_Autumn_MET_DT2639.jpg",
+   "license": "CC0",
+   "set": "fall",
+   "card": {
+    "title": "View on the Catskill, Early Autumn",
+    "artist": "Thomas Cole (American, 1801-1848)",
+    "date": "1836-1837",
+    "medium": "Oil on canvas",
+    "museum": "Metropolitan Museum of Art, New York",
+    "place": "Catskill Creek, near Catskill, New York",
+    "about": "Cole shows Catskill Creek, a Hudson River tributary he called his \"favourite haunt.\" A smoking chimney, a fence and axe-cut stumps suggest harmony between settlers and nature, though in 1837 he lamented trees felled for a new railroad.",
+    "era": "Early autumn in the Hudson Valley, 1830s",
+    "facts": [
+     "In his \"Essay on American Scenery,\" published in January 1836, Cole wrote that in autumn the American forest \"surpasses all the world in gorgeousness,\" with \"every hue\" from \"the liveliest green to deepest purple.\"",
+     "The New York State Agricultural Society, founded in Albany in February 1832, held the nation's first state fair at Syracuse on September 29 and 30, 1841, drawing 10,000 to 15,000 people.",
+     "The Canajoharie and Catskill Railroad, chartered April 30, 1830, had 26 miles of track from Catskill to Cooksburg by 1838. A trestle collapse in 1840 sent it into receivership."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/10501",
+     "https://www.csun.edu/%7Eta3584/Cole.htm",
+     "https://nysfair.ny.gov/?p=137",
+     "https://vedderresearchlibrary.org/canajoharie-and-catskill-railroad"
+    ]
+   }
+  },
+  {
+   "n": 155,
+   "file": "art155.jpg",
+   "title": "The Harvest",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1888",
+   "year": "1888",
+   "place": "La Crau, near Arles, France",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_oogst_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "fall",
+   "card": {
+    "title": "The Harvest",
+    "artist": "Vincent van Gogh (Dutch, 1853-1890)",
+    "date": "June 1888",
+    "medium": "Oil on canvas",
+    "museum": "Van Gogh Museum, Amsterdam",
+    "place": "The plain of La Crau, near Arles, France",
+    "about": "A sweeping view of the wheat harvest outside Arles, with a half-mown field, ladders and carts. Van Gogh thought it one of his most successful works and told Theo the \"canvas absolutely kills all the rest.\"",
+    "era": "Harvest time in Provence, 1888",
+    "facts": [
+     "On June 21, 1888, he told Theo he had put in \"a week's hard, close work among the cornfields in the full sun.\"",
+     "The 1888 grape harvest around Arles came late. After a walk with Gauguin on October 28, Van Gogh painted The Red Vineyard from imagination; the artist Anna Boch bought it in Brussels in 1890 for 400 francs.",
+     "Van Gogh rented the Yellow House on Place Lamartine on May 1, 1888. By September he had bought two beds, one for himself and one for a guest, and Gauguin arrived in late October."
+    ],
+    "sources": [
+     "https://www.vangoghmuseum.nl/en/collection/s0030v1962",
+     "https://artsandculture.google.com/asset/the-harvest-vincent-van-gogh/UAEejbUbf7fwSg?hl=en",
+     "https://www.webexhibits.org/vangogh/letter/18/501.htm",
+     "https://www.theartnewspaper.com/2022/02/04/how-did-the-only-painting-sold-by-van-gogh-in-his-lifetime-end-up-in-russia",
+     "https://www.theartnewspaper.com/2020/05/01/home-sweet-home-renting-the-yellow-house-the-high-point-of-van-goghs-life",
+     "https://www.vangoghmuseum.nl/en/collection/s0032v1962"
+    ]
+   }
+  },
+  {
+   "n": 156,
+   "file": "art156.jpg",
+   "title": "The Sower",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1888",
+   "year": "1888",
+   "place": "Arles, France",
+   "museum": "Kröller-Müller Museum, Otterlo",
+   "source": "https://commons.wikimedia.org/wiki/File:Sower_at_Sunset_-_Vincent_Van_Gogh.jpg",
+   "license": "Photo CC BY-SA 4.0 (Wikimedia Commons)",
+   "set": "fall",
+   "card": {
+    "title": "The Sower (Sower with Setting Sun)",
+    "artist": "Vincent van Gogh (Dutch, 1853-1890)",
+    "date": "June 1888",
+    "medium": "Oil on canvas",
+    "museum": "Kröller-Müller Museum, Otterlo",
+    "place": "Arles, France",
+    "about": "Van Gogh's \"modern\" answer to Millet's 1850 Sower: a man casts seed over thick blue-violet and orange clods under a huge sun, with ripe grain still standing behind him. For Van Gogh the sower also stood for the sower of God's word.",
+    "era": "Sowing time in Provence, 1888",
+    "facts": [
+     "Around June 18, 1888, he described the picture to Emile Bernard: clods of ploughed earth \"for the most part a definite purple,\" under a chrome yellow sky \"almost as bright as the sun itself.\"",
+     "Telling Theo on June 21, 1888, that \"just now it is harvesttime,\" he added, \"I have been longing to do a sower for such a long time.\"",
+     "He returned to the sower more than 30 times. In autumn 1888, working beside Gauguin, he painted another with a greenish-yellow sky and a sun that glows like a halo."
+    ],
+    "sources": [
+     "https://krollermuller.nl/en/vincent-van-gogh-the-sower",
+     "https://artsandculture.google.com/asset/the-sower/DgGm5xSd6Ik5rg",
+     "https://www.webexhibits.org/vangogh/letter/18/B07.htm",
+     "https://www.webexhibits.org/vangogh/letter/18/501.htm",
+     "https://www.vangoghmuseum.nl/en/collection/s0029V1962"
+    ]
+   }
+  },
+  {
+   "n": 157,
+   "file": "art157.jpg",
+   "title": "The Veteran in a New Field",
+   "artist": "Winslow Homer",
+   "byline": "W. Homer, 1865",
+   "year": "1865",
+   "place": "",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Veteran_in_a_New_Field_MET_DP102298.jpg",
+   "license": "CC0",
+   "set": "fall",
+   "card": {
+    "title": "The Veteran in a New Field",
+    "artist": "Winslow Homer (American, 1836-1910)",
+    "date": "1865",
+    "medium": "Oil on canvas",
+    "museum": "Metropolitan Museum of Art, New York",
+    "place": "A ripe wheat field in the United States",
+    "about": "A Union veteran, his army jacket and canteen tossed aside, swings a scythe through ripe wheat. Painted in summer 1865, after Lee's surrender and Lincoln's assassination, it echoes Isaiah's swords beaten into plowshares.",
+    "era": "Coming home to the harvest, 1865",
+    "facts": [
+     "More than 145,000 Union soldiers marched through Washington in the Grand Review of the Armies on May 23 and 24, 1865.",
+     "The Union Army had 1,034,064 volunteers on May 1, 1865. By November 15, 800,963 of them had been paid, mustered out and sent home.",
+     "On October 28, 1865, President Andrew Johnson proclaimed the first Thursday of December a national day of thanksgiving for relief from \"the fearful scourge of civil war.\""
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/11145",
+     "https://www.metmuseum.org/perspectives/art-for-solace-winslow-homer-veteran-new-field",
+     "https://www.nps.gov/cane/the-final-march-grand-review-of-the-armies.htm",
+     "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/amh/amh-13.htm",
+     "https://www.presidency.ucsb.edu/documents/proclamation-147-thanksgiving-day-1865"
+    ]
+   }
+  },
+  {
+   "n": 158,
+   "file": "art158.jpg",
+   "title": "Haystacks: Autumn",
+   "artist": "Jean-François Millet",
+   "byline": "J.-F. Millet, c. 1874",
+   "year": "c. 1874",
+   "place": "Chailly, near Barbizon, France",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Haystacks-_Autumn_MET_DP124093.jpg",
+   "license": "CC0",
+   "set": "fall",
+   "card": {
+    "title": "Haystacks: Autumn",
+    "artist": "Jean-François Millet (French, 1814-1875)",
+    "date": "c. 1874",
+    "medium": "Oil on canvas",
+    "museum": "Metropolitan Museum of Art, New York",
+    "place": "The plain of Chailly, near Barbizon, France",
+    "about": "One of Millet's Four Seasons, commissioned in 1868 by the Alsatian industrialist Frederic Hartmann. The harvest is in, the gleaners have gone, and sheep graze among the haystacks before the rooftops of Barbizon.",
+    "era": "After the harvest in rural France, 1870s",
+    "facts": [
+     "Gleaners, poor rural women, were allowed to go through the fields at sunset to gather the ears of grain the harvesters had missed. Millet painted them in The Gleaners (1857), now at the Musee d'Orsay.",
+     "In The Angelus (1857-1859) Millet set two peasants in a potato field on this same Chailly plain, pausing at dusk as the evening Angelus bell ends the day's work.",
+     "French school holidays long followed the harvest: in 1231 Pope Gregory IX granted university students a four-week break called vendanges, and in 1800 school holidays ran from August 5 to September 20."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/437097",
+     "https://artsandculture.google.com/asset/gleaners/GgHsT2RumWxbtw",
+     "https://www.napoleon.org/en/essential_napoleon/key_painting/files/476631.asp",
+     "https://www.connexionfrance.com/article/Mag/French-Facts/Why-does-la-rentree-take-place-in-September-in-France"
     ]
    }
   }
