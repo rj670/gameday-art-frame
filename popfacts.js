@@ -6,6 +6,8 @@
    the bloop moved off Web Audio (which never woke on the TV, since no key is pressed there) to the music's own kind of player and
    got louder and brighter; the bubbles became round, bright and bouncy (overshoot pop-in, gentle wobble, quick burst pop-out),
    with a rounded playful font and a lighter voice in popfacts.json; each now stays 14 s instead of 9.
+   Dec 12 2026, Rj: "The bubble needs to be translucent": the fill is now a see-through tint of its color (about 70% see-through over a
+   faint smoky layer), with a solid colored rim, and the lettering is solid cream with a soft dark halo so it reads on any painting.
 
    The facts live in popfacts.json: spots[n] is the list for artN.jpg, each {x, y, t}: x and y in percent of the picture
    (the same units as the ART list in index.html), t the text; src is where the fact was checked (not shown).
@@ -53,8 +55,8 @@
     x.send();
   }
 
-  /* Look (Dec 12, "more whimsical"): a round, brightly colored speech bubble with a curved tail to the spot, a soft drop shadow,
-     a little shine, dark rounded lettering; colors take turns (sunny yellow, mint, pink, sky blue, peach). Pops in with an overshoot
+  /* Look (Dec 12, "more whimsical", then "translucent"): a round see-through speech bubble tinted in a bright color with a solid
+     colored rim, a curved tail to the spot, a little shine, cream rounded lettering with a dark halo; colors take turns (sunny yellow, mint, pink, sky blue, peach). Pops in with an overshoot
      (small, too big, a touch small, settle), wobbles gently while up, and bursts away quickly. A bright dot marks the spot and pings once. */
   try {
     var fl = document.createElement("link");
@@ -76,16 +78,16 @@
     ".popf.on .pw{animation:pfWob 2.4s ease-in-out .6s infinite alternate}" +
     "@keyframes pfWob{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.6deg)}}" +
     ".popf svg{position:absolute;left:0;top:0;overflow:visible}" +
-    ".popf .ps{fill:rgba(0,0,0,.34)}" +
-    ".popf .pf{fill:var(--pff);stroke:var(--pfr);stroke-linejoin:round}" +
-    ".popf .ph{fill:#fff;opacity:.5}" +
+    ".popf .ps{fill:rgba(18,12,8,.2)}" +
+    ".popf .pf{fill:var(--pff);fill-opacity:.3;stroke:var(--pff);stroke-opacity:.95;stroke-linejoin:round}" +
+    ".popf .ph{fill:#fff;opacity:.28}" +
     ".popf .pr{fill:var(--pff);stroke:var(--pfr)}" +
     ".popf .pp{fill:none;stroke:var(--pff);transform-box:fill-box;transform-origin:center;opacity:0}" +
     ".popf.on .pp{animation:pfPing 1.1s ease-out .15s 2}" +
     "@keyframes pfPing{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}" +
     ".popf p{position:absolute;margin:0;box-sizing:border-box;width:max-content;max-width:calc(var(--pu)*20);text-align:center;" +
     "padding:calc(var(--pu)*.85) calc(var(--pu)*1.5);font:600 calc(var(--pu)*1.26)/1.28 Fredoka,'Baloo 2','Comic Sans MS','Chalkboard SE',sans-serif;" +
-    "color:var(--pfi);letter-spacing:.01em}" +
+    "color:#fffaf0;letter-spacing:.01em;text-shadow:0 0 calc(var(--pu)*.08) #000,0 0 calc(var(--pu)*.25) rgba(0,0,0,.9),0 0 calc(var(--pu)*.6) rgba(0,0,0,.7)}" +
     "body.video .popf{display:none}";
   document.head.appendChild(css);
 
@@ -237,8 +239,8 @@
     path += side === "l" ? tail(0, by + bw, 0, by - bw) : "";
     path += " L0," + rad + " Q0,0 " + rad + ",0 Z";
     shape.setAttribute("d", path); shadow.setAttribute("d", path);
-    shadow.setAttribute("transform", "translate(" + (pu * .2).toFixed(1) + "," + (pu * .32).toFixed(1) + ")");
-    shape.setAttribute("stroke-width", (pu * .2).toFixed(2));
+    
+    shape.setAttribute("stroke-width", (pu * .22).toFixed(2));
     shine.setAttribute("cx", (Math.min(rad * 1.1, w * .2)).toFixed(1)); shine.setAttribute("cy", (pu * .55).toFixed(1));
     shine.setAttribute("rx", (pu * 1.1).toFixed(1)); shine.setAttribute("ry", (pu * .28).toFixed(1));
     var sx = (p.x - best.l).toFixed(1), sy = (p.y - best.t).toFixed(1);
