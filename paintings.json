@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), hw = Halloween (Oct 1-31); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), hw = Halloween (Oct 1-31); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
  "paintings": [
   {
    "n": 1,
@@ -9,9 +9,31 @@
    "byline": "G. H. Durrie, c. 1858",
    "year": "c. 1858",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/89675-winter-country",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Winter in the Country",
+    "artist": "George Henry Durrie (1820-1863)",
+    "date": "c. 1858",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "Durrie signed this canvas \"DURRIE / N HAVEN,\" for New Haven, Connecticut, where he lived and painted. Around 1850 he turned to rural scenes and winter landscapes.",
+    "era": "Christmas in America, late 1850s",
+    "facts": [
+     "\"Jingle Bells\" was copyrighted on September 16, 1857, under the title \"The One Horse Open Sleigh.\"",
+     "\"We Three Kings\" was written around 1857 by John Henry Hopkins Jr. It first appeared in print in 1863.",
+     "Massachusetts made Christmas a legal holiday in 1856, along with Washington's Birthday and the Fourth of July."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/89675-winter-country",
+     "https://americanart.si.edu/node/2603",
+     "https://en.wikipedia.org/wiki/Jingle_Bells",
+     "https://umcdiscipleship.org/resources/history-of-hymns-we-three-kings",
+     "https://www.massmoments.org/moment-details/christmas-celebration-outlawed.html"
+    ]
+   }
   },
   {
    "n": 2,
@@ -21,9 +43,30 @@
    "byline": "G. H. Durrie, c. 1859",
    "year": "c. 1859",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/109732-winter-country",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Winter in the Country",
+    "artist": "George Henry Durrie (1820-1863)",
+    "date": "c. 1859",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "An art dealer once sold this painting as \"Winter Barn,\" a fitting name for its snowy barn. Durrie painted it about four years before his death in 1863.",
+    "era": "Christmas in America, 1850s",
+    "facts": [
+     "Around 1859, Episcopal minister John Freeman Young made the English translation of \"Silent Night\" that most hymnals still draw on.",
+     "In 1849 Virginia became the fifth state to make Christmas a legal holiday.",
+     "In December 1853, Robert E. Lee's family at West Point trimmed their tree with sugared fruit, popcorn, ribbon and spun glass ornaments."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/109732-winter-country",
+     "https://americanart.si.edu/node/2603",
+     "https://www.umcdiscipleship.org/resources/history-of-hymns-silent-night-holy-night",
+     "https://media.alexandriava.gov/docs-archives/historic/info/education/christmastreehistory.pdf"
+    ]
+   }
   },
   {
    "n": 3,
@@ -32,10 +75,32 @@
    "artist": "G. H. Durrie",
    "byline": "G. H. Durrie, c. 1858",
    "year": "c. 1858",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "New Haven, Connecticut",
+   "museum": "Smithsonian American Art Museum, Washington",
+   "source": "https://americanart.si.edu/artwork/winter-scene-new-haven-connecticut-7645",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Winter Scene in New Haven, Connecticut",
+    "artist": "George Henry Durrie (1820-1863)",
+    "date": "ca. 1858",
+    "medium": "Oil on canvas",
+    "museum": "Smithsonian American Art Museum, Washington",
+    "place": "New Haven, Connecticut",
+    "about": "Durrie settled in New Haven in the early 1840s and painted its snowy farms for the rest of his life. He died there on October 15, 1863.",
+    "era": "Christmas in New England",
+    "facts": [
+     "In 1659 Puritan Massachusetts fined anyone caught celebrating Christmas five shillings. The law stayed on the books until 1681.",
+     "In 1850, Godey's Lady's Book printed an American version of a picture of the British royal family's Christmas tree, helping make trees popular here.",
+     "In 1851, Mark Carr brought Catskill fir and spruce trees to New York's Washington Market, paying one dollar for his sidewalk spot."
+    ],
+    "sources": [
+     "https://americanart.si.edu/artwork/winter-scene-new-haven-connecticut-7645",
+     "https://americanart.si.edu/node/2603",
+     "https://www.massmoments.org/moment-details/christmas-celebration-outlawed.html",
+     "https://media.alexandriava.gov/docs-archives/historic/info/education/christmastreehistory.pdf",
+     "https://www.boweryboyshistory.com/2009/12/decked-out-americas-first-christmas.html"
+    ]
+   }
   },
   {
    "n": 4,
@@ -45,9 +110,31 @@
    "byline": "American, after 1850",
    "year": "after 1850",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/42490-new-england-farm-winter",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "New England Farm in Winter",
+    "artist": "American 19th Century (artist unknown)",
+    "date": "1850 or after",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "Painted by an unknown artist, this farm scene was recorded as coming from Hampden Highlands, Maine. Collectors Edgar William and Bernice Chrysler Garbisch gave it to the National Gallery in 1953.",
+    "era": "Christmas in New England, 1800s",
+    "facts": [
+     "Christmas was slow to catch on in New England. In Massachusetts, businesses and schools stayed open on December 25 until well into the 1800s.",
+     "The Christmas tree first appeared in Massachusetts in 1832, when Charles Follen, a German teacher at Harvard, lit one for his young son in Cambridge.",
+     "Louisa May Alcott's Little Women (1868) opens with Jo grumbling, \"Christmas won't be Christmas without any presents.\""
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/42490-new-england-farm-winter",
+     "https://www.nga.gov/content/ngaweb/Collection/art-object-page.42490.html",
+     "https://www.history.com/articles/when-massachusetts-banned-christmas",
+     "https://www.sec.state.ma.us/divisions/commonwealth-museum/exhibits/online/christmas/christmas-comes-to-massachussets-7.htm",
+     "https://www.battlefields.org/learn/primary-sources/little-women-chapter-1"
+    ]
+   }
   },
   {
    "n": 5,
@@ -56,10 +143,31 @@
    "artist": "H. Avercamp",
    "byline": "H. Avercamp, c. 1625",
    "year": "c. 1625",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "Probably the frozen IJssel River at Kampen",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/50721-scene-ice",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "A Scene on the Ice",
+    "artist": "Hendrick Avercamp (Dutch, 1585-1634)",
+    "date": "c. 1625",
+    "medium": "Oil on panel",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Probably the frozen IJssel River at Kampen",
+    "about": "Avercamp could not speak and probably could not hear, so he was called \"de Stomme van Kampen\" (the Mute of Kampen). He was among the first painters to specialize in winter scenes.",
+    "era": "Christmas in the Dutch Republic, 1600s",
+    "facts": [
+     "In December 1622 the city of Arnhem banned setting out children's shoes for Sinterklaas and baking Sinterklaas cookies, saying the custom went against good order.",
+     "On Twelfth Night, 6 January, each family chose a \"king\" for the evening, sometimes by hiding a bean or a silver coin in a cake.",
+     "These were Little Ice Age winters, at their harshest in the 1600s and early 1700s, often arriving early and lasting well into spring."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/50721-scene-ice",
+     "https://dbnl.org/tekst/gouw002volk01_01/gouw002volk01_01_0028.htm",
+     "https://www.rct.uk/collection/407489/a-twelfth-night-feast-the-king-drinks",
+     "https://nga.gov/features/slideshows/the-little-ice-age.html"
+    ]
+   }
   },
   {
    "n": 6,
@@ -69,9 +177,31 @@
    "byline": "A. van der Neer, 1645",
    "year": "1645",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Winter in Holland: Skating Scene",
+    "artist": "Aert van der Neer (Dutch, 1603/1604-1677)",
+    "date": "1645",
+    "medium": "Oil on panel",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "Van der Neer signed this sunny scene \"AV DN 1645\" on the wooden fence at lower left. Around this time he was turning to the moonlit night scenes that made him famous.",
+    "era": "Christmas in Holland, 1600s",
+    "facts": [
+     "Amsterdam's Sinterklaas market on the Dam was so crowded that in 1663 the city ordered an early close to foil pickpockets. Crowds stayed till midnight anyway.",
+     "On Twelfth Night, bands of entertainers wandered the streets singing and carrying a paper star, standing for the star that led the Magi to Bethlehem.",
+     "At the December feast of St Nicholas, good children got gifts from the saint; naughty ones found only a bundle of twigs in their shoe."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/195072-winter-holland-skating-scene",
+     "https://www.nga.gov/research/publications/online-editions/dutch-paintings-seventeenth-century-winter-holland-skating",
+     "https://dbnl.org/tekst/gouw002volk01_01/gouw002volk01_01_0028.htm",
+     "https://www.rct.uk/collection/407489/a-twelfth-night-feast-the-king-drinks",
+     "https://rijksmuseum.nl/en/collection/SK-A-385"
+    ]
+   }
   },
   {
    "n": 7,
@@ -80,10 +210,32 @@
    "artist": "A. Sisley",
    "byline": "A. Sisley, 1878",
    "year": "1878",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "Veneux-Nadon, a village in the Île-de-France countryside where Sisley painted many landscapes",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/collection/art-object-page.62641.html",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "First Snow at Veneux-Nadon",
+    "artist": "Alfred Sisley (French, 1839-1899)",
+    "date": "1878",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Veneux-Nadon, a village in the Île-de-France countryside where Sisley painted many landscapes",
+    "about": "Born in Paris to English parents, Sisley kept his British citizenship all his life. Snow scenes were among his favorite subjects.",
+    "era": "Christmas in France, 1870s",
+    "facts": [
+     "By 1878, \"Minuit, Chrétiens\" (\"O Holy Night\") was three decades old. Adolphe Adam set it to music; it was first sung Christmas Eve, 1847.",
+     "Christmas trees were spreading across France. The custom took hold after the war of 1870, carried by Alsatian families who chose to remain French.",
+     "After midnight Mass, French families sat down to the réveillon, a festive late-night supper to welcome Christmas."
+    ],
+    "sources": [
+     "https://www.nga.gov/collection/art-object-page.62641.html",
+     "https://www.worldhistory.org/Alfred_Sisley/",
+     "https://www.napoleon.org/magazine/plaisirs-napoleoniens/minuit-chretiens",
+     "https://www.selestat-haut-koenigsbourg.com/sites/default/files/histoire-arbre-de-noel.pdf",
+     "https://www.merriam-webster.com/dictionary/r%C3%A9veillon"
+    ]
+   }
   },
   {
    "n": 8,
@@ -93,9 +245,31 @@
    "byline": "C. W. Eaton, 1886",
    "year": "1886",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/collection/art-object-page.205411",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Woods in Winter",
+    "artist": "Charles Warren Eaton (1857-1937)",
+    "date": "1886",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "Painted in 1886, the year Eaton quit his day job to paint full time. He later became known as \"the pine tree painter.\"",
+    "era": "Christmas in America, 1880s",
+    "facts": [
+     "Electric tree lights were brand new. In 1882 Edison's partner Edward H. Johnson hand-wired 80 red, white and blue bulbs onto a revolving Christmas tree.",
+     "Christmas cards had caught on. By the 1880s Boston printer Louis Prang was selling over 5 million cards a year.",
+     "Holiday window shopping was catching on. Back in 1874, Macy's in New York filled a window with an animated scene of wind-up toys and dolls."
+    ],
+    "sources": [
+     "https://www.nga.gov/collection/art-object-page.205411",
+     "https://en.wikipedia.org/wiki/Charles_Warren_Eaton",
+     "https://blogs.loc.gov/loc/2017/12/trending-who-invented-electric-christmas-lights/",
+     "https://www.nps.gov/long/blogs/louis-prang-longfellow-christmas-card.htm",
+     "https://blogs.loc.gov/loc/2014/12/highlighting-the-holidays-window-dressing/"
+    ]
+   }
   },
   {
    "n": 9,
@@ -104,10 +278,30 @@
    "artist": "V. Charreton",
    "byline": "V. Charreton, c. 1920",
    "year": "c. 1920",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "Murol, a village in the Auvergne, the mountain region of central France that Charreton painted for decades",
+   "museum": "Cleveland Museum of Art",
+   "source": "https://www.clevelandart.org/art/1922.358",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Murol in the Snow",
+    "artist": "Victor Charreton (French, 1864-1936)",
+    "date": "c. 1920",
+    "medium": "Oil on canvas",
+    "museum": "Cleveland Museum of Art",
+    "place": "Murol, a village in the Auvergne, the mountain region of central France that Charreton painted for decades",
+    "about": "A self-taught painter, Charreton gave up his legal career at 38 to paint full time. He loved the way snow and frost caught the light in the Auvergne.",
+    "era": "Christmas in the Auvergne, early 1900s",
+    "facts": [
+     "In the Auvergne, Christmas Eve supper was set before the hearth. After a day of fasting, the treat was the traditional cheese soup.",
+     "Children went to bed hoping, often in vain, to be woken for midnight Mass. Grown-ups rolled a big log onto the fire and sang carols.",
+     "At midnight, villagers came from every direction to church, carrying lanterns and torches made of straw."
+    ],
+    "sources": [
+     "https://www.clevelandart.org/art/1922.358",
+     "https://musee.bourgoinjallieu.fr/wp-content/uploads/2023/11/DossierPedagogiqueCharreton.pdf",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 10,
@@ -117,9 +311,30 @@
    "byline": "G. Inness, 1866",
    "year": "1866",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "Cleveland Museum of Art",
+   "source": "https://www.clevelandart.org/art/1927.388",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "A Winter Sky",
+    "artist": "George Inness (1825-1894)",
+    "date": "1866",
+    "medium": "Oil on canvas",
+    "museum": "Cleveland Museum of Art",
+    "place": "",
+    "about": "Inness set a glowing sunset against a frozen landscape. He first painted a figure at the left edge of the pond, then painted over it.",
+    "era": "Christmas in America, 1860s",
+    "facts": [
+     "In Harper's Weekly on December 29, 1866, Thomas Nast drew Santa at the North Pole, making toys and watching for good children.",
+     "In December 1864 General Sherman telegraphed Lincoln: \"I beg to present you as a Christmas gift the City of Savannah.\"",
+     "On Christmas Eve 1865, Philadelphia minister Phillips Brooks rode on horseback to Bethlehem. The trip inspired \"O Little Town of Bethlehem.\""
+    ],
+    "sources": [
+     "https://www.clevelandart.org/art/1927.388",
+     "https://thomasnast.com/?p=787",
+     "https://prologue.blogs.archives.gov/?p=2503",
+     "https://www.umcdiscipleship.org/resources/history-of-hymns-o-little-town-of-bethlehem"
+    ]
+   }
   },
   {
    "n": 11,
@@ -129,9 +344,31 @@
    "byline": "J. Griffier, c. 1700",
    "year": "c. 1700",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "Cleveland Museum of Art",
+   "source": "https://www.clevelandart.org/art/2008.287",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Winter Landscape",
+    "artist": "Attributed to Jan Griffier (Dutch, 1648-1718)",
+    "date": "c. 1680-1718",
+    "medium": "Oil on copper, mounted on wood",
+    "museum": "Cleveland Museum of Art",
+    "place": "",
+    "about": "Amsterdam-born Griffier moved to London soon after the Great Fire of 1666, kept his own yacht on the Thames, and painted small London and Rhineland views.",
+    "era": "Christmas in England, late 1600s",
+    "facts": [
+     "Parliament banned Christmas festivities in 1644 and confirmed it in 1647. Carols and Christmas feasts returned openly only with the Restoration of 1660.",
+     "By the mid-1600s plum pudding meant Christmas in England. Its \"plums\" were really raisins soaked in alcohol, and puddings were boiled in cloth.",
+     "In the bitter winter of 1683 to 1684, a two-month frost fair filled the frozen Thames, and King Charles II picked up a printed keepsake on the ice."
+    ],
+    "sources": [
+     "https://www.clevelandart.org/art/2008.287",
+     "https://tate.org.uk/art/artists/jan-griffier-i-224",
+     "https://www.historic-uk.com/HistoryUK/HistoryofEngland/Cromwell-Puritan-Christmas/",
+     "https://www.rmg.co.uk/stories/maritime-history/library-archive/proof-pudding",
+     "https://londonmuseum.org.uk/collections/london-stories/frost-fairs-festivities-frozen-river-thames"
+    ]
+   }
   },
   {
    "n": 12,
@@ -140,10 +377,30 @@
    "artist": "L. Kroll",
    "byline": "L. Kroll, 1923",
    "year": "1923",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "Central Park, New York City",
+   "museum": "Cleveland Museum of Art",
+   "source": "https://www.clevelandart.org/art/1923.1339",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "The Park-Winter",
+    "artist": "Leon Kroll (1884-1974)",
+    "date": "1923",
+    "medium": "Oil on canvas",
+    "museum": "Cleveland Museum of Art",
+    "place": "Central Park, New York City",
+    "about": "Skaters circle a pond in snowy Central Park beneath Manhattan apartment towers. A fellow artist said Kroll had \"the eye of a hawk and the heart of a dove.\"",
+    "era": "Christmas in America, 1920s",
+    "facts": [
+     "On Christmas Eve 1923, President Calvin Coolidge lit the first National Christmas Tree, a 48-foot balsam fir from Vermont, on the Ellipse in Washington.",
+     "That first national tree glowed with 2,500 bulbs in red, white and green, while a church choir led carols and the U.S. Marine Band played.",
+     "New York's parks loved community trees. Brooklyn's Prospect Park raised a 40-foot Christmas tree in 1920, and Washington Square began its tree lighting in 1924."
+    ],
+    "sources": [
+     "https://www.clevelandart.org/art/1923.1339",
+     "https://www.nps.gov/whho/learn/historyculture/1923-national-christmas-tree.htm",
+     "https://prd2.nycgovparks.org/about/history/holidays"
+    ]
+   }
   },
   {
    "n": 13,
@@ -152,10 +409,31 @@
    "artist": "A. Giroux",
    "byline": "A. Giroux, c. 1827",
    "year": "c. 1827",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "Rome, looking toward the church of Santissima Trinità dei Monti, probably from the Villa Medici on the Pincian Hill",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/collection/art-object-page.101749.html",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Santa Trinità dei Monti in the Snow",
+    "artist": "André Giroux (French, 1801-1879)",
+    "date": "1825/1830",
+    "medium": "Oil on paper on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Rome, looking toward the church of Santissima Trinità dei Monti, probably from the Villa Medici on the Pincian Hill",
+    "about": "Giroux won the Prix de Rome for landscape in 1825 and likely painted this from his window at the Villa Medici. The obelisk marks the top of the Spanish Steps.",
+    "era": "Christmas in Rome, 1820s",
+    "facts": [
+     "Christmas in Rome was heralded by pifferari, country pipers who came ten days before Advent ended to play before the city's Madonna shrines.",
+     "From Christmas to Epiphany, children took turns on a wooden platform in Santa Maria in Aracoeli, giving little sermons to the Santo Bambino statue.",
+     "Roman children looked to La Befana, not Santa, for sweets and toys. Her holiday fair stood in Piazza Sant'Eustachio before moving to Piazza Navona."
+    ],
+    "sources": [
+     "https://www.nga.gov/collection/art-object-page.101749.html",
+     "https://sacred-texts.com/time/crt/crt07.htm",
+     "https://en.wikipedia.org/wiki/Santo_Bambino_of_Aracoeli",
+     "https://turismoroma.it/en/node/42121"
+    ]
+   }
   },
   {
    "n": 14,
@@ -164,10 +442,32 @@
    "artist": "A. van Breen",
    "byline": "A. van Breen, 1611",
    "year": "1611",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "The Amstel River just south of Amsterdam, with the Nieuwe Kerk, Oude Kerk and Zuiderkerk on the skyline",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/collection/art-object-page.150754",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Skating on the Frozen Amstel River",
+    "artist": "Adam van Breen (Dutch, c. 1585-1640)",
+    "date": "1611",
+    "medium": "Oil on panel",
+    "museum": "National Gallery of Art, Washington",
+    "place": "The Amstel River just south of Amsterdam, with the Nieuwe Kerk, Oude Kerk and Zuiderkerk on the skyline",
+    "about": "The house at left with the red, white and black fence is Borssenburg, owned by gunpowder maker Abraham Verbeeck. It may be the earliest Dutch painted portrait of a country house.",
+    "era": "Christmas in Holland, early 1600s",
+    "facts": [
+     "Holland adopted the Gregorian calendar in 1583, skipping 2 to 11 January. Utrecht waited until 1700, so the neighbors kept Christmas on different days.",
+     "In Bredero's play Moortje, children find paper cones of sugar sweets in their shoes on St Nicholas morning, with figs, nuts and apples nearby.",
+     "Canals froze hard enough to serve as roads, so vendors moved their businesses into tents on the ice and laborers hauled heating peat across it."
+    ],
+    "sources": [
+     "https://www.nga.gov/collection/art-object-page.150754",
+     "https://drupal-prod.nga.gov/research/publications/online-editions/dutch-paintings-seventeenth-century-skating-frozen-amstel",
+     "https://dwc.knaw.nl/en/?p=293",
+     "https://dbnl.org/tekst/gouw002volk01_01/gouw002volk01_01_0028.htm",
+     "https://nga.gov/features/slideshows/the-little-ice-age.html"
+    ]
+   }
   },
   {
    "n": 15,
@@ -177,9 +477,31 @@
    "byline": "Currier & Ives after Durrie, 1863",
    "year": "1863",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "The Metropolitan Museum of Art, New York",
+   "source": "https://www.metmuseum.org/art/collection/search/773107",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "The Farmer's Home -- Winter",
+    "artist": "Currier & Ives, after George Henry Durrie (1820-1863)",
+    "date": "1863",
+    "medium": "Hand-colored lithograph",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "",
+    "about": "Currier & Ives published this print in 1863, the year Durrie died. After 1860 the firm made ten prints from his paintings, six of them after his death.",
+    "era": "Christmas in the Civil War years",
+    "facts": [
+     "Thomas Nast's first Santa Claus appeared in Harper's Weekly on January 3, 1863, handing out presents in a Union Army camp.",
+     "As Christmas 1864 neared, music teacher Benjamin Hanby, too poor to buy sheet music, wrote his own songs, including \"Up on the Housetop.\"",
+     "Henry Wadsworth Longfellow wrote \"Christmas Bells,\" later sung as \"I Heard the Bells on Christmas Day,\" in 1864, amid war and grief."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/773107",
+     "https://americanart.si.edu/node/2603",
+     "https://www.smithsonianmag.com/history/civil-war-cartoonist-created-modern-image-santa-claus-180971074/",
+     "https://www.westervillehistory.org/newsletter/up-on-the-housetop",
+     "https://www.nps.gov/long/learn/historyculture/christmas-bells.htm"
+    ]
+   }
   },
   {
    "n": 16,
@@ -189,9 +511,31 @@
    "byline": "J. Toole, c. 1835",
    "year": "c. 1835",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/collection/art-object-page.45857",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Skating Scene",
+    "artist": "John Toole (1815-1860)",
+    "date": "c. 1835",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "Irish-born John Toole taught himself to paint, largely by copying magazine illustrations, and earned a living around Virginia painting portraits and keeping a tavern.",
+    "era": "Christmas in America, 1830s",
+    "facts": [
+     "Santa was still taking shape. \"A Visit from St. Nicholas\" first appeared, unsigned, in a New York newspaper on December 23, 1823.",
+     "Christmas was noisy. In rural America, guns were the holiday noisemakers of choice, and groups went farm to farm firing volleys outside neighbors' windows.",
+     "In 1809 Washington Irving pictured good St. Nicholas \"riding over the tops of the trees\" in a wagon, in his History of New York."
+    ],
+    "sources": [
+     "https://www.nga.gov/collection/art-object-page.45857",
+     "https://en.wikipedia.org/wiki/John_Toole_(artist)",
+     "https://blogs.loc.gov/loc/2020/12/a-visit-from-santa-who-you-might-not-recognize/",
+     "https://www.thehenryford.org/explore/blog/the-tradition-of-shooting-in-christmas/",
+     "https://www.neh.gov/humanities/2016/fall/feature/how-washington-irving-shaped-christmas-in-america"
+    ]
+   }
   },
   {
    "n": 17,
@@ -201,9 +545,31 @@
    "byline": "Currier & Ives after Durrie, 1861",
    "year": "1861",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/66576-farm-yard-winter",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "The Farm-Yard in Winter",
+    "artist": "Currier & Ives, after George Henry Durrie (1820-1863)",
+    "date": "1861",
+    "medium": "Hand-colored lithograph, with touches of gum arabic, on wove paper",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "This is one of the first Currier & Ives prints made from a Durrie painting. The firm began publishing his pictures in 1861 and issued ten in all.",
+    "era": "Christmas in America, 1860s",
+    "facts": [
+     "On Christmas Day 1861, President Lincoln called an emergency Cabinet meeting over the Trent Affair, a crisis that threatened war with Britain.",
+     "\"It Came Upon the Midnight Clear\" was written in 1849 by Edmund Hamilton Sears, minister of the First Parish Church in Wayland, Massachusetts.",
+     "Christmas became one of the first federal holidays on June 28, 1870, for federal workers in the District of Columbia."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/66576-farm-yard-winter",
+     "https://en.wikipedia.org/wiki/George_Henry_Durrie",
+     "https://diplomacy.state.gov/stories/the-trent-affair-diplomacy-britain-and-the-american-civil-war",
+     "https://www.sec.state.ma.us/divisions/commonwealth-museum/exhibits/online/christmas/christmas-comes-to-massachussets-11.htm",
+     "https://www.everycrsreport.com/reports/R41990.html"
+    ]
+   }
   },
   {
    "n": 18,
@@ -212,10 +578,31 @@
    "artist": "G. Catlin",
    "byline": "G. Catlin, 1847",
    "year": "1847",
-   "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "place": "The southern shore of Lake Ontario, on the way back to Fort Frontenac (present-day Kingston, Ontario)",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/collection/art-object-page.50628.html",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Returning to Fort Frontenac by Sled. February 1679",
+    "artist": "George Catlin (1796-1872)",
+    "date": "1847/1848",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "The southern shore of Lake Ontario, on the way back to Fort Frontenac (present-day Kingston, Ontario)",
+    "about": "Catlin painted his La Salle scenes for France's King Louis-Philippe, who fled in the Revolution of 1848. Catlin was never paid.",
+    "era": "Christmas in New France, 1600s",
+    "facts": [
+     "In 1645, French colonists in Quebec City gathered for midnight Mass and sang \"Chantons Noé,\" an old carol they had brought from France.",
+     "The Huron Carol, \"Jesous Ahatonhia,\" is traditionally credited to Jesuit Jean de Brébeuf, said to have taught it in Wendat near Georgian Bay around 1642.",
+     "The carol retells the Nativity in local terms: the baby Jesus is wrapped in rabbit skin, and hunters take the place of the shepherds."
+    ],
+    "sources": [
+     "https://www.nga.gov/collection/art-object-page.50628.html",
+     "https://americanheritage.com/la-salle-mississippi",
+     "https://thecanadianencyclopedia.ca/en/article/christmas-in-canada",
+     "https://thecanadianencyclopedia.ca/en/article/jesous-ahatonhia-emc"
+    ]
+   }
   },
   {
    "n": 19,
@@ -225,9 +612,30 @@
    "byline": "Currier & Ives after Durrie, 1867",
    "year": "1867",
    "place": "",
-   "museum": "",
-   "source": "",
-   "license": "Public domain or open access"
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://www.nga.gov/artworks/66577-home-thanksgiving",
+   "license": "Public domain or open access",
+   "card": {
+    "title": "Home to Thanksgiving",
+    "artist": "Currier & Ives, after George Henry Durrie (1820-1863)",
+    "date": "1867",
+    "medium": "Hand-colored lithograph on wove paper",
+    "museum": "National Gallery of Art, Washington",
+    "place": "",
+    "about": "Issued four years after Durrie's death, this scene of a young man arriving home by sleigh became one of Currier & Ives' most recognized images.",
+    "era": "The holidays in America, 1860s",
+    "facts": [
+     "On October 3, 1863, Lincoln proclaimed the last Thursday of November a national day of Thanksgiving, after a 36-year campaign by editor Sarah Josepha Hale.",
+     "On December 2, 1867, Charles Dickens began his American reading tour at Boston's Tremont Temple with selections from A Christmas Carol."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/66577-home-thanksgiving",
+     "https://www.metmuseum.org/art/collection/search/834089",
+     "https://springfieldmuseums.org/collections/item/home-to-thanksgiving-currier-ives/",
+     "https://www.nps.gov/liho/learn/historyculture/lincoln-and-thanksgiving.htm",
+     "https://www.victorianweb.org/victorian/authors/dickens/gallery/110.html"
+    ]
+   }
   },
   {
    "n": 20,
@@ -236,11 +644,31 @@
    "artist": "Duccio",
    "byline": "Duccio, c. 1310",
    "year": "c. 1310",
-   "place": "",
-   "museum": "",
-   "source": "",
+   "place": "Painted in Siena for the high altar of Siena Cathedral",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://nga.gov/collection/art-object-page.10.html",
    "license": "Public domain or open access",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "The Nativity with the Prophets Isaiah and Ezekiel",
+    "artist": "Duccio di Buoninsegna (Sienese, c. 1250/1255 to 1318/1319)",
+    "date": "1308-1311",
+    "medium": "Tempera on poplar panel",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Painted in Siena for the high altar of Siena Cathedral",
+    "about": "This panel sat in the front predella of the Maestà, Siena Cathedral's great altarpiece. Before its installation in June 1311, Sienese closed their shops and paraded it through town.",
+    "era": "Christmas in Italy, early 1300s",
+    "facts": [
+     "Christmas cribs were still new. In 1223, Saint Francis of Assisi kept Christmas at Greccio with a live crèche and a real ox and donkey.",
+     "Christmas had three Masses, at midnight, at dawn and during the day, as set out in the Church's early sacramentaries.",
+     "Pope Boniface VIII, who reigned 1294 to 1303, briefly restored an old papal custom of counting Christmas as the start of the Church's year."
+    ],
+    "sources": [
+     "https://nga.gov/collection/art-object-page.10.html",
+     "https://www.franciscanmedia.org/st-anthony-messenger/st-francis-and-the-gift-of-greccio/",
+     "https://www.newadvent.org/cathen/03724b.htm"
+    ]
+   }
   },
   {
    "n": 21,
@@ -252,7 +680,28 @@
    "place": "Flanders (present-day Belgium)",
    "museum": "Kunsthistorisches Museum, Vienna",
    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Hunters in the Snow (Winter)",
+    "artist": "Pieter Bruegel the Elder (c. 1525/30-1569)",
+    "date": "1565",
+    "medium": "Oil on oak panel",
+    "museum": "Kunsthistorisches Museum, Vienna",
+    "place": "Brabant, Spanish Netherlands (present-day Belgium)",
+    "about": "Hunters trudge home through deep snow with a single fox to show for it. The museum calls this the first and most famous winter landscape in European painting.",
+    "era": "Christmas in Brabant, 1560s",
+    "facts": [
+     "December was pig month. Since medieval times a pig stood for December in calendar pictures, and here villagers at the inn are singeing one over an open fire.",
+     "Catholic worship was being renewed. In January 1564 Pope Pius IV confirmed the decrees of the Council of Trent, and Catholic lands took them up, some with reservations.",
+     "In 1539 the Antwerp printer Symon Cock issued a devotional songbook of 259 Dutch songs, many of them for Christmas and many in honor of Mary."
+    ],
+    "sources": [
+     "https://khm.at/en/object/327",
+     "https://www.irishtimes.com/culture/art-and-design/bruegel-one-of-the-most-evocative-representations-of-winter-1.3332548",
+     "https://www.newadvent.org/cathen/15030c.htm",
+     "https://www.dbnl.org/tekst/laan005lett01_01/laan005lett01_01_1684.php"
+    ]
+   }
   },
   {
    "n": 22,
@@ -265,7 +714,30 @@
    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Numbering_at_Bethlehem_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "The Census at Bethlehem",
+    "artist": "Pieter Bruegel the Elder (c. 1525/30-1569)",
+    "date": "1566",
+    "medium": "Oil on oak panel",
+    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
+    "place": "Brabant, Spanish Netherlands (present-day Belgium)",
+    "about": "Bruegel moved the Nativity story to a snowy Brabant village. Mary rides a donkey and Joseph carries his saw, while villagers crowd the inn to pay their taxes.",
+    "era": "Christmas in Brabant, 1566",
+    "facts": [
+     "In August 1566 the Iconoclastic Fury swept the Low Countries. Within weeks hundreds of churches lost their statues and images, Antwerp's Church of Our Lady among them.",
+     "At Christmas, families, nuns and priests in the Low Countries rocked a small Christ Child in a cradle with tiny bells and bedclothes, singing hymns. At home a dresser served as the altar.",
+     "Mechelen carvers made little Christ Child figures. At Christmas, nuns dressed them in fine clothes, often sewn themselves, then set them out to be venerated."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/the-census-at-bethlehem-pieter-bruegel-the-elder/JwGxiyxYTZZEog",
+     "https://artsandculture.google.com/story/sAWxGcrY3z1hKQ",
+     "http://www.pieterskerk.com/en/explore/16e-eeuw/1566/",
+     "https://en.wikipedia.org/wiki/Beeldenstorm",
+     "https://www.rijksmuseum.nl/en/collection/BK-2013-14-1/catalogue-entry/",
+     "https://www.rijksmuseum.nl/en/collection/bk-1971-114"
+    ]
+   }
   },
   {
    "n": 23,
@@ -277,7 +749,29 @@
    "place": "Flanders (present-day Belgium)",
    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._Ä._093.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter Landscape with Skaters and a Bird Trap",
+    "artist": "Pieter Bruegel the Elder (c. 1525/30-1569)",
+    "date": "1565",
+    "medium": "Oil on oak panel",
+    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
+    "place": "Brabant, Spanish Netherlands (present-day Belgium)",
+    "about": "With more than 140 known versions, this was Bruegel's most popular picture. The bird trap and the skaters near a hole in the ice hint at how slippery life can be.",
+    "era": "Christmas in Brabant, 1565",
+    "facts": [
+     "The winter of 1564 to 1565 was a very hard one in northern Europe, and it is often thought to have inspired Bruegel's run of snowy village scenes.",
+     "In 1565 a nun of Amsterdam's Poor Clares, Sister Weyncken, received a Christ Child cradle from her confessor, so the sisters could rock it while singing hymns of praise.",
+     "In Brabant convents, a little cradle for the Christ Child was often given to a woman when she took her vows. One such cradle came from the Grand Béguinage of Leuven."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/winter-landscape-with-skaters-and-birds-trap/DAFq10uBnWXIng",
+     "https://artsandculture.google.com/story/PwVx23r1GuwWIg",
+     "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem",
+     "https://www.rijksmuseum.nl/en/collection/BK-2013-14-1/catalogue-entry/",
+     "https://www.metmuseum.org/collection/the-collection-online/search/465966"
+    ]
+   }
   },
   {
    "n": 24,
@@ -290,7 +784,28 @@
    "museum": "Oskar Reinhart Collection, Winterthur",
    "source": "https://commons.wikimedia.org/wiki/File:Winterthur_The_Adoration_of_the_Magi_in_the_Snow_027_4f_ZS_Breugel_EKP_crop.jpg",
    "license": "Public domain",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "The Adoration of the Kings in the Snow",
+    "artist": "Pieter Bruegel the Elder (c. 1525/30-1569)",
+    "date": "1563",
+    "medium": "Oil on oak panel",
+    "museum": "Oskar Reinhart Collection 'Am Römerholz', Winterthur",
+    "place": "Brabant, Spanish Netherlands (present-day Belgium)",
+    "about": "This small panel is the first known easel painting to show falling snow. Bruegel set the Three Kings' visit in a snowbound village of his own day.",
+    "era": "Christmas in the Low Countries, 1563",
+    "facts": [
+     "The Council of Trent, the Catholic Church's great reforming council, held its final session on 3 and 4 December 1563, three weeks before Christmas.",
+     "On Christmas Day a cradle for the Christ Child could stand on the high altar, and churchgoers brought their own. Cradles came out only from Christmas to Candlemas.",
+     "The cradle-rocking custom faded in the later 1500s, as Protestant and Catholic reformers alike turned against it. By 1604 a Dutch writer mocked it as a thing of the past."
+    ],
+    "sources": [
+     "https://www.roemerholz.admin.ch/sor/en/home/museum/the-collection/periods/the-netherlands--15th-to-17th-century/pieter-bruegel-the-elder--the-adoration-of-the-kings-in-the-snow.html",
+     "https://www.roemerholz.ch/dam/sor/en/dokumente/sor/presse/Press%20Release.pdf.download.pdf/Press%20Release.pdf",
+     "https://www.newadvent.org/cathen/15030c.htm",
+     "https://www.rijksmuseum.nl/en/collection/BK-2013-14-1/catalogue-entry/"
+    ]
+   }
   },
   {
    "n": 25,
@@ -302,7 +817,26 @@
    "place": "Étretat, Normandy, France",
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "The Magpie",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1868 to 1869",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Étretat, Normandy, France",
+    "about": "Monet painted this snowy corner of the countryside near Étretat in the winter of 1868 to 1869. The Salon jury of 1869 turned it down as too daring.",
+    "era": "Christmas in Normandy, 1860s",
+    "facts": [
+     "In the Pays de Caux around Étretat, Midnight Mass was the shepherds' feast. Shepherds in smocks and clogs led a ribboned white lamb to the crèche.",
+     "Village boys brought the blessed bread on a candlelit wooden pyramid. Its tiers were cranked round and round so the candlelight shimmered.",
+     "In the Norman villages of Le Mesnil-sous-Jumièges and Yville, the year's last bride threw a ball holding money over the church. The game ended for good in 1866."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/la-pie-715",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 26,
@@ -314,7 +848,27 @@
    "place": "Argenteuil, France",
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Monet_Snow_at_Argenteuil_1875.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Snow Scene at Argenteuil",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1875",
+    "medium": "Oil on canvas",
+    "museum": "The National Gallery, London",
+    "place": "Argenteuil, France",
+    "about": "One of 18 canvases Monet painted in the snowy Argenteuil winter of 1874 to 1875. It shows the Boulevard Saint-Denis near his home on a fading afternoon.",
+    "era": "The holidays in France, 1870s",
+    "facts": [
+     "In France, New Year's Day was a bigger feast than Christmas. On the morning of January 1, children found their stockings filled with gifts.",
+     "On New Year's afternoon young people called on their older relatives, and in the evening the whole family met for dinner at the home of its head.",
+     "French postmen handed out calendars at New Year in return for a tip, a custom allowed since 1849. From 1854 the Rennes printer Oberthur made many, adding pictures by the months."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/NG6607",
+     "https://sacred-texts.com/book/christmas-in-ritual-and-tradition/chapter-xv-new-year-s-day",
+     "https://icalendars.net/calendar-saga/thematic-studies/the-postal-calendar-a-witness-to-its-time"
+    ]
+   }
   },
   {
    "n": 27,
@@ -326,7 +880,27 @@
    "place": "Giverny, France",
    "museum": "J. Paul Getty Museum, Los Angeles",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Meules,_Effet_de_Neige,_Le_Matin_(1891)_-_Getty_Center.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Wheatstacks, Snow Effect, Morning",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1891",
+    "medium": "Oil on canvas",
+    "museum": "J. Paul Getty Museum, Los Angeles",
+    "place": "Giverny, Normandy, France",
+    "about": "In 1890 Monet paid to keep the wheatstacks near his Giverny home standing through the winter. They became his first series devoted to a single subject.",
+    "era": "Christmas in Normandy, 1890s",
+    "facts": [
+     "As the Norman Christmas log went on the fire, small children were sent to pray in a corner. Meanwhile grown-ups hid sweets and candied fruit at each end of the log.",
+     "In Montsecret in the Orne, a young woman carried the Christ Child from the church crèche house to house at Christmas, and little children kissed it.",
+     "In Normandy's Cotentin, people said all the farm animals knelt at midnight on Christmas. Anyone who crept into the stable to watch would be punished."
+    ],
+    "sources": [
+     "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700002236",
+     "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/ib_wheatstacks.html",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 28,
@@ -338,7 +912,28 @@
    "place": "Bennecourt on the Seine, France",
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Ice_Floes_MET_DT2158.jpg",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "Ice Floes",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1893",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "The Seine near Giverny, France",
+    "about": "When the Seine froze in the hard winter of 1892 to 1893, Monet painted the ice from near his Giverny home. The thaw came too soon for him.",
+    "era": "Christmas in France, 1890s",
+    "facts": [
+     "In France it was sometimes the Christ Child, le petit Jésus, who brought the children's Christmas presents.",
+     "In Normandy the family carried in the embers of last year's Christmas log. Everyone knelt for the Our Father as the grandfather laid them on the hearth.",
+     "On Christmas night 1886 in Lisieux, 13-year-old Thérèse Martin, the future saint, came home from Midnight Mass to find presents waiting in her shoes by the fireplace."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/437123",
+     "https://sacred-texts.com/book/christmas-in-ritual-and-tradition/chapter-xi-the-christmas-tree-decorations-and-gifts",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html",
+     "https://archives.carmeldelisieux.fr/en/naissance-dune-sainte/iconographie-theresienne/la-vie-en-images/du-sourire-de-la-vierge-a-lentree-au-carmel/ ; https://bayeuxlisieux.catholique.fr/wp-content/uploads/sites/18/2024/10/fiche-pour-tous-biographie-ste-therese-3-pages.pdf"
+    ]
+   }
   },
   {
    "n": 29,
@@ -350,7 +945,27 @@
    "place": "Paris, France",
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning_MET_DT1906.jpg",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "The Boulevard Montmartre on a Winter Morning",
+    "artist": "Camille Pissarro (1830-1903)",
+    "date": "1897",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Paris, France",
+    "about": "From his window at the Grand Hôtel de Russie, Pissarro painted fourteen views of the boulevard Montmartre between February and April 1897.",
+    "era": "Christmas in Paris, 1890s",
+    "facts": [
+     "On Christmas Eve, little temporary shops lined the Paris boulevards, giving them the look of a children's fair.",
+     "After dark the café terraces filled up, and street sellers called camelots offered the crowds the toy of the day.",
+     "Christmas trees had caught on in Paris. In 1890, between 30,000 and 35,000 were said to have been sold in the city."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/437310",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html",
+     "https://sacred-texts.com/book/christmas-in-ritual-and-tradition/chapter-xi-the-christmas-tree-decorations-and-gifts"
+    ]
+   }
   },
   {
    "n": 30,
@@ -362,7 +977,29 @@
    "place": "Louveciennes, France",
    "museum": "Foundation E.G. Bührle Collection, Zurich",
    "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_Die_Strasse_nach_Versailles,_Louveciennes,_bei_Schnee,_1870,_173,_Sammlung_E.G._Bührle.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "The Road to Versailles, Louveciennes, Snow",
+    "artist": "Camille Pissarro (1830-1903)",
+    "date": "About 1870",
+    "medium": "Oil on canvas",
+    "museum": "Foundation E.G. Bührle Collection, on loan to Kunsthaus Zürich, Zurich",
+    "place": "Louveciennes, France",
+    "about": "By early 1869 Pissarro had moved his family to 22 route de Versailles in Louveciennes, and he painted the road in rain and in snow.",
+    "era": "Christmas in France, around 1870",
+    "facts": [
+     "On Twelfth Night in Berry, the cake was cut into one slice per guest plus one. That extra slice, the good Lord's share, went to the first person who asked.",
+     "Country folk said that on Christmas night the devil scattered gold coins on the roads to Midnight Mass. Any hand that took one was left with a burning black mark.",
+     "Christmas Day 1870 was the 99th day of the Prussian siege of Paris. Chef Choron's Christmas menu at the Voisin restaurant included elephant broth, from a zoo animal."
+    ],
+    "sources": [
+     "https://collection.kunsthaus.ch/multimedia/6/750966-en.pdf",
+     "https://media.clarkart.edu/1955.825_EuroCat.pdf",
+     "https://sacred-texts.com/book/christmas-in-ritual-and-tradition/chapter-xvi-epiphany-to-candlemas",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html",
+     "https://www.atlasobscura.com/articles/paris-siege-eating-zoo-animals ; https://spectator.com/article/the-winter-when-parisians-ate-the-zoo/"
+    ]
+   }
   },
   {
    "n": 31,
@@ -374,7 +1011,26 @@
    "place": "Paris, France",
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Rooftops_in_the_Snow_(snow_effect)_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Rooftops in the Snow (Snow Effect)",
+    "artist": "Gustave Caillebotte (1848-1894)",
+    "date": "1878",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Paris, France",
+    "about": "Caillebotte showed this gray winter view over Paris rooftops at the fourth Impressionist exhibition in 1879. His brother gave it to the nation in 1894.",
+    "era": "Christmas in Paris, 1870s",
+    "facts": [
+     "January 1, not Christmas, was the great French day for presents. They were called étrennes, from the Latin strenae.",
+     "At New Year in Paris, bachelors gave boxes of sweets to friends who had entertained them at home during the year.",
+     "Princess Helene of Mecklenburg is credited with bringing the Christmas tree to Paris in 1840."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/rooftops-in-the-snow-snow-effect/UQFK1EaennuyxQ",
+     "https://sacred-texts.com/book/christmas-in-ritual-and-tradition/chapter-xi-the-christmas-tree-decorations-and-gifts"
+    ]
+   }
   },
   {
    "n": 32,
@@ -386,7 +1042,26 @@
    "place": "Marly-le-Roi, France",
    "museum": "Collection not listed",
    "source": "https://commons.wikimedia.org/wiki/File:Route_de_l’Abreuvoir_en_hiver,_Marly-le-Roi_-_Alfred_Sisley.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "The Road to the Watering Place in Winter, Marly-le-Roi",
+    "artist": "Alfred Sisley (1839-1899)",
+    "date": "1875",
+    "medium": "Oil on canvas",
+    "museum": "Private collection",
+    "place": "Marly-le-Roi, France",
+    "about": "One of six Marly-le-Roi snow scenes Sisley painted in the winter of 1874 to 1875. It had not been offered at public sale for over a century when Christie's showed it in 2024.",
+    "era": "Christmas in northern France, 1870s",
+    "facts": [
+     "In Picardy, shepherds carried a lamb to Midnight Mass to be blessed. It was then left to die of old age, honored as the saviour of the flock.",
+     "At Clinchamp in Champagne, a girl dressed in white carried the blessed bread to Midnight Mass on her head, under a little dome lit with candles.",
+     "On Christmas night in Champagne villages, people lit torches from the church lamp, had them blessed by the clergy, then carried them out across the fields."
+    ],
+    "sources": [
+     "https://arthistorynewsreport.blogspot.com/2024/06/christies-impressionism-150-years.html",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 33,
@@ -398,7 +1073,31 @@
    "place": "Kambara, Tōkaidō road, Japan",
    "museum": "Cleveland Museum of Art",
    "source": "https://commons.wikimedia.org/wiki/File:Ando_Hiroshige_-_Kambara-_Evening_Snow_-_1940.984_-_Cleveland_Museum_of_Art.jpg",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "Evening Snow at Kambara",
+    "artist": "After Utagawa Hiroshige (1797-1858)",
+    "date": "Designed 1833",
+    "medium": "Color woodblock print",
+    "museum": "Cleveland Museum of Art, Cleveland",
+    "place": "Kambara, Tokaido road, Japan",
+    "about": "Snow rarely falls in coastal Kambara, and this may be Hiroshige's first print of falling snow. The flakes are bare paper, carved out of the block so they print white.",
+    "era": "Christmas banned in Japan, 1830s",
+    "facts": [
+     "Christianity was outlawed. As part of New Year, people in Nagasaki had to tread on a picture of Christ or the Virgin Mary to show they were not Christians.",
+     "Hidden Christians kept their faith in secret, registering at Buddhist temples while passing down their prayers, called orasho, by word of mouth.",
+     "On Dejima, the tiny Dutch trading island at Nagasaki, newcomers had to hand over their Bibles, and Christian worship was forbidden."
+    ],
+    "sources": [
+     "https://www.clevelandart.org/print/art/1940.984",
+     "https://www.clevelandart.org/art/1985.317",
+     "https://www.roots.gov.sg/Collection-Landing/listing/1552784",
+     "https://en.wikipedia.org/wiki/Fumi-e",
+     "https://www.nippon.com/en/articles/-/13777",
+     "https://www.mlit.go.jp/tagengo-db/en/R1-00792.html",
+     "https://www.smithsonianmag.com/history/the-wild-west-outpost-of-japans-isolationist-era-180980070/"
+    ]
+   }
   },
   {
    "n": 34,
@@ -410,7 +1109,29 @@
    "place": "Kameyama, Tōkaidō road, Japan",
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:東海道五十三次之内_亀山_雪晴-Clear_Weather_after_Snow_MET_DP123228.jpg",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "Clear Weather after Snow at Kameyama",
+    "artist": "Utagawa Hiroshige (1797-1858)",
+    "date": "c. 1833 to 1834",
+    "medium": "Woodblock print; ink and color on paper",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Kameyama, Tokaido road, Japan",
+    "about": "From Hiroshige's Tokaido series of 1833 to 1834, the first of his many sets on that road. Travelers climb a snowy path toward Kameyama's castle under a clearing sky.",
+    "era": "Winter in Edo Japan, 1830s",
+    "facts": [
+     "Barred from keeping Christmas, the Dutch on Dejima held a winter solstice feast instead. Japanese officials joined in and never seem to have guessed the real reason.",
+     "On New Year's Day 1795 by the Western calendar, scholar Otsuki Gentaku threw a Dutch New Year party in Edo, with wine glasses and Western dishes. These parties ran until 1837.",
+     "Dejima's winter banquet served duck, sea bream and salmon with gin, beer and arrack, and the Japanese interpreters carried home whatever was left over."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/57045",
+     "https://sainsburymuseum.com/art-and-objects/41457-clear-weather-after-snow-at-kameyama-kameyama-yukibare/",
+     "https://eah.anu.edu.au/39/vos-distance/index.html",
+     "https://www.japanesewiki.com/history/Oranda%20Shogatsu%20(Dutch%20New%20Year%20Celebration%20in%20Japan).html",
+     "https://www.japantimes.co.jp/community/2003/02/02/general/parties-to-a-revolution/"
+    ]
+   }
   },
   {
    "n": 35,
@@ -422,7 +1143,31 @@
    "place": "Germany",
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Winterlandschaft_(London).jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter Landscape",
+    "artist": "Caspar David Friedrich (1774-1840)",
+    "date": "Probably 1811",
+    "medium": "Oil on canvas",
+    "museum": "The National Gallery, London",
+    "place": "Germany",
+    "about": "A man who has cast aside his crutches prays before a crucifix sheltered by fir trees, as a Gothic church rises in the mist: a picture of hope through faith.",
+    "era": "Christmas in Germany, 1810s",
+    "facts": [
+     "Dresden's Christmas market, the Striezelmarkt, dated back to 1434. It took its name from Striezel, the Christmas loaf now called Stollen.",
+     "Around 1816 in Weimar, Johannes Daniel Falk, who cared for children orphaned by the Napoleonic wars, wrote the carol \"O du fröhliche\" for them.",
+     "In 1806 the theologian Friedrich Schleiermacher published Christmas Eve, a short book that pictures a German family celebrating Christmas Eve to explore Christian love."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/NG6517",
+     "https://www.nationalgallery.org.uk/paintings/caspar-david-friedrich-winter-landscape",
+     "https://en.wikipedia.org/wiki/Striezelmarkt",
+     "https://www.german-way.com/history-and-culture/holidays-and-celebrations/christmas/christmas-markets-in-germany/",
+     "https://en.wikipedia.org/wiki/O_du_fr%C3%B6hliche",
+     "https://www.die-tagespost.de/kirche-aktuell/Herbergssuche-im-Geist-der-Nachfolge-Christi",
+     "https://plato.stanford.edu/ENTRIES/schleiermacher/"
+    ]
+   }
   },
   {
    "n": 36,
@@ -434,7 +1179,29 @@
    "place": "Antwerp, Flanders",
    "museum": "Städel Museum, Frankfurt",
    "source": "https://commons.wikimedia.org/wiki/File:Lucas_van_Valckenborch_-_Winter_Landscape_with_Snowfall_near_Antwerp_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter Landscape with Snowfall near Antwerp",
+    "artist": "Lucas van Valckenborch (c. 1535-1597)",
+    "date": "1575",
+    "medium": "Mixed technique on oak",
+    "museum": "Städel Museum, Frankfurt",
+    "place": "Antwerp, Duchy of Brabant (present-day Belgium)",
+    "about": "Valckenborch helped make the winter landscape a picture in its own right. This snowy view near Antwerp was probably made for the Malpaerts, a local silk-dealing family.",
+    "era": "Christmas near Antwerp, 1570s",
+    "facts": [
+     "Brabant, Antwerp's home duchy, took up the new Gregorian calendar in 1582. There, 14 December was followed straight by 25 December, Christmas Day.",
+     "The Scheldt at Antwerp is about 400 meters wide and rarely freezes. In the bitter winters of the mid-1500s it did, and skaters and sledges took to the ice.",
+     "Until 1575, the new year in the Spanish Netherlands began at Easter. A royal edict of 16 June 1575 moved New Year's Day to 1 January, a reckoning called the style of the placards."
+    ],
+    "sources": [
+     "https://sammlung.staedelmuseum.de/en/work/winter-landscape-with-snowfall-near-antwerp",
+     "https://dwc.knaw.nl/en/?p=293",
+     "https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar",
+     "https://sammlung.staedelmuseum.de/en/work/view-of-antwerp-with-frozen-schelde",
+     "https://dbnl.org/tekst/_bie001198501_01/_bie001198501_01_0114.php"
+    ]
+   }
   },
   {
    "n": 37,
@@ -446,7 +1213,29 @@
    "place": "United States",
    "museum": "Clark Art Institute, Williamstown, Massachusetts",
    "source": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Sleigh_Ride_(1890s).jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Sleigh Ride",
+    "artist": "Winslow Homer (1836-1910)",
+    "date": "c. 1890-95",
+    "medium": "Oil on canvas",
+    "museum": "Clark Art Institute, Williamstown, Massachusetts",
+    "place": "United States",
+    "about": "Tracks in the snow lead to a sleigh about to slip over a moonlit hill. Homer kept this small, unsigned canvas in his studio until his death.",
+    "era": "Christmas in America, early 1890s",
+    "facts": [
+     "In December 1891, Salvation Army Captain Joseph McFee set out the first Christmas kettle at San Francisco's Oakland ferry landing, to pay for a free Christmas dinner for the poor.",
+     "In 1889 President Benjamin Harrison put up the first Christmas tree in the White House, trimmed with candles, toys and ornaments to delight his grandchildren.",
+     "Glass ornaments from Lauscha, Germany, were filling American trees. Frank Woolworth tried $25 worth in his store in 1879, and they sold out in two days."
+    ],
+    "sources": [
+     "https://www.clarkart.edu/ArtPiece/Detail/Sleigh-Ride",
+     "https://www.christianitytoday.com/history/issues/issue-26/christmas-kettles.html",
+     "https://salvationarmyusa.org/usn/red-kettle-history",
+     "https://whitehousehistory.org/press-room/press-backgrounders/winter-holidays-at-the-white-house",
+     "https://www.pbs.org/wgbh/roadshow/articles/ornaments-of-christmas-past"
+    ]
+   }
   },
   {
    "n": 38,
@@ -458,7 +1247,30 @@
    "place": "Greenwich, Connecticut, United States",
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:John_Henry_Twachtman,_Winter_Harmony,_c._1890-1900,_NGA_50257.jpg",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "Winter Harmony",
+    "artist": "John Henry Twachtman (1853-1902)",
+    "date": "c. 1890-1900",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Greenwich, Connecticut, United States",
+    "about": "A stream winds back through snowbanks in cool whites, grays, blues and lilacs. Loose, soft brushwork gives the nearly square canvas its hazy winter calm.",
+    "era": "Christmas in America, 1890s",
+    "facts": [
+     "On September 21, 1897, the New York Sun answered 8-year-old Virginia O'Hanlon: \"Yes, Virginia, there is a Santa Claus.\" Francis Church wrote the unsigned reply.",
+     "Electric lights first lit a White House Christmas tree in Grover Cleveland's second term. An 1896 account told of red, white and blue bulbs twinkling on the tree.",
+     "\"Away in a Manger\" was gaining its tunes. James R. Murray's appeared in 1887 and William Kirkpatrick's \"Cradle Song\" in 1895. Both are still the ones most sung."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/50257-winter-harmony",
+     "https://news.virginia.edu/node/134237",
+     "https://publicdomainreview.org/collection/yes-virginia-there-is-a-santa-claus-1897/",
+     "https://whitehousehistory.org/press-room/press-releases/2009-white-house-christmas-ornament-new-technology-lights-up-grover-clevelands-tree",
+     "https://www.hymnologyarchive.com/away-in-a-manger",
+     "https://www.umcdiscipleship.org/resources/history-of-hymns-away-in-a-manger"
+    ]
+   }
   },
   {
    "n": 39,
@@ -470,7 +1282,28 @@
    "place": "Russia",
    "museum": "State Russian Museum, St Petersburg",
    "source": "https://commons.wikimedia.org/wiki/File:Boris_Kustodiev_-_Shrovetide_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Shrovetide (Maslenitsa)",
+    "artist": "Boris Kustodiev (1878-1927)",
+    "date": "1916",
+    "medium": "Oil on canvas, 89 x 190.5 cm",
+    "museum": "State Russian Museum, St Petersburg",
+    "place": "Russia",
+    "about": "Kustodiev loved Russian folk life: fairs, bazaars and Shrovetide fun. In 1916 a friend wrote to him that Ilya Repin was \"in raptures\" over this painting.",
+    "era": "Winter festivals in Russia, 1910s",
+    "facts": [
+     "Maslenitsa, the week before Lent, bid winter goodbye with troika rides, sledding and round blini, once baked in the shape of the sun to welcome it back.",
+     "In the middle of World War I, Christmas trees were declared unpatriotic in Russia and banned over the holidays.",
+     "In 1918 Russia switched to the Western calendar: January 31 was followed by February 14. The Church kept the old calendar, so Russian Christmas falls on January 7."
+    ],
+    "sources": [
+     "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4358/?lang=en",
+     "https://www.nationalgeographic.com/culture/article/maslenitsa-butter-week-slavic-orthodox-christianity",
+     "https://blogs.loc.gov/law/2016/01/christmas-soviet-style/",
+     "https://tass.com/society/1382191/amp"
+    ]
+   }
   },
   {
    "n": 40,
@@ -482,7 +1315,28 @@
    "place": "Siberia, Russia",
    "museum": "State Russian Museum, St Petersburg",
    "source": "https://commons.wikimedia.org/wiki/File:Vasily_Surikov_-_Taking_a_Snow_Town_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Taking a Snow Town",
+    "artist": "Vasily Surikov (1848-1916)",
+    "date": "1891",
+    "medium": "Oil on canvas, 156 x 282 cm",
+    "museum": "State Russian Museum, St Petersburg",
+    "place": "Krasnoyarsk, Siberia, Russia",
+    "about": "Surikov's only large painting without a historical subject. Painted in Krasnoyarsk from childhood memories, it shows a Shrovetide game: one side defends a snow town, the other storms it.",
+    "era": "Christmas in Russia, 1890s",
+    "facts": [
+     "Russia still kept the old Julian calendar, then 12 days behind the West, so Russian Christmas on December 25 fell on January 6 by Western reckoning.",
+     "On Christmas Eve, families fasted until the first star appeared, then shared kutya, a grain porridge sweetened with honey and dried fruit.",
+     "Christmas trees were catching on. Russia's first tree for public display went up inside a St Petersburg railway station in 1852."
+    ],
+    "sources": [
+     "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4235/?lang=en",
+     "https://www.russianlife.com/magazine/jan-feb-2008/from-julian-to-gregory",
+     "https://rbth.com/articles/2010/12/15/and_so_is_this_christmas05210.html",
+     "https://tass.com/society/1382191/amp"
+    ]
+   }
   },
   {
    "n": 41,
@@ -494,7 +1348,30 @@
    "place": "Herstedvester, Denmark",
    "museum": "Collection not listed",
    "source": "https://commons.wikimedia.org/wiki/File:Peder_Mønsted_-_Vinter_i_Herstedvester_med_hestevogn_og_bondepar_-_1924.png",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter in Herstedvester",
+    "artist": "Peder Mønsted (1859-1941)",
+    "date": "1923-1924",
+    "medium": "Oil on canvas, about 91.5 x 136 cm",
+    "museum": "Private collection",
+    "place": "Herstedvester, Denmark",
+    "about": "A Danish realist, Mønsted was best known for snowy winter landscapes, still water and forests. Most of his paintings are in private collections.",
+    "era": "Christmas in Denmark, 1920s",
+    "facts": [
+     "Denmark gave the world the Christmas seal. A Copenhagen postal clerk, Einar Holbøll, had the idea, and the first seal, with a portrait of Queen Louise, came out in 1904.",
+     "Seal money fought tuberculosis by building homes for children. The first two opened in 1912, and a fourth came in 1928 at the old Lindersvold manor.",
+     "From 1932, Denmark's state radio broadcast Christmas greetings from families in Denmark to their relatives in Greenland. The program ran until 2023."
+    ],
+    "sources": [
+     "http://www.artnet.com/artists/peder-m%C3%B8rk-m%C3%B8nsted/vinterdag-herstedvester-winter-in-herstedvester-pu5-kuCmCC-Zi6_7wIt6pw2",
+     "https://en.wikipedia.org/wiki/Peder_M%C3%B8rk_M%C3%B8nsted",
+     "https://www.julemaerket.dk/om-os/julemaerket/",
+     "https://www.julemaerket.dk/om-os/julemaerket/de-royale-julemaerker/",
+     "https://www.julemaerket.dk/om-os/julemaerkehjemmenes-historie/",
+     "https://lex.dk/Julehilsen_til_Gr%C3%B8nland_-_radio-_og_tv-program"
+    ]
+   }
   },
   {
    "n": 42,
@@ -506,7 +1383,29 @@
    "place": "Norway",
    "museum": "National Museum, Oslo",
    "source": "https://commons.wikimedia.org/wiki/File:Frits_Thaulow_-_Winter_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter",
+    "artist": "Frits Thaulow (1847-1906)",
+    "date": "1886",
+    "medium": "Oil on canvas, 62 x 100 cm",
+    "museum": "Nasjonalmuseet",
+    "place": "Norway",
+    "about": "Born in Christiania, now Oslo, Thaulow won international fame as a painter of snow and moving water. From 1885 on he painted many winter scenes.",
+    "era": "Christmas in Norway, 1880s",
+    "facts": [
+     "A julenek, a sheaf of grain, was hung high on a pole or tree for the birds. Flocks of sparrows and tits feeding on it promised a good harvest.",
+     "Disguised julebukker went farm to farm, often led by someone carrying a clattering goat's head on a pole, singing and dancing for food and drink.",
+     "Norway's first Christmas tree is recorded in Oslo in the 1820s. The custom spread from wealthy town homes, and by the 1870s and 1880s trees were common."
+    ],
+    "sources": [
+     "https://nasjonalmuseet.no/en/collection/object/NG.M.03175",
+     "https://snl.no/Frits_Thaulow",
+     "https://snl.no/julenek",
+     "https://snl.no/julebukk",
+     "https://snl.no/juletre"
+    ]
+   }
   },
   {
    "n": 43,
@@ -518,7 +1417,28 @@
    "place": "Franche-Comté, France",
    "museum": "Dallas Museum of Art",
    "source": "https://commons.wikimedia.org/wiki/File:Fox_In_The_Snow_-_Courbet_(1860).JPG",
-   "license": "Public domain (photo on Wikimedia Commons)"
+   "license": "Public domain (photo on Wikimedia Commons)",
+   "card": {
+    "title": "Fox in the Snow",
+    "artist": "Gustave Courbet (1819-1877)",
+    "date": "1860",
+    "medium": "Oil on canvas",
+    "museum": "Dallas Museum of Art, Dallas",
+    "place": "Franche-Comté, France",
+    "about": "An avid hunter from Ornans in the Franche-Comté, Courbet won critical and popular success with hunting scenes like this fox in deep snow.",
+    "era": "Christmas in the Franche-Comté",
+    "facts": [
+     "In the villages around Besançon, people noted which wind was blowing as they left Midnight Mass. It was said to be the wind that would rule the coming year.",
+     "Between the villages of Scey-en-Varais and Cler, a pointed standing stone was said to turn completely around at the stroke of midnight on Christmas.",
+     "Candles blessed in church at Candlemas, on 2 February, were kept at home and lit in times of storm or sickness."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/HwGufrcy1xz4sQ",
+     "https://www.metmuseum.org/toah/hd/gust/hd_gust.htm",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html",
+     "https://sacred-texts.com/book/christmas-in-ritual-and-tradition/chapter-xvi-epiphany-to-candlemas"
+    ]
+   }
   },
   {
    "n": 44,
@@ -530,7 +1450,29 @@
    "place": "The Netherlands",
    "museum": "Rijksmuseum, Amsterdam",
    "source": "https://commons.wikimedia.org/wiki/File:Hendrick_Avercamp_-_Winterlandschap_met_ijsvermaak.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter Landscape with Ice Skaters",
+    "artist": "Hendrick Avercamp (1585-1634)",
+    "date": "c. 1608",
+    "medium": "Oil on panel",
+    "museum": "Rijksmuseum, Amsterdam",
+    "place": "Dutch Republic (Avercamp was born in Amsterdam and worked in Kampen)",
+    "about": "From a high viewpoint, Avercamp shows hundreds of people on the ice, most there for fun, some for work. Look closely: crows and a dog feed on a horse that froze to death.",
+    "era": "Christmas in the Dutch Republic, 1610s",
+    "facts": [
+     "In 1619 Amsterdam's famous organist Jan Pieterszoon Sweelinck published \"Hodie Christus natus est,\" a Latin Christmas motet for five voices, in his Cantiones sacrae.",
+     "The winter before 1608, the year of Avercamp's earliest dated painting, was bitter, with temperatures averaging well below freezing.",
+     "On 28 May 1619 the Synod of Dort ruled that Reformed churches keep Christmas, Easter and Pentecost, each with the day after, as well as Sunday."
+    ],
+    "sources": [
+     "https://www.rijksmuseum.nl/en/collection/SK-A-1718",
+     "https://imslp.org/wiki/Hodie_Christus_natus_est,_SwWV_163_(Sweelinck,_Jan_Pieterszoon)",
+     "https://en.wikipedia.org/wiki/Hodie_Christus_natus_est",
+     "https://nga.gov/features/slideshows/the-little-ice-age.html",
+     "https://www.ccel.org/creeds/neth-ref-order.txt ; https://www.semperreformanda.com/creeds/church-order-of-dordt/"
+    ]
+   }
   },
   {
    "n": 45,
@@ -542,7 +1484,29 @@
    "place": "New York City, United States",
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Central_Park,_Winter_–_The_Skating_Pond_MET_DT2034.jpg",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "Central Park, Winter: The Skating Pond",
+    "artist": "Charles Parsons (1821-1910), for Currier & Ives",
+    "date": "1862",
+    "medium": "Hand-colored lithograph",
+    "museum": "Metropolitan Museum of Art, New York",
+    "place": "New York City, United States",
+    "about": "A print, not a painting: Currier & Ives drew outlines on stone, printed them in black, and had women color each sheet by hand at home. This one follows a painting by Charles Parsons.",
+    "era": "Christmas in America, 1862",
+    "facts": [
+     "Skating was a Christmas treat from the start. The Lake opened in the winter of 1858, and an estimated 8,000 people crowded onto the ice that Christmas morning.",
+     "On January 4, 1862, Harper's Weekly ran Winslow Homer's \"Christmas Boxes in Camp,\" with Union soldiers cheering over socks, mittens and home-cooked treats.",
+     "On the night of December 31, 1862, African Americans gathered, many in secret, to await the Emancipation Proclamation at midnight. It is remembered as Watch Night."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/339890",
+     "https://www.centralparknyc.org/articles/history-ice-skating-central-park",
+     "https://americanart.si.edu/artwork/christmas-boxes-camp-christmas-1861-harpers-weekly-january-4-1862-36961",
+     "https://www.brooklynmuseum.org/objects/159408",
+     "https://nmaahc.si.edu/explore/stories/historical-legacy-watch-night"
+    ]
+   }
   },
   {
    "n": 46,
@@ -555,7 +1519,28 @@
    "museum": "Hirschsprung Collection, Copenhagen",
    "source": "https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg",
    "license": "Public domain",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "Silent Night (Glade jul)",
+    "artist": "Viggo Johansen (1851-1935)",
+    "date": "1891",
+    "medium": "Oil on canvas, 127.2 x 158.5 cm",
+    "museum": "The Hirschsprung Collection, Copenhagen",
+    "place": "Copenhagen, Denmark",
+    "about": "Johansen, one of the Skagen painters, often painted his wife Martha and their six children. Here the family sings round the candlelit tree on Christmas Eve.",
+    "era": "Christmas in Denmark, 1890s",
+    "facts": [
+     "Copenhagen's first known Christmas tree was lit in 1811 by Martin Lehmann, a German-born resident. By about 1900 most Danish homes had one.",
+     "From the later 1800s, Danish families walked round the tree hand in hand, singing chosen Christmas hymns, just as this family does.",
+     "The farm nisse of folk belief was owed a bowl of sweet porridge with a pat of butter at holidays. Artists turned him into the red-capped julenisse."
+    ],
+    "sources": [
+     "https://hirschsprung.dk/en/exhibitions/viggo-johansen",
+     "https://conniejjasperson.com/2024/12/06/fineartfriday-glade-jul-joyful-christmas-viggo-johansen-1891-christmas/",
+     "https://lex.dk/juletr%C3%A6",
+     "https://lex.dk/nisse"
+    ]
+   }
   },
   {
    "n": 47,
@@ -568,7 +1553,30 @@
    "museum": "Bonnier Portrait Collection, Stockholm",
    "source": "https://commons.wikimedia.org/wiki/File:Julaftonen_av_Carl_Larsson_1904.jpg",
    "license": "Public domain",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "Christmas Eve (Julaftonen)",
+    "artist": "Carl Larsson (1853-1919)",
+    "date": "1904-1905",
+    "medium": "",
+    "museum": "",
+    "place": "Sundborn, Sweden",
+    "about": "Larsson made his Sundborn home famous through bright watercolours of family life, collected in books such as Ett hem (1899). Here the Christmas Eve table is laid.",
+    "era": "Christmas in Sweden, 1900s",
+    "facts": [
+     "Jenny Nyström, who drew many Christmas cards around 1900, is seen as the creator of the modern jultomte: a small man with a long white beard and red cap.",
+     "Lucia was still mainly a western Swedish custom; the oldest record of a white-clad Lucia is from 1764. Skansen in Stockholm began showing it in the 1890s.",
+     "Swedish Christmas presents, julklappar, were often tossed playfully through a door on Christmas Eve, sometimes hidden in a carved doll or a piece of wood."
+    ],
+    "sources": [
+     "https://snl.no/Carl_Larsson",
+     "https://en.wikipedia.org/wiki/Carl_Larsson",
+     "https://snl.no/Jenny_Nystr%C3%B6m",
+     "https://www.nordiskamuseet.se/artiklar/lucia",
+     "https://snl.no/luciadagen",
+     "https://www.nordiskamuseet.se/en/traditions-celebrations/christmas/"
+    ]
+   }
   },
   {
    "n": 48,
@@ -581,7 +1589,30 @@
    "museum": "Pomeranian State Museum, Greifswald",
    "source": "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg",
    "license": "Public domain",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "Adoration of the Shepherds",
+    "artist": "Gerard van Honthorst (1592-1656)",
+    "date": "1622",
+    "medium": "Oil on canvas",
+    "museum": "Pomeranian State Museum, Greifswald",
+    "place": "Utrecht, Dutch Republic",
+    "about": "Honthorst painted this in 1622, two years after coming home to Utrecht from Rome. A twin version from the same year hangs in Cologne's Wallraf-Richartz Museum.",
+    "era": "Christmas in Utrecht, 1620s",
+    "facts": [
+     "Catholic Mass was banned from public churches, so Catholics worshipped in hidden house churches with no bells or towers, which city leaders knew of and tolerated.",
+     "Utrecht was the most Catholic city in the Dutch Republic. By the mid-1600s about four in ten of its people were Catholic, among them many leading families.",
+     "In 1623 and again in 1627, Utrecht's rulers banned the custom of going door to door at Christmas and New Year to collect gifts, saying it led to extortion and waste."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/adoration-of-the-shepherds/nAGgLZ2V_cN0lQ",
+     "https://www.codart.nl/guide/agenda/wonderful-honthorsts-adoration-shepherds/",
+     "https://opsolder.nl/en/the-monument/",
+     "https://en.wikipedia.org/wiki/Schuilkerk",
+     "https://en.wikipedia.org/wiki/Utrecht_Caravaggism",
+     "https://meertenspublicaties.meertens.knaw.nl/pdf/vb/091_VB_1985_11.2.pdf"
+    ]
+   }
   },
   {
    "n": 49,
@@ -594,7 +1625,31 @@
    "museum": "Museo del Prado, Madrid",
    "source": "https://commons.wikimedia.org/wiki/File:Adoration_of_the_Shepherds,_Murillo_(Prado_Museum).jpg",
    "license": "Public domain",
-   "set": "xmas"
+   "set": "xmas",
+   "card": {
+    "title": "The Adoration of the Shepherds",
+    "artist": "Bartolomé Esteban Murillo (1617-1682)",
+    "date": "c. 1650",
+    "medium": "Oil on canvas",
+    "museum": "Museo Nacional del Prado, Madrid",
+    "place": "Seville, Spain",
+    "about": "Murillo was born in Seville in 1617 and lived there until his death in 1682. His religious scenes are tender and boldly naturalistic.",
+    "era": "Christmas in Spain, 1600s",
+    "facts": [
+     "Turrón was already a Christmas treat. In 1582 the city of Alicante paid part of its workers' Christmas wages in turrón, and in 1595 Philip II capped what it could spend on it.",
+     "Villancicos, sacred songs in everyday Spanish, were hugely popular in the 1600s. Churches sang them at Christmas, sometimes with two choirs in different parts of the church.",
+     "In 1612 Lope de Vega published Pastores de Belén in Madrid, a book of prose and verse in which Bethlehem's shepherds sing of Christ's birth. He dedicated it to his son Carlos Félix."
+    ],
+    "sources": [
+     "https://catalogo.fondazionezeri.unibo.it/scheda/opera/109035/Murillo%20Bartolom%C3%A9%20Esteb%C3%A1n%2C%20Adorazione%20dei%20pastori",
+     "https://catequesis.lasalle.es/Documentos/ Documentos Artistiscos/ Murillo.pdf",
+     "https://es.wikipedia.org/wiki/Turr%C3%B3n",
+     "https://www.frquesada.com/el-origen-del-turron",
+     "https://en.wikipedia.org/wiki/Villancico",
+     "https://es.wikipedia.org/wiki/Villancico",
+     "https://parnaseo.uv.es/Lemir/Revista/Revista26/Textos/02_Pastores_Belen.pdf ; https://revistas.ucm.es/index.php/DIDA/article/view/DIDA0202110195A"
+    ]
+   }
   },
   {
    "n": 50,
@@ -606,7 +1661,30 @@
    "place": "The Netherlands",
    "museum": "Hallwyl Museum, Stockholm",
    "source": "https://commons.wikimedia.org/wiki/File:Jan_van_Goyen_-_Winter_Scene_on_the_Ice_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Winter Scene on the Ice",
+    "artist": "Jan van Goyen (1596-1656)",
+    "date": "1641",
+    "medium": "Oil on panel",
+    "museum": "Hallwyl Museum, Stockholm",
+    "place": "Dutch Republic",
+    "about": "Van Goyen signed and dated this scene 1641. Ice scenes were a Haarlem favorite in the 1630s, and he came back to them in the 1640s.",
+    "era": "The holidays in Holland, 1630s to 1640s",
+    "facts": [
+     "Amsterdam's first city theater was set to open on 26 December 1637 with Vondel's play Gijsbrecht van Aemstel. It opened on 3 January 1638, and the play then ran every New Year until 1968.",
+     "Dutch Reformed churches sang no Christmas carols. From 1619 they kept to the Psalms and a few Bible songs, among them those of Mary, Zechariah and Simeon from Luke.",
+     "In January 1639, Christoffel van Essen, a Catholic poet in Antwerp, sent the Dutch statesman and poet Constantijn Huygens a Christmas poem with wishes for a blessed New Year."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/4QFAgNp9a1OkxQ",
+     "https://en.wikipedia.org/wiki/Gijsbrecht_van_Aemstel_(play)",
+     "https://en.wikipedia.org/wiki/Schouwberg_of_Van_Campen",
+     "https://en.wikipedia.org/wiki/Joost_van_den_Vondel",
+     "https://www.ccel.org/creeds/neth-ref-order.txt ; https://www.semperreformanda.com/creeds/church-order-of-dordt/",
+     "https://neerlandistiek.nl/2019/01/een-onverwachte-nieuwjaarswens"
+    ]
+   }
   },
   {
    "n": 51,
@@ -618,7 +1696,29 @@
    "place": "Haarlem, Dutch Republic",
    "museum": "Musée du Louvre, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Canal_gelé_avec_carriole_descendant_un_chemin_-_Isaac_van_Ostade_-_Musée_du_Louvre.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Frozen Waterway with a Cart Going Down a Road",
+    "artist": "Isaack van Ostade (1621-1649)",
+    "date": "1640s",
+    "medium": "Oil on canvas",
+    "museum": "Musée du Louvre, Paris",
+    "place": "Haarlem, Dutch Republic",
+    "about": "Isaack van Ostade signed this canvas on the sledge at its center. He died in Haarlem in 1649, still in his twenties.",
+    "era": "The holidays in Holland, 1640s",
+    "facts": [
+     "Calvinist leaders frowned on the feast of St Nicholas, so families kept it at home, with baskets of cakes and rolls, sweets for the children and songs sung by the chimney.",
+     "On 5 January 1645, Constantijn Huygens wrote his Christmas sonnet Kersmis. It came out that month in Heilighe Daghen, his small cycle of poems on the church's holy days.",
+     "Joannes Stalpaert van der Wiele, Delft's Catholic pastor, who ran a hidden church there, wrote songs for every feast of the year, Christmas included. They were printed in 1634 to 1635."
+    ],
+    "sources": [
+     "https://collections.louvre.fr/en/ark:/53355/cl010065646",
+     "https://en.wikipedia.org/wiki/Sinterklaas",
+     "https://rijksmuseum.nl/en/collection/SK-A-385",
+     "https://hum2.leidenuniv.nl/Dutch/Huygens/HeiligeDagenEngels.html ; https://neerlandistiek.nl/2019/01/een-onverwachte-nieuwjaarswens ; https://www.dbnl.org/tekst/huyg001heil02_01/huyg001heil02_01_0001.php",
+     "https://dbnl.org/tekst/bork001nede01_01/bork001nede01_01_1251.php ; https://www.oudeennieuwekerkdelft.nl/en/old-church/key-characters/johannes-stalpaert-van-der-wiele/ ; https://dbnl.org/tekst/stal001guld02_01/stal001guld02_01_0530.php"
+    ]
+   }
   },
   {
    "n": 52,
@@ -630,7 +1730,28 @@
    "place": "New York City, United States",
    "museum": "Brooklyn Museum, New York",
    "source": "https://commons.wikimedia.org/wiki/File:A_Morning_Snow-Hudson_River_at_the_Brooklyn_Museum_(80534)a.jpg",
-   "license": "Photo CC BY-SA 4.0 (Wikimedia Commons)"
+   "license": "Photo CC BY-SA 4.0 (Wikimedia Commons)",
+   "card": {
+    "title": "A Morning Snow, Hudson River",
+    "artist": "George Bellows (1882-1925)",
+    "date": "1910",
+    "medium": "Oil on canvas",
+    "museum": "Brooklyn Museum, New York",
+    "place": "New York City, United States",
+    "about": "From Manhattan's Upper West Side, Bellows looks across the Hudson to New Jersey as the city wakes: a man shovels snow, commuters pass, and boats send up smoke and steam.",
+    "era": "Christmas in America, 1900s",
+    "facts": [
+     "Christmas Seals began in 1907. Emily Bissell sold them at the post office for a penny each to save a small Delaware sanatorium, and raised ten times her goal.",
+     "Until 1907, letters to Santa went to the Dead Letter Office. On December 13, 1907, the Postmaster General let charities and kind strangers answer them.",
+     "Electric tree lights were still a luxury. General Electric sold the first ready-made light kits in 1903, and some department stores rented strings to families who couldn't buy them."
+    ],
+    "sources": [
+     "https://brooklynmuseum.org/objects/1051",
+     "https://lung.org/get-involved/ways-to-give/christmas-seals/history",
+     "https://about.usps.com/who/profile/history/santa-letters.htm",
+     "https://www.ge.com/news/reports/star-light-star-bright-how-ge-helped-electrify-yuletide-nights"
+    ]
+   }
   },
   {
    "n": 53,
@@ -642,7 +1763,30 @@
    "place": "Pontoise, France",
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Gelée_blanche,_ancienne_route_d´Ennery,_Pontoise_-_1873.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Hoarfrost, the Old Road to Ennery, Pontoise",
+    "artist": "Camille Pissarro (1830-1903)",
+    "date": "1873",
+    "medium": "Oil on canvas, 65 x 93.2 cm",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Pontoise, France",
+    "about": "Pissarro sent this frosted field near Pontoise to the first Impressionist exhibition in 1874. One critic mocked its furrows of frost as mere palette scrapings.",
+    "era": "Christmas in France, 1870s",
+    "facts": [
+     "Bizet's music for Daudet's play L'Arlésienne, first staged in Paris on 30 September 1872, weaves in the Marche des Rois, an old Provençal Christmas carol of the Three Kings.",
+     "Christmas, Ascension Day and All Saints' Day were public holidays for the whole French nation, a status that rested on a government order of 1802.",
+     "In the Pays de Caux, bread blessed at Midnight Mass was said to loosen children's tongues. Families also kept some to tell how absent relatives were faring."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/gelee-blanche-368",
+     "https://www.thehistoryofart.org/camille-pissarro/hoarfrost/",
+     "https://talus.artsci.wustl.edu/bizet/works/Arlesienne.html",
+     "https://en.wikipedia.org/wiki/The_March_of_the_Kings",
+     "https://questions.assemblee-nationale.fr/dyn/10/questions/QANR5L10QE39109.pdf",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 54,
@@ -654,7 +1798,28 @@
    "place": "Honfleur, Normandy, France",
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Monet,_A_Cart_on_the_Snowy_Road_at_Honfleur_(1865_or_1867).jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "A Cart on the Snowy Road at Honfleur",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "c. 1867",
+    "medium": "Oil on canvas, 65 x 92.5 cm",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Honfleur, Normandy, France",
+    "about": "Monet painted this snowy road near the Saint-Siméon farm outside Honfleur. A small cart and driver cross a near-empty landscape, the snow tinted with muted browns and blues.",
+    "era": "Christmas in France, 1860s",
+    "facts": [
+     "On Christmas Eve 1858, Camille Saint-Saëns, the new organist of the Madeleine in Paris, premiered his Christmas Oratorio there. He had written it in twelve days.",
+     "Normans foretold the coming apple crop on Christmas night, by how brightly the moon lit the people on their way to Midnight Mass.",
+     "Norman families counted their Christmas logs like a family line: the first log, the twentieth, the thirtieth. Each new log was the biggest the woodcutter could find."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/805",
+     "https://www.thehistoryofart.org/claude-monet/normandy/honfleur/",
+     "https://bruzanemediabase.com/en/node/18727",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 55,
@@ -666,7 +1831,31 @@
    "place": "Nuenen, the Netherlands",
    "museum": "Hammer Museum, Los Angeles",
    "source": "https://commons.wikimedia.org/wiki/File:The_Parsonage_Garden_at_Nuenen_in_the_Snow_(Van_Gogh)_The_Hammer_Museum_(without_frame).JPG",
-   "license": "CC0"
+   "license": "CC0",
+   "card": {
+    "title": "Garden of the Rectory at Nuenen",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1885",
+    "medium": "Oil on canvas, mounted on panel",
+    "museum": "Hammer Museum, Los Angeles",
+    "place": "Nuenen, the Netherlands",
+    "about": "Painted after Van Gogh moved to his father's vicarage at Nuenen, this bleak winter garden in browns, grays and white has the church steeple at its horizon.",
+    "era": "Christmas in the Netherlands, 1880s",
+    "facts": [
+     "Dutch children got their gifts from Sinterklaas on 5 December. An 1850 picture book first showed him arriving in Amsterdam by steamboat, and it stayed in print for fifty years.",
+     "That winter Van Gogh lived with his parents at the Nuenen vicarage, where his father was the Protestant minister. His father died suddenly on 26 March 1885.",
+     "Christmas trees were still new in the Dutch provinces. In 1884 a writer found them in schools and public places for poor children, but in homes mostly in German families."
+    ],
+    "sources": [
+     "https://collections.hammer.ucla.edu/artwork/AH.90.79",
+     "https://onh.nl/verhaal/het-eerste-sinterklaasboek",
+     "https://www.kb.nl/ontdekken-bewonderen/topstukken/sint-nikolaas-en-zijn-knecht",
+     "https://en.wikipedia.org/wiki/Sinterklaas",
+     "https://www.nortonsimon.org/art/detail/F.1969.39.2.P",
+     "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+     "https://meertenspublicaties.meertens.knaw.nl/pdf/vb/057_VB_1982_8.2.pdf"
+    ]
+   }
   },
   {
    "n": 56,
@@ -678,7 +1867,27 @@
    "place": "Arles, France",
    "museum": "Collection not listed",
    "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Landschaft_im_Schnee_mit_Arles_im_Hintergrund.jpeg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "card": {
+    "title": "Snowy Landscape with Arles in the Background",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1888",
+    "medium": "Oil on canvas",
+    "museum": "Private collection, on loan to the National Gallery, London",
+    "place": "Arles, Provence, France",
+    "about": "Van Gogh came to Arles in February 1888 hoping for southern sun and found deep snow. The town shows as a faint lilac band on the horizon.",
+    "era": "Christmas in Arles, 1888",
+    "facts": [
+     "Christmas 1888 was Van Gogh's hardest. After a breakdown on 23 December, his brother Theo took the night train from Paris and was at his side on Christmas Day.",
+     "The Provençal Christmas Eve supper was meatless. Families laid three tablecloths and lit three candles for the Holy Trinity.",
+     "Provençal families carried in the Christmas log together, eldest at one end and youngest at the other, then blessed it with a glass of vin cuit."
+    ],
+    "sources": [
+     "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background",
+     "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+     "https://www.gutenberg.org/cache/epub/14788/pg14788-images.html"
+    ]
+   }
   },
   {
    "n": 57,
@@ -691,7 +1900,29 @@
    "museum": "Gothenburg Museum of Art",
    "source": "https://commons.wikimedia.org/wiki/File:Hip,_Hip,_Hurrah!_Artists’_Party,_Skagen_(Peder_Severin_Krøyer)_-_Gothenburg_Museum_of_Art_-_F_62.jpg",
    "license": "Public domain (CC BY 4.0 scan)",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "Hip, Hip, Hurrah! Artists' Party, Skagen",
+    "artist": "Peder Severin Krøyer (1851-1909)",
+    "date": "1887-1888",
+    "medium": "Oil on canvas",
+    "museum": "Gothenburg Museum of Art, Gothenburg",
+    "place": "Skagen, Denmark",
+    "about": "Krøyer's Skagen circle raises a toast at a summer garden party. The idea came from a meal in Anna and Michael Ancher's garden in 1884; getting everyone to pose took about four years.",
+    "era": "New Year's in Denmark, 1880s",
+    "facts": [
+     "Before fireworks, Danes rang in the year with noise. People went door to door firing guns, or smashed old crockery against their neighbors' doors.",
+     "Fireworks were long a royal show. Most Danes made do with small bangers and cap pops, and an 1899 law still treated fireworks as a military matter.",
+     "The king's New Year levees were already called an old custom by the mid-1600s. Until World War I, they all fit into a single day, January 1."
+    ],
+    "sources": [
+     "https://collection.goteborgskonstmuseum.se/en/collection/item/2138",
+     "https://lex.dk/nyt%C3%A5r",
+     "https://videnskab.dk/kultur-samfund/danmark-i-1668-mand-straffet-skyde-nytaret-ind",
+     "https://www.sdu.dk/da/nyheder/alle_artikler/2014/december/nytaarstraditioner",
+     "https://www.kongehuset.dk/en/menu/news/the-history-of-the-new-years-levees-0"
+    ]
+   }
   },
   {
    "n": 58,
@@ -704,7 +1935,29 @@
    "museum": "Courtauld Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:\"Un_Bar_aux_Folies-Bergère\"_by_Édouard_Manet_(1882).jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "A Bar at the Folies-Bergère",
+    "artist": "Édouard Manet (1832-1883)",
+    "date": "1882",
+    "medium": "Oil on canvas",
+    "museum": "The Courtauld, London",
+    "place": "Paris, France",
+    "about": "Manet's last major painting, finished a year before he died. A barmaid at the Paris music hall faces us, while the mirror behind her reflects the crowd and a male customer.",
+    "era": "New Year's in Paris, 1880s",
+    "facts": [
+     "Paris began 1883 in mourning. The statesman Léon Gambetta died on December 31, 1882, and was given a state funeral on January 6.",
+     "French postmen had long traded their calendars for étrennes, New Year tips. In 1880 their Almanach des Postes was renamed the Almanach des Postes et des Télégraphes.",
+     "Gift shopping went big. In 1882 the illustrated catalogue of the Louvre department store offered no fewer than 200 toys, from a mandolin-playing automaton to a 38-franc mechanical car."
+    ],
+    "sources": [
+     "https://gallerycollections.courtauld.ac.uk/object-p-1934-sc-234",
+     "https://www.cheminsdememoire.gouv.fr/en/leon-gambetta",
+     "https://icalendrier.fr/calendriers-saga/etudes-thematiques/calendrier-postes",
+     "https://pop.culture.gouv.fr/notice/joconde/5002E009457",
+     "https://www.herodote.net/Une_histoire_bien_emballee-synthese-1880.php"
+    ]
+   }
   },
   {
    "n": 59,
@@ -717,7 +1970,29 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Renoir,_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette,_1876.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "Dance at the Moulin de la Galette (Bal du moulin de la Galette)",
+    "artist": "Pierre-Auguste Renoir (1841-1919)",
+    "date": "1876",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Montmartre, Paris, France",
+    "about": "A Sunday crowd dances in a popular Montmartre garden, dappled by light. Renoir showed it at the 1877 Impressionist exhibition, where critics disliked its blurred effect.",
+    "era": "New Year's in Paris, 1870s",
+    "facts": [
+     "On New Year's Day 1876, France's president received the diplomatic corps at the Élysée Palace. This New Year reception opened the official social season each year.",
+     "France entered 1876 with a new government. The National Assembly adjourned for good on December 31, 1875, after five years, and elections for the new Senate were set for January.",
+     "On January 5, 1875, Paris opened its new opera house, the Palais Garnier, before about 2,500 people. Its architect, Charles Garnier, had to pay for his own seat."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/dance-at-le-moulin-de-la-galette/rQEx7CtGiKE3yg",
+     "https://history.state.gov/historicaldocuments/frus1876/d64",
+     "https://www.gutenberg.org/cache/epub/10003/pg10003.html",
+     "https://operadeparis.fr/en/info/150-years-of-the-palais-garnier",
+     "https://www.herodote.net/5_janvier_1875-evenement-18750105.php"
+    ]
+   }
   },
   {
    "n": 60,
@@ -730,7 +2005,31 @@
    "museum": "Phillips Collection, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "Luncheon of the Boating Party",
+    "artist": "Pierre-Auguste Renoir (1841-1919)",
+    "date": "1880-1881",
+    "medium": "Oil on canvas",
+    "museum": "The Phillips Collection, Washington, DC",
+    "place": "Chatou, on the Seine, France",
+    "about": "Renoir's friends, among them painter Gustave Caillebotte and Aline Charigot, share a lively lunch. Duncan Phillips bought it in 1923, sure it would cause a sensation wherever it went.",
+    "era": "New Year's in France, about 1880",
+    "facts": [
+     "The winter of 1879 to 1880 froze the Seine solid at Vétheuil. In January 1880 the ice broke up with a roar like thunder, and Monet painted the drifting floes again and again.",
+     "At the Twelfth Night galette, the youngest child hid under the table and called out who should get each slice, a custom already described around 1600.",
+     "Over the 1800s, French children's presents slowly moved from New Year's Day to Christmas. In 1886 the magazine L'Illustration published its first Christmas issue."
+    ],
+    "sources": [
+     "https://www.phillipscollection.org/collection/luncheon-boating-party",
+     "https://www.museothyssen.org/en/node/17038",
+     "https://gulbenkian.pt/museu/en/works_museu/the-break-up-of-the-ice/",
+     "https://www.connexionfrance.com/magazine/frances-galette-des-rois-six-facts-about-this-january-6-cake/196050",
+     "https://www.mollat.com/dossiers/epiphanie-et-roi-d-un-jour",
+     "https://fr.wikipedia.org/wiki/Galette_des_rois",
+     "https://www.herodote.net/Une_histoire_bien_emballee-synthese-1880.php"
+    ]
+   }
   },
   {
    "n": 61,
@@ -743,7 +2042,28 @@
    "museum": "Musée Marmottan Monet, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "Impression, Sunrise (Impression, soleil levant)",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1872",
+    "medium": "Oil on canvas",
+    "museum": "Musée Marmottan Monet, Paris",
+    "place": "Le Havre, France",
+    "about": "Monet painted Le Havre's outer harbor from his hotel window around November 1872. Shown in 1874, its title led a critic to coin the name Impressionists.",
+    "era": "New Year's in France, 1870s",
+    "facts": [
+     "The New Year of 1871 found Paris under siege. After shelling the outer forts from December 27, Prussian guns began bombarding the city itself on January 5.",
+     "France has begun its year on January 1 since an edict of King Charles IX in 1564. Before that, many regions started the year at Easter or on March 25.",
+     "For a time, Revolutionary France gave up January 1. After the Republic was proclaimed on September 22, 1792, its new year began at the autumn equinox."
+    ],
+    "sources": [
+     "https://marmottan.fr/en/notice/4014",
+     "https://www.herodote.net/19_septembre_1870_28_janvier_1871-evenement-18700919.php",
+     "https://www.paris.fr/pages/ces-anecdotes-surprenantes-sur-le-siege-de-paris-5-5-15392",
+     "https://www.universalis.fr/encyclopedie/premier-jour-de-l-an/"
+    ]
+   }
   },
   {
    "n": 62,
@@ -756,7 +2076,32 @@
    "museum": "Woodblock print, many collections",
    "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Fine_Wind,_Clear_Morning_(Gaifū_kaisei)_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "Fine Wind, Clear Morning (Gaifū kaisei), also called Red Fuji, from Thirty-six Views of Mount Fuji",
+    "artist": "Katsushika Hokusai (1760-1849)",
+    "date": "c. 1830-1832",
+    "medium": "Woodblock print; ink and color on paper",
+    "museum": "Many impressions; for example The Metropolitan Museum of Art, New York",
+    "place": "Mount Fuji, Japan",
+    "about": "Nicknamed Red Fuji, this print from Hokusai's Thirty-six Views of Mount Fuji shows the mountain glowing red against a clear sky with drifting clouds.",
+    "era": "Shogatsu in Edo Japan, 1830s",
+    "facts": [
+     "Your first dream of the year foretold your luck. Best of all was to dream of Mount Fuji, then a hawk, then an eggplant, a saying in wide circulation by the mid-1700s.",
+     "New Year greetings came as surimono, privately printed prints made for poets and poetry clubs. One by Hokusai from 1798 pictures a sacred horse and the chopping of the seven herbs.",
+     "Edo's New Year meant kites, spinning tops and hanetsuki, a battledore game, while street performers came by with lion dances, monkey shows and manzai comedy."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/36490",
+     "https://collections.vam.ac.uk/item/O129067/fine-wind-clear-weather-gaifu-woodblock-print-katsushika-hokusai/",
+     "https://artsandculture.google.com/asset/thirty-six-views-of-mt-fuji-fine-wind-clear-morning/HgGi21x5uVwD8w",
+     "https://www.nippon.com/en/nipponblog/m00061/jiro-dreams-of-fuji-japan’s-hatsuyume-tradition.html",
+     "https://www.aisf.or.jp/~jaanus/deta/i/ichifujinitakasannasubi.htm",
+     "https://www.metmuseum.org/art/collection/search/54146",
+     "https://www.britishmuseum.org/collection/object/A_1907-0531-0-554",
+     "https://www.ndl.go.jp/en/imagebank/column/mutsuki"
+    ]
+   }
   },
   {
    "n": 63,
@@ -769,7 +2114,27 @@
    "museum": "Royal Collection, United Kingdom",
    "source": "https://commons.wikimedia.org/wiki/File:A_Twelfth_Night_Feast_-_‘The_King_drinks’,_by_Jan_Steen.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "A Twelfth Night Feast: 'The King drinks'",
+    "artist": "Jan Steen (1626-1679)",
+    "date": "c. 1661",
+    "medium": "Oil on wood panel",
+    "museum": "Royal Collection Trust, United Kingdom",
+    "place": "Dutch Republic",
+    "about": "A Dutch family crowns a mock king for Twelfth Night and makes him drink, a fool on one side and gluttony on the other. Steen painted himself at the back, holding up three clay pipes.",
+    "era": "Twelfth Night in Holland, 1660s",
+    "facts": [
+     "Children loved leaping over the Twelfth Night candles, a game their parents saw no harm in. Steen's 1662 Twelfth Night feast in Boston shows children playing with them.",
+     "Calvinist church councils and city leaders frowned on the old feast. Early in the 1600s, the Reformed church complained that people still played at crowning a little king.",
+     "Waffles were the traditional Twelfth Night treat. That is why Steen painted a plate of them here, along with a licked frying pan and broken eggshells."
+    ],
+    "sources": [
+     "https://www.rct.uk/collection/407489/a-twelfth-night-feast-the-king-drinks",
+     "https://dbnl.org/tekst/gouw002volk01_01/gouw002volk01_01_0019.php",
+     "https://collections.mfa.org/objects/33513"
+    ]
+   }
   },
   {
    "n": 64,
@@ -782,7 +2147,29 @@
    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
    "source": "https://commons.wikimedia.org/wiki/File:The_King_Drinks_(Jordaens,_Brussels,_c._1638).jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "The King Drinks",
+    "artist": "Jacob Jordaens (1593-1678)",
+    "date": "c. 1640",
+    "medium": "Oil on canvas",
+    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
+    "place": "Antwerp, Flanders",
+    "about": "On Twelfth Night, the feast of the Three Kings, a rowdy party crowns and toasts the guest who found the bean in the cake. Jordaens painted the theme more than once.",
+    "era": "Twelfth Night in Flanders, 1640s",
+    "facts": [
+     "The table toasted its new king with the cry 'The king drinks!' As far back as the 1300s, whoever found the bean also had to buy drinks for everyone.",
+     "Guests drew paper slips naming their roles at the mock court, such as taster, doctor or equerry. In Jordaens's Vienna version, the equerry has lost his slip.",
+     "Any crown would do. One account from the 1600s describes a Twelfth Night king wearing a crown of grey paper, with the fire poker as his sceptre."
+    ],
+    "sources": [
+     "https://canon.codart.nl/?p=197",
+     "https://en.wikipedia.org/wiki/The_King_Drinks_(Jordaens,_Brussels)",
+     "https://www.connexionfrance.com/magazine/frances-galette-des-rois-six-facts-about-this-january-6-cake/196050",
+     "https://artsandculture.google.com/asset/the-feast-of-the-bean-king/MwEBgGg74T1f2g",
+     "https://dbnl.org/tekst/gouw002volk01_01/gouw002volk01_01_0019.php"
+    ]
+   }
   },
   {
    "n": 65,
@@ -795,7 +2182,28 @@
    "museum": "Art Institute of Chicago",
    "source": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_1928.610_-_Art_Institute_of_Chicago.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "At the Moulin Rouge",
+    "artist": "Henri de Toulouse-Lautrec (1864-1901)",
+    "date": "1892-1895",
+    "medium": "Oil on canvas",
+    "museum": "Art Institute of Chicago, Chicago",
+    "place": "Paris, France",
+    "about": "Regulars of the Moulin Rouge gather at a table, with the artist himself in the background. Singer May Milton's acid-green face peers in at right, a strip once cut from the canvas.",
+    "era": "New Year's in Paris, 1890s",
+    "facts": [
+     "Paris met 1896 with a new marvel. The Lumière brothers' films opened at the Grand Café on December 28, 1895, at one franc a seat, and soon sold up to 2,500 tickets a day.",
+     "In France, mistletoe once belonged to New Year's Day, hailed with the old cry 'Au gui l'an neuf!' A couple's kiss beneath it promised marriage and long happiness."
+    ],
+    "sources": [
+     "https://www.artic.edu/artworks/61128/at-the-moulin-rouge",
+     "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "https://www.culture.gouv.fr/culture/noel/angl/gui.htm",
+     "https://www.herodote.net/5_janvier_1895-evenement-18950105.php",
+     "https://www.history.com/this-day-in-history/january-5/dreyfus-affair-in-france"
+    ]
+   }
   },
   {
    "n": 66,
@@ -808,7 +2216,30 @@
    "museum": "Tate, London",
    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_Ball_on_Shipboard.jpg",
    "license": "Public domain",
-   "set": "ny"
+   "set": "ny",
+   "card": {
+    "title": "The Ball on Shipboard",
+    "artist": "James Tissot (1836-1902)",
+    "date": "c. 1874",
+    "medium": "Oil on canvas",
+    "museum": "Tate, London",
+    "place": "Cowes, Isle of Wight, England",
+    "about": "More than twenty fashionable guests dance and mingle on a yacht's deck at Cowes, on the Isle of Wight, under bright bunting, while sailors look on from above.",
+    "era": "New Year's in Victorian England, 1870s",
+    "facts": [
+     "On New Year's Day 1877, Queen Victoria's new title, Empress of India, was celebrated at a grand Delhi Durbar led by the Viceroy, Lord Lytton.",
+     "The Bank Holidays Act of 1871 made New Year's Day a bank holiday in Scotland, but not in England, where January 1 had to wait until 1974.",
+     "Navies have a New Year's Eve custom of their own: at midnight the youngest member of a ship's company strikes the ship's bell sixteen times."
+    ],
+    "sources": [
+     "https://www.tate.org.uk/art/artworks/tissot-the-ball-on-shipboard-n04892",
+     "https://victorianweb.org/painting/tissot/paintings/11.html",
+     "https://university.open.ac.uk/research-projects/making-britain/content/queen-victoria-becomes-empress-india",
+     "https://statutes.org.uk/site/the-statutes/nineteenth-century/1871-34-victoria-c-17-bank-holidays-act/",
+     "https://www.ianvisits.co.uk/articles/40th-anniversary-of-new-years-day-as-a-bank-holiday-10187",
+     "https://navymuseum.co.nz/explore/by-themes/customs-and-traditions/bells-on-warships"
+    ]
+   }
   },
   {
    "n": 67,
@@ -821,7 +2252,29 @@
    "museum": "Museum of Modern Art, New York",
    "source": "https://uploads6.wikiart.org/00475/images/marc-chagall/l-anniversaire-birthday-1915.jpg",
    "license": "In copyright; personal display only (image from WikiArt)",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Birthday",
+    "artist": "Marc Chagall (1887-1985)",
+    "date": "1915",
+    "medium": "Oil on cardboard",
+    "museum": "The Museum of Modern Art, New York",
+    "place": "Vitebsk, Russian Empire",
+    "about": "Bella Rosenfeld surprised Chagall on his birthday, bringing food and flowers wrapped in embroidered shawls, and he began to paint. They married weeks later, on 25 July 1915.",
+    "era": "Jewish courtship, 1910s Vitebsk",
+    "facts": [
+     "Most Jewish matches in Eastern Europe were arranged by a shadchan, a paid matchmaker. A 1906 encyclopedia said a young man courting on his own would seem immodest.",
+     "At an engagement, families signed the tenaim, the wedding terms, then broke a plate. Like the dish, a broken engagement could not be mended.",
+     "Weddings had a jester, the marshalik, who made up songs on the spot and could move Eastern European guests to tears with serious verses."
+    ],
+    "sources": [
+     "https://www.moma.org/collection/works/79360",
+     "https://staging2.phaidon.com/agenda/art/articles/2015/july/06/how-marc-chagall-painted-his-own-birthday-inspired-the-love-and-gifts-of-his-muse-bella",
+     "https://www.jewishencyclopedia.com/articles/13482-shadchan",
+     "https://www.myjewishlearning.com/article/tenaim-the-conditions-of-marriage/",
+     "https://www.jewishencyclopedia.com/articles/10434-marriage-ceremonies.html"
+    ]
+   }
   },
   {
    "n": 68,
@@ -834,7 +2287,30 @@
    "museum": "Belvedere, Vienna",
    "source": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "The Kiss (Lovers)",
+    "artist": "Gustav Klimt (1862-1918)",
+    "date": "1908 to 1909",
+    "medium": "Oil on canvas with gold, silver and platinum leaf",
+    "museum": "Belvedere, Vienna",
+    "place": "Vienna, Austria",
+    "about": "First shown in 1908 at Vienna's Kunstschau as Lovers, the couple melts into a golden halo at the edge of a flower meadow, painted with real gold, silver and platinum leaf.",
+    "era": "Love and the ball season, 1900s Vienna",
+    "facts": [
+     "Valentine's Day was not yet kept here; it spread in German-speaking lands after World War II. February belonged to Fasching, the carnival ball season.",
+     "Ladies at Vienna's balls took home a Damenspende, a little keepsake gift. One from the 1902 Fiaker Ball held a dance card and a tiny perfume bottle.",
+     "The love song of the day was Viennese: Lehar's The Merry Widow, with its famous waltz, opened at the Theater an der Wien on December 30, 1905."
+    ],
+    "sources": [
+     "https://sammlungtest.belvedere.at/objects/6678/xml",
+     "https://artsandculture.google.com/asset/the-kiss/HQGxUutM_F6ZGg",
+     "https://austria-forum.org/af/Heimatlexikon/Valentinstag",
+     "https://www.wien.info/en/art-culture/music-stage-shows/dance/ball-season-340214",
+     "https://sammlung.wienmuseum.at/en/object/331556-damenspende-vom-ball-der-wiener-fiaker-genossenschaft-fiakerball-mit-tanzordung-und-einem-parfumflacon",
+     "https://metopera.org/discover/education/educator-guides/merry-widow/composer-timeline"
+    ]
+   }
   },
   {
    "n": 69,
@@ -847,7 +2323,31 @@
    "museum": "Hermitage Museum, St Petersburg",
    "source": "https://commons.wikimedia.org/wiki/File:Jean-Honoré_Fragonard_-_The_Stolen_Kiss.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "The Stolen Kiss",
+    "artist": "Jean-Honoré Fragonard (1732-1806)",
+    "date": "late 1780s (before 1788)",
+    "medium": "Oil on canvas",
+    "museum": "State Hermitage Museum, St Petersburg",
+    "place": "Paris, France",
+    "about": "A young man steals a kiss as a young woman in a fashionable English gown hesitates. Scholars now think Fragonard's sister-in-law Marguerite Gérard painted part of it.",
+    "era": "Love and courtship, 1780s France",
+    "facts": [
+     "Beaumarchais's comedy The Marriage of Figaro, all flirting and love plots around a wedding, reached the stage in 1784, though Louis XVI had banned it.",
+     "In 1788 Bernardin de Saint-Pierre published Paul et Virginie, an innocent romance between two young people on the island now called Mauritius.",
+     "At Salency, the lord crowned one village girl of good name with roses and gave her a dowry. Favart's comedy about this rosière custom opened at Fontainebleau in 1769."
+    ],
+    "sources": [
+     "http://www.hermitagemuseum.org/wps/portal/hermitage/digital-collection/01.+paintings/37606",
+     "https://www.lazienki-krolewskie.pl/public/upload/download/Skradziony pocalunek.pdf",
+     "https://en.wikipedia.org/wiki/The_Stolen_Kiss_(painting)",
+     "https://www.library.gov.au/news-media/figaro",
+     "https://www.larousse.fr/encyclopedie/oeuvre/Paul_et_Virginie/137283",
+     "https://www.rfgenealogie.com/infos/8-juin-saint-medard-et-sa-rosiere",
+     "https://en.wikipedia.org/wiki/La_Rosi%C3%A8re_de_Salency"
+    ]
+   }
   },
   {
    "n": 70,
@@ -860,7 +2360,30 @@
    "museum": "Rijksmuseum, Amsterdam",
    "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_Portret_van_een_paar_als_oudtestamentische_figuren,_genaamd_'Het_Joodse_bruidje'_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Isaac and Rebecca, Known as 'The Jewish Bride'",
+    "artist": "Rembrandt van Rijn (1606-1669)",
+    "date": "c. 1665 to c. 1669",
+    "medium": "Oil on canvas",
+    "museum": "Rijksmuseum, Amsterdam",
+    "place": "Amsterdam, Dutch Republic",
+    "about": "Rembrandt shows Isaac and Rebecca in a tender moment, his hand on her chest and hers resting on his. He laid on thick paint and scratched into it with the butt of his brush.",
+    "era": "Love and courtship, 1660s Holland",
+    "facts": [
+     "A Dutch suitor offered coins wrapped in a cloth tied with a special knot. If she accepted, they were engaged. Wealthier couples kept the coins in a silver box, a knottekistje.",
+     "Jacob Cats's verse book Houwelyck (Marriage), published in 1625, guided a woman from maiden to bride, wife, mother and widow. Its publisher said 50,000 copies sold.",
+     "Couples first went into ondertrouw, registering their wish to marry. The banns were then read, often on three Sundays, so anyone could object."
+    ],
+    "sources": [
+     "https://www.rijksmuseum.nl/en/collection/SK-C-216",
+     "https://en.wikipedia.org/wiki/Knottekistje",
+     "https://knottekistje.nl/wp-content/uploads/2015/06/Friese-en-Noordhollandse-knottekistjes-web.pdf",
+     "https://www.rug.nl/library/gauronica/blogposts/huwelijk-cats?lang=en",
+     "https://dutchgenealogy.nl/source-publication-of-the-banns",
+     "https://www.uu.nl/en/news/yes-i-do-digitisation-project-about-amsterdam-premarriage-records"
+    ]
+   }
   },
   {
    "n": 71,
@@ -873,7 +2396,28 @@
    "museum": "Musée du Louvre, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:L'Embarquement_pour_Cythère,_by_Antoine_Watteau,_from_C2RMF_retouched.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Pilgrimage to the Isle of Cythera (Pèlerinage à l'île de Cythère)",
+    "artist": "Antoine Watteau (1684-1721)",
+    "date": "1717",
+    "medium": "Oil on canvas",
+    "museum": "Musée du Louvre, Paris",
+    "place": "Paris, France",
+    "about": "Lovers on Cythera, the island of love, seem about to set off, tracing love's stages and its nostalgia. It won Watteau his place in the Royal Academy in 1717.",
+    "era": "Fêtes galantes in France, 1710s",
+    "facts": [
+     "Scenes like this were so new that a term was coined for them, the fête galante. The Academy received Watteau with the unheard-of title painter of fêtes galantes.",
+     "The Paris Opéra won the right to hold masked balls in 1713. At its Palais-Royal theatre there were sometimes three balls a week in Carnival season.",
+     "After Louis XIV died in 1715, the court, the government and its offices moved from Versailles back to Paris, and city life bloomed."
+    ],
+    "sources": [
+     "https://www.louvre.fr/louvreplus/video-au-louvre-pelerinage-a-i-ile-de-cythere",
+     "https://www.metmuseum.org/essays/antoine-watteau-1684-1721",
+     "https://www.operadeparis.fr/en/about/history/first-theatre-at-the-palais-royal",
+     "https://carnavalet.paris.fr/en/exhibitions/regence-paris-1715-1723"
+    ]
+   }
   },
   {
    "n": 72,
@@ -886,7 +2430,28 @@
    "museum": "Museo del Prado, Madrid",
    "source": "https://commons.wikimedia.org/wiki/File:El_Jardín_del_Amor_(Rubens).jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "The Garden of Love",
+    "artist": "Peter Paul Rubens (1577-1640)",
+    "date": "1630 to 1635",
+    "medium": "Oil on canvas",
+    "museum": "Museo Nacional del Prado, Madrid",
+    "place": "Antwerp, Spanish Netherlands",
+    "about": "Couples gather on a garden terrace beneath a statue of Venus as winged boys fly overhead. A woman in blue closely resembles Helena Fourment, Rubens's young second wife.",
+    "era": "Love and marriage, 1630s Antwerp",
+    "facts": [
+     "Rubens wed Helena Fourment on 6 December 1630 in Antwerp's Sint-Jacobskerk. She was 16; he was 53 and had been widowed four years.",
+     "In a 1634 letter Rubens said he chose a young wife from a respectable middle-class family rather than a noblewoman, so she would not mind seeing him paint.",
+     "Around 1608 Rubens's teacher Otto van Veen published Amorum Emblemata in Antwerp, a book of love emblems with verses in Latin, English and Italian."
+    ],
+    "sources": [
+     "https://www.museodelprado.es/en/the-collection/art-work/the-garden-of-love/8c9e39be-c70c-403a-a386-e7609e7af236",
+     "https://www.rijksmuseum.nl/collectie/SK-C-295",
+     "https://rubenshuis.be/en/stories/biography-rubens",
+     "https://www.metmuseum.org/art/collection/search/344161"
+    ]
+   }
   },
   {
    "n": 73,
@@ -899,7 +2464,27 @@
    "museum": "Van Gogh Museum, Amsterdam",
    "source": "https://commons.wikimedia.org/wiki/File:Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Almond Blossom",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1890",
+    "medium": "Oil on canvas",
+    "museum": "Van Gogh Museum, Amsterdam",
+    "place": "Saint-Rémy-de-Provence, France",
+    "about": "Van Gogh painted these blossoming branches for his brother Theo and sister-in-law Jo when their son Vincent Willem was born. Early almond blossom stands for new life.",
+    "era": "Love and courtship, 1890 Provence",
+    "facts": [
+     "Provence had its own great love story: Frédéric Mistral's Mirèio, finished in 1859, a poem in Provençal about two star-crossed young lovers, Mireille and Vincent.",
+     "France gave the world the language of flowers. Charlotte de La Tour's Le Langage des fleurs, first published around 1819, was the first book wholly devoted to it."
+    ],
+    "sources": [
+     "https://www.vangoghmuseum.nl/en/collection/s0176V1962",
+     "https://nobelprize.org/prizes/literature/1904/mistral/biographical",
+     "https://en.wikipedia.org/wiki/Mir%C3%A8io",
+     "https://exhibits-prod.library.cornell.edu/written-in-petals/feature/le-langage-des-fleurs-charlotte-de-la-tour"
+    ]
+   }
   },
   {
    "n": 74,
@@ -912,7 +2497,25 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Roses_-_Vincent_van_Gogh.JPG",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Roses",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1890",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Saint-Rémy-de-Provence, France",
+    "about": "Painted just before Van Gogh left the Saint-Rémy asylum in May 1890. The roses were once pink and have faded to white against the fresh green ground.",
+    "era": "The language of flowers, 1890 France",
+    "facts": [
+     "In French flower language a rose could mean many things. In La Tour's book, a rose stood for beauty, and myrtle and ivy beside it for love and friendship.",
+     "A bouquet of daisy and lilac could speak for a shy heart. In Le Langage des fleurs it said I share your sentiments, for the first stirrings of love."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/72328-roses",
+     "https://exhibits-prod.library.cornell.edu/written-in-petals/feature/le-langage-des-fleurs-charlotte-de-la-tour"
+    ]
+   }
   },
   {
    "n": 75,
@@ -925,7 +2528,27 @@
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Venus_and_Mars_National_Gallery.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Venus and Mars",
+    "artist": "Sandro Botticelli (about 1445-1510)",
+    "date": "about 1485",
+    "medium": "Egg tempera and oil on wood, probably poplar",
+    "museum": "The National Gallery, London",
+    "place": "Florence, Italy",
+    "about": "Venus watches Mars sleep as satyrs play with his armour. Probably made for a bedchamber to celebrate a marriage, its message is that love has conquered war.",
+    "era": "Love and marriage, 1480s Florence",
+    "facts": [
+     "A Florentine bride's dowry of linen and fine clothes rode through the streets to her new home in painted chests, cassoni, escorted by the groom's family.",
+     "In Renaissance Italy the anellamento, or ring day, marked a couple's passage from betrothed to married.",
+     "Suitors gave their intended coppe amatorie, love dishes painted with a beautiful woman and an inscription, usually a name followed by bella."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/sandro-botticelli-venus-and-mars",
+     "https://courtauld.ac.uk/highlights/pair-of-marriage-chests-the-nerli-chest/",
+     "https://www.metmuseum.org/essays/courtship-and-betrothal-in-the-italian-renaissance"
+    ]
+   }
   },
   {
    "n": 76,
@@ -938,7 +2561,25 @@
    "museum": "Nationalmuseum, Stockholm",
    "source": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Love_Lesson_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "The Love Lesson",
+    "artist": "Antoine Watteau (1684-1721)",
+    "date": "1716 to 1717",
+    "medium": "Oil on panel",
+    "museum": "Nationalmuseum, Stockholm",
+    "place": "Paris, France",
+    "about": "Young people gather by a marble nymph in a park as a man plays a Spanish guitar and a girl picks roses. X-rays show Watteau painted it on an old coach door.",
+    "era": "Love in Regency Paris, 1716",
+    "facts": [
+     "In May 1716 the Italian comedians, banned from Paris since 1697, came back. Watteau became known as the painter of Italian players, musicians and pastoral loves.",
+     "A month after Louis XIV died, the Regent let every kind of show reopen in Paris, and with lighter censorship came a new breath of freedom."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/the-love-lesson/wAHuosi_S7XV0g",
+     "https://www.carnavalet.paris.fr/sites/default/files/2023-11/la_regence_a_paris_-_1715-1723_0.pdf"
+    ]
+   }
   },
   {
    "n": 77,
@@ -951,7 +2592,29 @@
    "museum": "Clark Art Institute, Williamstown, Massachusetts",
    "source": "https://commons.wikimedia.org/wiki/File:Henri_Fantin-Latour_-_Bowl_of_Roses_on_a_Marble_Table_-_1955.920_-_Clark_Art_Institute.tiff",
    "license": "Public domain",
-   "set": "val"
+   "set": "val",
+   "card": {
+    "title": "Bowl of Roses on a Marble Table",
+    "artist": "Henri Fantin-Latour (1836-1904)",
+    "date": "1885",
+    "medium": "Oil on canvas",
+    "museum": "Clark Art Institute, Williamstown, Massachusetts",
+    "place": "Paris, France",
+    "about": "Fantin-Latour painted more than 500 flower pictures, many for British collectors. This one was most likely sold through Ruth Edwards, his agent in England.",
+    "era": "Valentine's in England, 1880s",
+    "facts": [
+     "In 1884 London's Routledge published Kate Greenaway's Language of Flowers, a little guide to what each bloom meant. A red rose meant love.",
+     "Valentines poured through the post. In 1886 the Post Office asked people to send their cards early to avoid overloading the system.",
+     "Jonathan King's studio in Islington made most of the London Museum's 1,700 Victorian valentines, sold in his Fancy Valentine Shop next door."
+    ],
+    "sources": [
+     "https://media.clarkart.edu/1955.920_EuroCat.pdf",
+     "https://www.metmuseum.org/art/collection/search/352954",
+     "https://victorianweb.org/victorian/technology/letters/valentine.html",
+     "https://www.vam.ac.uk/blog/caring-for-our-collections/victorian-valentines",
+     "https://londonmuseum.org.uk/collections/london-stories/quirky-victorian-valentines-day-cards"
+    ]
+   }
   },
   {
    "n": 78,
@@ -963,7 +2626,27 @@
    "place": "Chadds Ford, Pennsylvania, United States",
    "museum": "Private collection",
    "source": "https://uploads2.wikiart.org/images/andrew-wyeth/snow-hill.jpg",
-   "license": "In copyright; personal display only (image from WikiArt)"
+   "license": "In copyright; personal display only (image from WikiArt)",
+   "card": {
+    "title": "Snow Hill",
+    "artist": "Andrew Wyeth (1917-2009)",
+    "date": "1989",
+    "medium": "Egg tempera on panel, 48 x 72 in. (121.9 x 182.9 cm)",
+    "museum": "Brandywine Museum of Art, Chadds Ford",
+    "place": "Kuerner's Hill, Chadds Ford, Pennsylvania, United States",
+    "about": "Wyeth's farewell to Chadds Ford: people he had painted for 55 years dance round a maypole atop snowy Kuerner's Hill. The museum calls it both fantasy and memorial.",
+    "era": "Christmas in America, 1980s",
+    "facts": [
+     "Each Christmas since 1971, volunteers at Chadds Ford's Brandywine River Museum have made tree ornaments from teasel, pinecones, acorns and seed pods gathered nearby.",
+     "In 1984 the Brandywine's volunteers were invited to trim a White House Christmas tree, and hung it with more than 3,000 of their natural ornaments, called Critters."
+    ],
+    "sources": [
+     "https://collections.brandywine.org/objects/25555/snow-hill",
+     "https://www.brandywine.org/sites/default/files/2026-06/AW%20Essentials%20Large%20Print%20Labels.pdf",
+     "https://www.brandywine.org/museum/blog/celebrating-40-years-critter-sale",
+     "https://www.weather.gov/ilm/christmassnow1989"
+    ]
+   }
   },
   {
    "n": 79,
