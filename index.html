@@ -353,12 +353,18 @@ ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop
    Kevin MacLeod (incompetech.com), CC BY 4.0: Deck the Halls A, Silent Night, Oh Holy Night, O Little Town of Bethlehem,
    Angels We Have Heard on High (piano, and clarinet/horn/strings), It Came Upon a Midnight Clear, Jingle Bells (Calm), Jesu, Joy of Man's Desiring;
    Dee Yan-Key, Jazzy Bells (CC BY-NC-SA 4.0); U.S. Air Force Band, Airmen of Note and Diplomats (public domain, U.S. government recordings).
-   MacLeod's files play straight from incompetech.com and the Air Force ones from Wikimedia Commons.
+   Added Dec 12 2026 (Rj: "find about 10 more songs", "no crazy jazz tunes"), all calm, no drums: MacLeod Adeste Fideles Waltz and
+   Dance of the Sugar Plum Fairies (CC BY 4.0); Away in a Manger by Jason Shaw, Audionautix.com (CC BY 3.0); Wooden Christmas Music Box
+   by Mark Robotham (CC BY 3.0); Greensleeves (What Child Is This), solo piano, recording Dieter Leckschat (CC BY-SA 4.0); five Polish carols
+   arranged by Marcin Kuczewski for Wikimedia Polska (CC BY 3.0 PL): Cicha noc (Silent Night), Jezus malusienki, Wsrod nocnej ciszy,
+   Aniol pasterzom mowil, Gore gwiazda Jezusowi. Left out as too lively: Joy to the World, I Saw Three Ships, Gdy sliczna Panna, Medrcy swiata.
+   MacLeod's files play straight from incompetech.com and the others from Wikimedia Commons (wt() = Commons' own MP3 copy of a WAV/FLAC/Opus file).
    Dropped Dec 11 as too busy: the Marine Band medley and the up-tempo Air Force tracks.
    Each entry: file, length in seconds (measured 11 Dec 2026), loudness match (so a quiet piano piece and a loud combo sit at the same level). */
 var WM="https://upload.wikimedia.org/wikipedia/commons/",IC="https://incompetech.com/music/royalty-free/mp3-royaltyfree/";
 function wm(dir,name){return WM+dir+"/"+encodeURIComponent(name.replace(/ /g,"_"));}
 function ic(name){return IC+encodeURIComponent(name);}
+function wt(dir,name){var f=encodeURIComponent(name.replace(/ /g,"_"));return WM+"transcoded/"+dir+"/"+f+"/"+f+".mp3";}
 var SONGS=[["jazz2.mp3",161.176,.76],["jazz3.mp3",247.51,1.06],
   [wm("6/6c","Away in a Manger - Airmen of Note - United States Air Force Band.mp3"),340.035,1],
   [wm("3/3a","O Come, O Come Emmanuel - Diplomats - United States Air Force Band.mp3"),279.724,.26],
@@ -369,7 +375,17 @@ var SONGS=[["jazz2.mp3",161.176,.76],["jazz3.mp3",247.51,1.06],
   [ic("Angels We Have Heard.mp3"),145.506,.42],
   [ic("It Came Upon a Midnight Clear.mp3"),265.587,1.48],
   [ic("Jingle Bells Calm.mp3"),142.054,2.14],
-  [ic("Jesu.mp3"),193.28,.54]];
+  [ic("Jesu.mp3"),193.28,.54],
+  [ic("Adeste Fideles Waltz.mp3"),139.827,1.53],
+  [ic("Dance Of The Sugar Plum Fairies.mp3"),106.279,1.05],
+  [wm("2/21","Audionautix-com-ccby-awayinamanger.mp3"),188.036,.65],
+  [wt("f/f8","Wooden Christmas Music Box Mark Robotham 2021.opus"),224.734,1.24],
+  [wt("8/83","Greensleeves for solo piano.wav"),129.451,.56],
+  [wt("c/c5","Cicha noc - instrumental.wav"),214.559,.54],
+  [wt("8/82","Jezus malusieńki - instrumental.flac"),241.075,.62],
+  [wt("e/e6","Wśród nocnej ciszy - instrumental.flac"),153.86,.51],
+  [wt("b/be","Anioł pasterzom mówił - instrumental.wav"),193.799,.79],
+  [wt("7/76","Gore gwiazda Jezusowi - instrumental.wav"),230.548,.42]];
 /* The playing order: sixteen shuffled passes through all the songs (about 11 hours), worked out the same way on every TV,
    so both play the same song at the same moment. A song never plays twice in a row, also where one pass meets the next
    and where the 11 hours start over. */
@@ -377,9 +393,10 @@ var CAROLS=[],CAROL_LEN=[],CAROL_GAIN=[];
 (function(){var seed=20261201;
   function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;}
   var n=SONGS.length,P=16,first=-1,last=-1;
-  /* the two Angels We Have Heard on High versions never play one after the other */
-  function ang(k){return k>=0&&/Angels/.test(SONGS[k][0]);}
-  function twin(o,prev){if(ang(prev)&&ang(o[0]))return true;for(var k=1;k<o.length;k++)if(ang(o[k-1])&&ang(o[k]))return true;return false;}
+  /* two versions of the same carol (Angels We Have Heard on High; Away in a Manger; Silent Night / Cicha noc) never play one after the other */
+  function ang(k){if(k<0)return "";var f=decodeURIComponent(SONGS[k][0]);return /Angels/.test(f)?"angels":/Away.in.a.Manger|awayinamanger/i.test(f)?"away":/Silent Night|Cicha.noc/i.test(f)?"silent":"";}
+  function same(a,b){var x=ang(a);return x!==""&&x===ang(b);}
+  function twin(o,prev){if(same(prev,o[0]))return true;for(var k=1;k<o.length;k++)if(same(o[k-1],o[k]))return true;return false;}
   for(var p=0;p<P;p++){var o=[],i;for(i=0;i<n;i++)o.push(i);
     for(var g=0;g<100;g++){for(i=n-1;i>0;i--){var k=Math.floor(rnd()*(i+1)),t=o[i];o[i]=o[k];o[k]=t;}
       if(o[0]!==last&&(p<P-1||o[n-1]!==first)&&!twin(o,last))break;}
@@ -966,7 +983,7 @@ function refresh(tries){
 }
 render(true);refresh();
 
-/* music: the built-in Christmas jazz (12 slow songs, see SONGS above).
+/* music: the built-in Christmas jazz (22 slow songs, see SONGS above).
    Browsers only allow sound after a press, so the first OK or click starts it. */
 /* The music is the built-in Christmas jazz above (Rj, 10 Dec 2026: YouTube stayed silent in the TV's browser).
    YouTube is used only for the moving painting (V), a link picked with M, or George Winston; if it is not playing within 30 s the jazz takes over.
@@ -1000,7 +1017,7 @@ var audio=new Audio(),order=[],trackIx=0,started=false,ytReady=false,ytPlayer=nu
 var ytbox=document.getElementById("ytbox"),panel=document.getElementById("panel"),ytlink=document.getElementById("ytlink");
 audio.volume=.4;   /* music level: lowered a third (was .6) at Rj's request, Dec 10 2026 */audio.preload="none";
 /* sacred carols: every 2 s, note whether the jazz is playing Silent Night or O Holy Night (the halos ease brighter while it does) */
-setInterval(function(){var on=false;try{on=!audio.paused&&!ytOn&&/Silent Night|Holy Night/i.test(decodeURIComponent(audio.src||""));}catch(e){}SB_T=on?1:0;},2000);
+setInterval(function(){var on=false;try{on=!audio.paused&&!ytOn&&/Silent Night|Holy Night|Cicha.noc/i.test(decodeURIComponent(audio.src||""));}catch(e){}SB_T=on?1:0;},2000);
 /* evening: sunset and sunrise worked out on the TV for the frame's place (North Carolina by default; #lat=..&lon=.. sets another,
    and the TV keeps it). The lights come up from 15 min before sunset to 30 min after, and go down the same way around sunrise. */
 var LAT=35.99,LON=-78.9;
@@ -1187,7 +1204,7 @@ function ok(){
   if(started&&auto&&!filled&&!document.fullscreenElement){filled=true;full();say("OK again pauses the music.",4000);return;}
   if(!started){started=true;full();
     if(ytReady&&wantYT()){unlockAudio();ytStart();say(videoMode?"OK pauses. Up and down change the video, V goes back to the paintings, M picks a different YouTube link.":"OK pauses the music. Left and right change the painting, up and down change the music, V shows a moving YouTube painting.",12000);}
-    else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: Kevin MacLeod, incompetech.com (CC BY 4.0); U.S. Air Force Band (Airmen of Note, Diplomats), public domain; Dee Yan-Key (CC BY-NC-SA)",12000);}
+    else{playSynced();say("OK pauses the music. Left and right change the painting, up and down change the tune. Music: Kevin MacLeod, incompetech.com (CC BY 4.0); U.S. Air Force Band (Airmen of Note, Diplomats), public domain; Dee Yan-Key (CC BY-NC-SA); Audionautix.com (CC BY 3.0); Mark Robotham (CC BY 3.0); Greensleeves rec. Dieter Leckschat (CC BY-SA 4.0); Polish carols arr. Marcin Kuczewski, Wikimedia Polska (CC BY 3.0 PL)",12000);}
     return;}
   if(ytOn){try{if(ytPlayer.getPlayerState()===1){held=true;ytPlayer.pauseVideo();say("Music paused",2500);}
     else{held=false;var l=ytLens();if(l&&!manual){var x=spot(l,soundNow());if(x.i===ytIx)ytPlayer.seekTo(x.at,true);else{ytSynced();say("Music on",2500);return;}}ytPlayer.playVideo();say("Music on",2500);}}catch(e){}return;}
