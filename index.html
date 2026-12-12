@@ -97,6 +97,9 @@ body.idle{cursor:none}
   background:#000;border:calc(var(--u)*.12) solid var(--gold-mid);box-shadow:0 calc(var(--u)*.15) calc(var(--u)*.4) rgba(10,6,0,.5);
   z-index:2;opacity:0.92}
 .art,.gilt,.plaque{z-index:3}
+#fz,#fc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#fc{transition:opacity 4s ease-in-out}
+body.video #fz,body.video #fc{display:none}
 .hint,.panel{z-index:5}   /* keep the on-screen hints and the YouTube link box in front of the painting */
 .ytbox[hidden],.panel[hidden]{display:none}
 .ytbox iframe{width:100%;height:100%;display:block;border:0}
@@ -141,6 +144,7 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
     <div class="orn t" aria-hidden="true"></div><div class="orn l" aria-hidden="true"></div><div class="orn r" aria-hidden="true"></div>
   </div>
   <div class="plaque" aria-live="polite"><b id="plaque"><span>NFL</span><span class="dot">·</span><span>Winter in the Country</span></b></div>
+  <canvas id="fc" aria-hidden="true"></canvas><canvas id="fz" aria-hidden="true"></canvas>
   <div class="ytbox" id="ytbox" hidden><div id="yt"></div></div>
   <form class="panel" id="panel" hidden>
     <label for="ytlink">YouTube link for the music (a video or a playlist)</label>
@@ -419,7 +423,7 @@ var FX_W=640,FX_MS=45,FX_OFF=false,DG={raf:0,draws:0,ms:0,max:0,gaps:0,last:0};
 function readFx(){var m=String(location.hash||"").match(/fx=(off|on)/i);
   if(m){FX_OFF=/off/i.test(m[1]);try{localStorage.setItem("gaf-fx",FX_OFF?"off":"on");}catch(e){}}
   else{try{FX_OFF=localStorage.getItem("gaf-fx")==="off";}catch(e){FX_OFF=false;}}
-  cv.style.display=FX_OFF?"none":"";var ev=document.getElementById("eve");if(ev)ev.style.display=FX_OFF?"none":"";}
+  cv.style.display=FX_OFF?"none":"";["fz","fc"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display=FX_OFF?"none":"";});var ev=document.getElementById("eve");if(ev)ev.style.display=FX_OFF?"none":"";}
 readFx();
 try{still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){}
 /* halo glow, drawn once: brightest along the gold rim, a faint warmth inside, soft spill outside (sprite radius = 1.4 x halo radius) */
@@ -453,7 +457,7 @@ window.addEventListener("gaf-order",function(){OB=1;});
 function sizeFx(){var w=Math.min(cv.clientWidth*(window.devicePixelRatio||1),FX_W)|0,h=(w*cv.clientHeight/Math.max(1,cv.clientWidth))|0;if(w>0&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;}}
 /* 3D snow (Dec 12 2026): every flake has a depth d (0 far, 1 near). Far flakes are tiny, dim and slow; near ones are bigger, softer,
    faster and drift more. Each flake melts away where it reaches the scene at its depth: far flakes on the skyline (roofs, tree tops,
-   hills), middle ones on the middle ground, nearer ones lower down; the nearest fall in front of the painting to the bottom edge.
+   hills), middle ones on the middle ground, nearer ones lower down; the nearest fall in the room, in front of the frame (snow on the frame, below).
    Where it lands comes from the painting itself: once per painting, a 128 x 65 copy is read and the places where the picture changes
    from top to bottom are marked (LAND, 8 depth levels per column). It is kept in this TV's storage, so a new painting gets its own map
    the first time it shows and nothing is read from the picture while the snow falls. */
@@ -504,7 +508,8 @@ function landFor(a){if(!a||!a.snow||LAND[a.n]!==undefined)return;LAND[a.n]=null;
       try{localStorage.setItem(LAND_V+n,String.fromCharCode.apply(null,u));}catch(e){}
       if(fx===a)reland();}catch(e){}};
   im.src=a.src;}
-function flake(top){var d=Math.pow(Math.random(),1.25),f={d:d,x:Math.random(),y:top?-.03:Math.random(),p:Math.random()*6.28,m:0,c:-1,ly:2,
+function flake(top){var d;do{d=Math.pow(Math.random(),1.25);}while(d>.82);   /* the nearest flakes (d > .82) fall in the room, on #fz below */
+  var f={d:d,x:Math.random(),y:top?-.03:Math.random(),p:Math.random()*6.28,m:0,c:-1,ly:2,
   r:.0007+.0042*d*d,v:.008+.046*d*d+.006*Math.random(),a:.3+.55*d,front:d>.82,lev:Math.min(LAND_K-1,(d/.82*LAND_K)|0)};return f;}
 /* a newly arrived map: flakes already past their new landing place are moved back up, out of sight of the change */
 function reland(){for(var i=0;i<flakes.length;i++){var f=flakes[i];f.c=-1;landY(f);if(!f.m&&f.y>f.ly)f.y=Math.random()*f.ly;}}
@@ -518,7 +523,7 @@ function frame(ms){
   requestAnimationFrame(frame);
   DG.raf++;if(DG.last&&ms-DG.last>70)DG.gaps++;DG.last=ms;
   if(FX_OFF||ms-clock0<FX_MS)return;   /* about 20 frames a second, evenly spaced on a 60 Hz screen */var dt=Math.min(.15,(ms-clock0)/1000),t=ms/1000;clock0=ms;
-  var t0=performance.now();draw(dt,t);var dd=performance.now()-t0;DG.draws++;DG.ms+=dd;if(dd>DG.max)DG.max=dd;}
+  var t0=performance.now();draw(dt,t);room(dt,t);var dd=performance.now()-t0;DG.draws++;DG.ms+=dd;if(dd>DG.max)DG.max=dd;}
 function draw(dt,t){
   sizeFx();var W=cv.width,H=cv.height;if(!W)return;cx.clearRect(0,0,W,H);
   /* chimney smoke */
@@ -608,7 +613,106 @@ function draw(dt,t){
   for(var q=0;q<melt.length;q++){var f=melt[q],k=1-f.m,fr=Math.max(.7,f.r*W*(1-.45*f.m))*2.2;cx.globalAlpha=f.a*k*k;cx.drawImage(SP.l,f.x*W-fr,f.y*H-fr,fr*2,fr*2);}
   cx.globalAlpha=1;
 }
-seed();if(!still)requestAnimationFrame(frame);
+seed();
+/* snow on the frame (Dec 12 2026): the nearest flakes fall in the room, in front of the frame, on their own canvas (#fz). Some settle
+   on the frame's upward-facing edges: the lip of the bottom rail, the tops of the carved ornaments and the top of the plaque. What has
+   settled builds up over the 20 minutes each frame is shown, from bare to a light drift, and clears as the next frame fades in.
+   The drift is drawn on a still canvas (#fc), redrawn only after a flake has landed (at most about once a second), never per frame.
+   Landing edges come from each frame's own ornament pictures (their top outline), read once when that frame comes up. */
+var RM={cv:document.getElementById("fz"),cc:document.getElementById("fc"),fl:[],S:[],NC:240,st:"",pix:-1,e:0,dirty:false,lastC:0,clr:false};
+RM.x=RM.cv.getContext("2d");RM.k=RM.cc.getContext("2d");
+var R_PER=1200000;
+function rmStyle(){var a=document.querySelector(".fs.on:not(.out)")||document.querySelector(".fs.show");var m=a&&a.className.match(/st-(\w+)/);return m?m[1]:"";}
+function rmLayer(){return document.querySelector(".fs.on:not(.out)")||document.querySelector(".fs.show");}
+function rmSize(){var c=RM.cv,d=window.devicePixelRatio||1,w=Math.min(c.clientWidth*d,640)|0,h=(w*c.clientHeight/Math.max(1,c.clientWidth))|0;
+  if(w>0&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;}
+  var q=RM.cc,w2=Math.min(q.clientWidth*d,1280)|0,h2=(w2*q.clientHeight/Math.max(1,q.clientWidth))|0;
+  if(w2>0&&(q.width!==w2||q.height!==h2)){q.width=w2;q.height=h2;return true;}return false;}
+/* surfaces in stage fractions: y[c] is the top of that edge in column c (NaN where it has none), p[c] how deep the snow is (stage height fraction) */
+function rmSurf(kind,catchP,max){var y=new Float32Array(RM.NC);y.fill(NaN);return {kind:kind,c:catchP,max:max,y:y,p:new Float32Array(RM.NC)};}
+function rmBuild(done){var st=document.getElementById("stage"),sr=st.getBoundingClientRect(),W=sr.width,H=sr.height,NC=RM.NC,cw=W/NC;if(!(W>0)){done&&done();return;}
+  var u=Math.min(W,H*16/9)/100,f=u*7.6,S=[],rail=rmSurf("rail",.5,.13*f/H),lay=rmLayer(),left=0,orns=[];
+  for(var c=0;c<NC;c++){var x=(c+.5)*cw;if(x>f&&x<W-f)rail.y[c]=(H-f)/H;}
+  S.push(rail);
+  var pq=document.querySelector(".plaque"),pr=pq&&pq.getBoundingClientRect();
+  if(pr&&pr.width){var pl=rmSurf("plaque",.6,.1*f/H);for(var c=0;c<NC;c++){var x=(c+.5)*cw;if(x>pr.left-sr.left+2&&x<pr.right-sr.left-2)pl.y[c]=(pr.top-sr.top)/H;}S.push(pl);}
+  if(lay)["bl","br","l","r"].forEach(function(k){var el=lay.querySelector(".orn."+k);if(!el)return;var r=el.getBoundingClientRect();if(!r.width)return;
+    var bg=getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)/);if(bg)orns.push({r:r,u:bg[1]});});
+  left=orns.length;RM.S=S;
+  function fin(){left--;if(left<=0){rmCut();done&&done();}}
+  if(!left){rmCut();done&&done();return;}
+  orns.forEach(function(o){var im=new Image();im.onload=function(){try{
+      var r=o.r,c0=Math.max(0,Math.floor((r.left-sr.left)/cw)),c1=Math.min(NC-1,Math.floor((r.right-sr.left-.01)/cw)),n=c1-c0+1,hh=Math.max(8,Math.round(r.height/cw*2));
+      var cv=document.createElement("canvas");cv.width=n;cv.height=hh;var k=cv.getContext("2d");
+      k.drawImage(im,(r.left-sr.left)/cw-c0,0,r.width/cw,hh);
+      var d=k.getImageData(0,0,n,hh).data,s=rmSurf("orn",.55,.09*f/H);
+      for(var i=0;i<n;i++){for(var j=0;j<hh;j++){if(d[(j*n+i)*4+3]>150){var yy=r.top-sr.top+j/hh*r.height;if(yy>.06*H)s.y[c0+i]=yy/H;break;}}}
+      /* snow rests only where the carving's top is fairly flat: drop columns on steep sides, then lone leftovers */
+      var y0=Float32Array.from(s.y),lim=1.1*cw/H;
+      for(var c=c0;c<=c1;c++){var a=y0[c-1],b=y0[c+1],m=y0[c];if(isNaN(m))continue;
+        var sl=Math.max(isNaN(a)?0:Math.abs(m-a),isNaN(b)?0:Math.abs(b-m));if(sl>lim||(isNaN(a)&&isNaN(b)))s.y[c]=NaN;}
+      for(var c=c0;c<=c1;c++)if(!isNaN(s.y[c])&&isNaN(s.y[c-1])&&isNaN(s.y[c+1]))s.y[c]=NaN;
+      S.push(s);}catch(e){}fin();};im.onerror=fin;im.src=o.u;});}
+/* a rail or plaque edge hidden behind an ornament (the ornament rises above it there) has no snow of its own */
+function rmCut(){var S=RM.S;for(var a=0;a<S.length;a++){if(S[a].kind==="orn")continue;
+  for(var b=0;b<S.length;b++){if(S[b].kind!=="orn")continue;for(var c=0;c<RM.NC;c++)if(S[b].y[c]<=S[a].y[c]+.004)S[a].y[c]=NaN;}}}
+function rmTarget(){return Math.pow(Math.min(1,RM.e*1.1),.75);}
+function rmAdd(s,c0,amt){var T=rmTarget();for(var dc=-4;dc<=4;dc++){var c=c0+dc;if(c<0||c>=RM.NC||isNaN(s.y[c]))continue;
+  var cap=s.max*T,g=Math.exp(-dc*dc/5);s.p[c]=Math.min(cap,s.p[c]+amt*s.max*g*Math.max(0,1-s.p[c]/Math.max(1e-6,cap)));}RM.dirty=true;}
+/* the drift: one soft white shape per edge, its top following the edge plus the snow's depth, with a faint shadow under it */
+function rmCoat(){var k=RM.k,W=RM.cc.width,H=RM.cc.height,cw=W/RM.NC;k.clearRect(0,0,W,H);RM.dirty=false;
+  RM.S.forEach(function(s){var c=0;while(c<RM.NC){if(isNaN(s.y[c])||s.p[c]*H<.35){c++;continue;}var a=c;while(c<RM.NC&&!isNaN(s.y[c])&&s.p[c]*H>=.35)c++;var b=c-1;
+    var top=[],i;for(i=a;i<=b;i++)top.push([(i+.5)*cw,(s.y[i]-s.p[i])*H]);
+    var x0=a*cw+cw*.2,x1=(b+1)*cw-cw*.2;
+    function path(dy){k.beginPath();k.moveTo(x0,s.y[a]*H+dy);k.lineTo(top[0][0],top[0][1]+dy);
+      for(i=1;i<top.length;i++){var mx=(top[i-1][0]+top[i][0])/2,my=(top[i-1][1]+top[i][1])/2;k.quadraticCurveTo(top[i-1][0],top[i-1][1]+dy,mx,my+dy);}
+      k.lineTo(top[top.length-1][0],top[top.length-1][1]+dy);k.lineTo(x1,s.y[b]*H+dy);
+      for(i=b;i>=a;i--)k.lineTo((i+.5)*cw,(s.y[i]+Math.min(s.p[i]*.35,.0016))*H+dy);k.closePath();}
+    k.globalAlpha=.35;k.fillStyle="#2a1d0c";path(H*.0016);k.fill();
+    var gy0=(Math.min.apply(null,top.map(function(p){return p[1];}))),gr=k.createLinearGradient(0,gy0,0,gy0+s.max*H*1.3);
+    gr.addColorStop(0,"#ffffff");gr.addColorStop(1,"#d9e2ee");k.globalAlpha=.94;k.fillStyle=gr;path(0);k.fill();k.globalAlpha=1;}});}
+/* seeded random, so every TV starts a frame's drift alike */
+function rmRng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+/* a TV opened partway through a frame's 20 minutes starts with the drift that would have built so far, in proportion to how many
+   paintings in the current set have snow (none in the spring sets) */
+function rmPreseed(){var sn=0;ART.forEach(function(a){if(a.snow>0)sn++;});sn=ART.length?sn/ART.length:0;if(!sn||!RM.e)return;
+  var rnd=rmRng(RM.pix*7919+13),n=Math.round(RM.e*360*Math.min(1,sn*1.5)),S=RM.S,w=[],tot=0;
+  S.forEach(function(s){var k=0;for(var c=0;c<RM.NC;c++)if(!isNaN(s.y[c]))k++;w.push(k*s.c);tot+=k*s.c;});if(!tot)return;
+  for(var i=0;i<n;i++){var q=rnd()*tot,j=0;while(j<S.length-1&&q>w[j]){q-=w[j];j++;}var s=S[j],cs=[];for(var c=0;c<RM.NC;c++)if(!isNaN(s.y[c]))cs.push(c);
+    if(cs.length)rmAdd(s,cs[(rnd()*cs.length)|0],.22);}}
+function rmFlake(top){var d=Math.pow(.853+.147*Math.random(),1.25);
+  return {d:d,x:Math.random()*1.04-.02,y:top?-.04:Math.random(),p:Math.random()*6.28,r:.0007+.0042*d*d,v:.008+.046*d*d+.006*Math.random(),a:.3+.55*d,s:null,m:0,ch:Math.random()};}
+function rmPick(f){f.s=null;var c=Math.min(RM.NC-1,Math.max(0,(f.x*RM.NC)|0));
+  /* walk the edges from the top down; each one this flake passes over may catch it */
+  var list=RM.S.filter(function(s){return !isNaN(s.y[c])&&s.y[c]>f.y;}).sort(function(a,b){return a.y[c]-b.y[c];}),q=f.ch;
+  for(var i=0;i<list.length;i++){if(q<list[i].c){f.s=list[i];return;}q=(q-list[i].c)/(1-list[i].c);}}
+function rmCount(){return Math.round(190*.147*((fx&&fx.snow)||0));}
+function rmSeed(){var n=rmCount();while(RM.fl.length>n)RM.fl.pop();while(RM.fl.length<n){var f=rmFlake(false);rmPick(f);RM.fl.push(f);}}
+/* the plaque grows and shrinks with its text: keep its edge (and the snow still over it) in step */
+function rmPlaque(){var pl=null;RM.S.forEach(function(s){if(s.kind==="plaque")pl=s;});var pq=document.querySelector(".plaque"),st=document.getElementById("stage");if(!pl||!pq||!st)return;
+  var sr=st.getBoundingClientRect(),pr=pq.getBoundingClientRect(),cw=sr.width/RM.NC,ch=false;
+  for(var c=0;c<RM.NC;c++){var x=(c+.5)*cw,on=pr.width&&x>pr.left-sr.left+2&&x<pr.right-sr.left-2,y=on?(pr.top-sr.top)/sr.height:NaN;
+    if(on!==!isNaN(pl.y[c])){ch=true;pl.y[c]=y;if(!on)pl.p[c]=0;}}
+  if(ch){rmCut();RM.dirty=true;}}
+function rmCheck(){if(!RM.clr)rmPlaque();var st=rmStyle(),px=Math.floor((now()-EPOCH)/R_PER);RM.e=((now()-EPOCH)%R_PER)/R_PER;
+  var fz=String(location.hash||"").match(/frost=([\d.]+)/);if(fz)RM.e=Math.min(1,+fz[1]);   /* #frost=0.9 previews the drift as it looks 90% of the way through */
+  if(st===RM.st&&px===RM.pix)return;var first=!RM.st;RM.st=st;RM.pix=px;
+  /* a new frame (or a new 20 minutes): the old drift fades out with the old frame, then this frame's edges are read */
+  RM.clr=true;RM.cc.style.opacity=0;setTimeout(function(){rmBuild(function(){RM.fl.forEach(function(f){f.m=0;rmPick(f);});rmPreseed();rmSize();rmCoat();RM.cc.style.opacity=1;RM.clr=false;});},first?0:4200);}
+function room(dt,t){var c=RM.cv;if(!c.clientWidth)return;if(rmSize())RM.dirty=true;var W=c.width,H=c.height,x=RM.x;x.clearRect(0,0,W,H);
+  var n=rmCount();if(RM.fl.length!==n)rmSeed();var hw=W/H,pw=W*.84;
+  for(var i=0;i<RM.fl.length;i++){var f=RM.fl[i];
+    if(f.m){f.m+=dt/1.4;if(f.m>=1){RM.fl[i]=f=rmFlake(true);rmPick(f);}}
+    else{f.y+=f.v*dt*hw;var ox=f.x;f.x+=(Math.sin(t*.6+f.p)*.0035*(.4+1.3*f.d)+.002*(.4+f.d))*dt;if(f.x>1.03){f.x=-.03;rmPick(f);}
+      var col=Math.min(RM.NC-1,Math.max(0,(f.x*RM.NC)|0));
+      if(f.s){var y=f.s.y[col];if(isNaN(y)||RM.clr)f.s=null;else if(f.y>=y-f.s.p[col]){f.y=y-f.s.p[col];f.m=.001;rmAdd(f.s,col,.22);}}
+      if(!f.m&&f.y>1.04){RM.fl[i]=f=rmFlake(true);rmPick(f);}}
+    var fr=Math.max(.8,f.r*pw)*2.3*(f.m?1-.4*f.m:1);x.globalAlpha=f.a*(f.m?(1-f.m)*(1-f.m):1);x.drawImage(SP.l,f.x*W-fr,f.y*H-fr,fr*2,fr*2);}
+  x.globalAlpha=1;
+  if(RM.dirty&&t-RM.lastC>1){RM.lastC=t;rmCoat();}}
+rmCheck();setInterval(rmCheck,2000);
+window.addEventListener("resize",function(){RM.st="";});
+if(!still)requestAnimationFrame(frame);
 /* #diag shows how this TV is coping, top left, updated every 2 s: screen refreshes and effect frames per second, drawing time,
    hitches (a gap of more than 70 ms), the browser's graphics, and the music's sync (offset, speed, jumps, re-buffers). */
 var diagBox=null,GPU="";
