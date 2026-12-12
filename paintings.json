@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), hw = Halloween (Oct 1-31); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -1614,6 +1614,136 @@
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Regattas_at_Argenteuil_-_Google_Art_Project.jpg",
    "license": "Public domain",
    "set": "summer"
+  },
+  {
+   "n": 129,
+   "file": "art129.jpg",
+   "title": "Isle of the Dead",
+   "artist": "Arnold Böcklin",
+   "byline": "A. Böcklin, 1880",
+   "year": "1880",
+   "place": "Imaginary island",
+   "museum": "Kunstmuseum Basel",
+   "source": "https://commons.wikimedia.org/wiki/File:Arnold_Böcklin_-_Die_Toteninsel_I_(Basel,_Kunstmuseum).jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 130,
+   "file": "art130.jpg",
+   "title": "The Abbey in the Oakwood",
+   "artist": "Caspar David Friedrich",
+   "byline": "C. D. Friedrich, 1810",
+   "year": "1809-1810",
+   "place": "Germany",
+   "museum": "Alte Nationalgalerie, Berlin",
+   "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 131,
+   "file": "art131.jpg",
+   "title": "The Headless Horseman Pursuing Ichabod Crane",
+   "artist": "John Quidor",
+   "byline": "J. Quidor, 1858",
+   "year": "1858",
+   "place": "Sleepy Hollow, New York",
+   "museum": "Smithsonian American Art Museum, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Quidor_-_The_Headless_Horseman_Pursuing_Ichabod_Crane_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 132,
+   "file": "art132.jpg",
+   "title": "Two Men Contemplating the Moon",
+   "artist": "Caspar David Friedrich",
+   "byline": "C. D. Friedrich, c. 1825",
+   "year": "c. 1825-1830",
+   "place": "Germany",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Friedrich_-_Two_Men_Contemplating_the_Moon.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 133,
+   "file": "art133.jpg",
+   "title": "Reflections on the Thames, Westminster",
+   "artist": "John Atkinson Grimshaw",
+   "byline": "J. A. Grimshaw, 1880",
+   "year": "1880",
+   "place": "Westminster, London",
+   "museum": "Leeds Art Gallery",
+   "source": "https://commons.wikimedia.org/wiki/File:Reflections_on_the_Thames,_Westminster_-_Grimshaw,_John_Atkinson.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 134,
+   "file": "art134.jpg",
+   "title": "A Wet Moon, Putney Road",
+   "artist": "John Atkinson Grimshaw",
+   "byline": "J. A. Grimshaw, 1886",
+   "year": "1886",
+   "place": "Putney, London",
+   "museum": "",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_-_A_Wet_Moon,_Putney_Road_(1886).jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 135,
+   "file": "art135.jpg",
+   "title": "Whitby from Scotch Head, Moonlight on the Esk",
+   "artist": "John Atkinson Grimshaw",
+   "byline": "J. A. Grimshaw, 1879",
+   "year": "1879",
+   "place": "Whitby, Yorkshire",
+   "museum": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Grimshaw_-_Whitby.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 136,
+   "file": "art136.jpg",
+   "title": "Starry Night Over the Rhône",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1888",
+   "year": "1888",
+   "place": "Arles, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 137,
+   "file": "art137.jpg",
+   "title": "The Race Track (Death on a Pale Horse)",
+   "artist": "Albert Pinkham Ryder",
+   "byline": "A. P. Ryder, c. 1900",
+   "year": "c. 1896-1908",
+   "place": "",
+   "museum": "Cleveland Museum of Art",
+   "source": "https://commons.wikimedia.org/wiki/File:Albert_Pinkham_Ryder_-_The_Race_Track_(Death_on_a_Pale_Horse)_c._1896–1908.jpg",
+   "license": "Public domain",
+   "set": "hw"
+  },
+  {
+   "n": 138,
+   "file": "art138.jpg",
+   "title": "The Course of Empire: Desolation",
+   "artist": "Thomas Cole",
+   "byline": "T. Cole, 1836",
+   "year": "1836",
+   "place": "Imaginary landscape",
+   "museum": "New-York Historical Society",
+   "source": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
+   "license": "Public domain",
+   "set": "hw"
   }
  ]
 }
