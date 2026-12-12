@@ -38,17 +38,41 @@ body.idle{cursor:none}
 /* museum gilt frame (Dec 12 2026, v2): frame-v2.jpg laid on with border-image (400 px corners; sides repeat egg-and-dart, acanthus scroll,
    leaf torus, fluting and pearls), plus seven carved ornaments (orn2-*.webp, shadow baked in) at the corners and side centres that reach
    past the frame line into the painting. All are plain pictures drawn once: nothing on them moves or is redrawn. */
-.gilt{position:absolute;inset:0;box-sizing:border-box;border:var(--f) solid transparent;border-image:url(frame-v2.jpg?v=2) 400 round;pointer-events:none}
+.gilt{position:absolute;inset:0;box-sizing:border-box;border:var(--f) solid transparent;pointer-events:none}
 .orn{position:absolute;pointer-events:none;background:no-repeat 0 0/100% 100%;z-index:3}
 .orn.c{width:calc(var(--f)*1.85);height:calc(var(--f)*1.85)}
-.orn.tl{left:0;top:0;background-image:url(orn2-tl.webp?v=3)}
-.orn.tr{right:0;top:0;background-image:url(orn2-tr.webp?v=3)}
-.orn.bl{left:0;bottom:0;background-image:url(orn2-bl.webp?v=3)}
-.orn.br{right:0;bottom:0;background-image:url(orn2-br.webp?v=3)}
-.orn.t{left:50%;top:0;width:calc(var(--f)*3.2);height:calc(var(--f)*1.45);transform:translateX(-50%);background-image:url(orn2-t.webp?v=3)}
+.orn.tl{left:0;top:0}
+.orn.tr{right:0;top:0}
+.orn.bl{left:0;bottom:0}
+.orn.br{right:0;bottom:0}
+.orn.t{left:50%;top:0;width:calc(var(--f)*3.2);height:calc(var(--f)*1.45);transform:translateX(-50%)}
 .orn.l,.orn.r{top:50%;width:calc(var(--f)*1.16);height:calc(var(--f)*2.56);transform:translateY(-50%)}
-.orn.l{left:0;background-image:url(orn2-l.webp?v=3)}
-.orn.r{right:0;background-image:url(orn2-r.webp?v=3)}
+.orn.l{left:0}
+.orn.r{right:0}
+/* frame rotation (Dec 12 2026): the gold frame changes every 20 minutes, on the shared clock so every TV shows the same one.
+   Two layers (.fs); the new one fades in over the old, then the old is hidden and emptied. Static images only, no per-frame work.
+   Pin one with #frame=museum|louis|flor|silver. */
+.fs{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;opacity:0;transition:opacity 5s ease-in-out}
+.fs.show{display:block}
+.fs.on{opacity:1}
+.fs.out{opacity:0;transition:opacity 4s ease-in-out 3s}
+.st-museum .gilt{border-image:url(frame-v2.jpg?v=2) 400 round}
+.st-museum .orn.tl{background-image:url(orn2-tl.webp?v=3)}.st-museum .orn.tr{background-image:url(orn2-tr.webp?v=3)}
+.st-museum .orn.bl{background-image:url(orn2-bl.webp?v=3)}.st-museum .orn.br{background-image:url(orn2-br.webp?v=3)}
+.st-museum .orn.t{background-image:url(orn2-t.webp?v=3)}.st-museum .orn.l{background-image:url(orn2-l.webp?v=3)}.st-museum .orn.r{background-image:url(orn2-r.webp?v=3)}
+.st-louis .gilt{border-image:url(frame-louis.jpg?v=1) 400 round}
+.st-louis .orn.tl{background-image:url(orn-louis-tl.webp?v=1)}.st-louis .orn.tr{background-image:url(orn-louis-tr.webp?v=1)}
+.st-louis .orn.bl{background-image:url(orn-louis-bl.webp?v=1)}.st-louis .orn.br{background-image:url(orn-louis-br.webp?v=1)}
+.st-louis .orn.t{background-image:url(orn-louis-t.webp?v=1)}.st-louis .orn.l{background-image:url(orn-louis-l.webp?v=1)}.st-louis .orn.r{background-image:url(orn-louis-r.webp?v=1)}
+.st-silver .gilt{border-image:url(frame-silver.jpg?v=1) 400 round}
+.st-silver .orn.tl{background-image:url(orn-silver-tl.webp?v=1)}.st-silver .orn.tr{background-image:url(orn-silver-tr.webp?v=1)}
+.st-silver .orn.bl{background-image:url(orn-silver-bl.webp?v=1)}.st-silver .orn.br{background-image:url(orn-silver-br.webp?v=1)}
+.st-silver .orn.t{background-image:url(orn-silver-t.webp?v=1)}.st-silver .orn.l{background-image:url(orn-silver-l.webp?v=1)}.st-silver .orn.r{background-image:url(orn-silver-r.webp?v=1)}
+.st-flor .gilt{border-image:url(frame-flor.jpg?v=1) 400 round}
+.st-flor .orn.c{width:var(--f);height:var(--f)}
+.st-flor .orn.tl{background-image:url(orn-flor-tl.webp?v=1)}.st-flor .orn.tr{background-image:url(orn-flor-tr.webp?v=1)}
+.st-flor .orn.bl{background-image:url(orn-flor-bl.webp?v=1)}.st-flor .orn.br{background-image:url(orn-flor-br.webp?v=1)}
+.st-flor .orn.t,.st-flor .orn.l,.st-flor .orn.r{display:none}
 
 /* brass plaque */
 .plaque{position:absolute;left:50%;bottom:calc(var(--f)*.27);transform:translate(-50%,50%);
@@ -86,7 +110,7 @@ body.idle{cursor:none}
 .panel input:focus-visible,.panel button:focus-visible{outline:calc(var(--u)*.2) solid var(--gold-hi);outline-offset:calc(var(--u)*.12)}
 
 /* YouTube picture mode: the video is the picture, nothing sits in front of it, and the plaque hangs beneath like a gallery label */
-body.video .art,body.video .gilt,body.video .orn{display:none}
+body.video .art,body.video .gilt,body.video .orn,body.video .fs{display:none}
 body.video .stage{background:#0b0906}
 body.winston:not(.video) .ytbox{z-index:6;opacity:1;width:max(calc(var(--u)*17.8),356px);height:max(calc(var(--u)*10),200px)}
 body.video .ytbox{left:calc(var(--u)*4.22);top:0;bottom:auto;width:calc(var(--u)*91.56);height:calc(var(--u)*51.5);border:0;box-shadow:none}
@@ -106,9 +130,16 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="eve" id="eve" aria-hidden="true"></div>
   </div>
-  <div class="gilt" aria-hidden="true"></div>
-  <div class="orn c tl" aria-hidden="true"></div><div class="orn c tr" aria-hidden="true"></div><div class="orn c bl" aria-hidden="true"></div><div class="orn c br" aria-hidden="true"></div>
-  <div class="orn t" aria-hidden="true"></div><div class="orn l" aria-hidden="true"></div><div class="orn r" aria-hidden="true"></div>
+  <div class="fs show on st-museum" id="fsA" aria-hidden="true">
+    <div class="gilt" aria-hidden="true"></div>
+    <div class="orn c tl" aria-hidden="true"></div><div class="orn c tr" aria-hidden="true"></div><div class="orn c bl" aria-hidden="true"></div><div class="orn c br" aria-hidden="true"></div>
+    <div class="orn t" aria-hidden="true"></div><div class="orn l" aria-hidden="true"></div><div class="orn r" aria-hidden="true"></div>
+  </div>
+  <div class="fs" id="fsB" aria-hidden="true">
+    <div class="gilt" aria-hidden="true"></div>
+    <div class="orn c tl" aria-hidden="true"></div><div class="orn c tr" aria-hidden="true"></div><div class="orn c bl" aria-hidden="true"></div><div class="orn c br" aria-hidden="true"></div>
+    <div class="orn t" aria-hidden="true"></div><div class="orn l" aria-hidden="true"></div><div class="orn r" aria-hidden="true"></div>
+  </div>
   <div class="plaque" aria-live="polite"><b id="plaque"><span>NFL</span><span class="dot">·</span><span>Winter in the Country</span></b></div>
   <div class="ytbox" id="ytbox" hidden><div id="yt"></div></div>
   <form class="panel" id="panel" hidden>
@@ -285,6 +316,35 @@ function clockSync(){var tries=[],prev=null,n=0;
     x.onerror=function(){};x.send();}
   ask();}
 clockSync();setInterval(clockSync,30*60000);
+
+/* frame rotation: same style on every TV from the shared clock, a new one every 20 minutes */
+(function(){
+  var STY=["museum","louis","flor","silver"],PERIOD=1200000;
+  var IMG={museum:["frame-v2.jpg?v=2","orn2-tl.webp?v=3","orn2-tr.webp?v=3","orn2-bl.webp?v=3","orn2-br.webp?v=3","orn2-t.webp?v=3","orn2-l.webp?v=3","orn2-r.webp?v=3"]};
+  ["louis","silver"].forEach(function(n){IMG[n]=["frame-"+n+".jpg?v=1"].concat(["tl","tr","bl","br","t","l","r"].map(function(k){return "orn-"+n+"-"+k+".webp?v=1";}));});
+  IMG.flor=["frame-flor.jpg?v=1"].concat(["tl","tr","bl","br"].map(function(k){return "orn-flor-"+k+".webp?v=1";}));
+  var cur=document.getElementById("fsA"),nxt=document.getElementById("fsB"),plq=document.querySelector(".plaque");
+  if(!cur||!nxt||!plq)return;
+  var curSt="museum",busy=false,first=true,hold=null;
+  function want(){var m=String(location.hash||"").match(/frame=(museum|louis|flor|silver)/i);if(m)return m[1].toLowerCase();
+    return STY[((Math.floor((now()-EPOCH)/PERIOD))%STY.length+STY.length)%STY.length];}
+  function preload(n,done){var l=IMG[n],left=l.length,bad=false,fin=false,keep=[];
+    function one(ok){if(fin)return;if(!ok)bad=true;if(--left<=0){fin=true;done(!bad);}}
+    l.forEach(function(u){var im=new Image();im.onload=function(){one(true);};im.onerror=function(){one(false);};im.src=u;keep.push(im);});
+    setTimeout(function(){if(!fin){fin=true;done(false);}},30000);}
+  function tick(){var n=want();if(busy||n===curSt)return;
+    if(first){first=false;cur.className="fs show on st-"+n;curSt=n;return;}   /* page just opened: no fade */
+    busy=true;
+    preload(n,function(ok){
+      if(!ok){busy=false;return;}   /* an image failed: keep the current frame, try again on the next check */
+      var a=cur,b=nxt;
+      b.className="fs show st-"+n;plq.parentNode.insertBefore(b,plq);   /* new layer sits above the old one, under the plaque */
+      void b.offsetWidth;
+      b.classList.add("on");a.classList.add("out");
+      clearTimeout(hold);hold=setTimeout(function(){a.className="fs";cur=b;nxt=a;curSt=n;busy=false;},7600);
+    });}
+  tick();first=false;setInterval(tick,15000);window.addEventListener("hashchange",tick);
+})();
 /* Rest of the 2026 regular season, saved from ESPN's schedule on 7 Dec 2026: [kickoff UTC, away, home, 1 if the time is not set yet] */
 var SCHED=[["2026-12-07T01:20Z","HOU","PIT",0],["2026-12-08T01:15Z","DAL","SEA",0],["2026-12-11T01:15Z","MIN","NE",0],["2026-12-13T18:00Z","ATL","CLE",0],["2026-12-13T18:00Z","CHI","MIA",0],["2026-12-13T18:00Z","DEN","NYJ",0],["2026-12-13T18:00Z","HOU","WSH",0],["2026-12-13T18:00Z","IND","PHI",0],["2026-12-13T18:00Z","KC","CIN",0],["2026-12-13T18:00Z","NO","CAR",0],["2026-12-13T18:00Z","TB","BAL",0],["2026-12-13T18:00Z","TEN","DET",0],["2026-12-13T21:05Z","LAC","LV",0],["2026-12-13T21:25Z","LAR","SF",0],["2026-12-13T21:25Z","NYG","SEA",0],["2026-12-14T01:20Z","BUF","GB",0],["2026-12-15T01:15Z","PIT","JAX",0],["2026-12-18T01:15Z","SF","LAC",0],["2026-12-19T22:00Z","SEA","PHI",0],["2026-12-20T01:20Z","CHI","BUF",0],["2026-12-20T18:00Z","ATL","WSH",0],["2026-12-20T18:00Z","BAL","PIT",0],["2026-12-20T18:00Z","CIN","CAR",0],["2026-12-20T18:00Z","CLE","NYG",0],["2026-12-20T18:00Z","IND","TEN",0],["2026-12-20T18:00Z","JAX","HOU",0],["2026-12-20T18:00Z","MIA","GB",0],["2026-12-20T18:00Z","NO","TB",0],["2026-12-20T21:05Z","NYJ","ARI",0],["2026-12-20T21:25Z","DAL","LAR",0],["2026-12-20T21:25Z","DEN","LV",0],["2026-12-21T01:20Z","DET","MIN",0],["2026-12-22T01:15Z","NE","KC",0],["2026-12-25T01:15Z","HOU","PHI",0],["2026-12-25T18:00Z","GB","CHI",0],["2026-12-25T21:30Z","BUF","DEN",0],["2026-12-26T01:15Z","LAR","SEA",0],["2026-12-27T05:00Z","CAR","PIT",1],["2026-12-27T05:00Z","CIN","IND",1],["2026-12-27T05:00Z","TB","ATL",1],["2026-12-27T05:00Z","WSH","MIN",1],["2026-12-27T18:00Z","ARI","NO",0],["2026-12-27T18:00Z","CLE","BAL",0],["2026-12-27T18:00Z","LAC","MIA",0],["2026-12-27T18:00Z","NE","NYJ",0],["2026-12-27T21:05Z","TEN","LV",0],["2026-12-27T21:25Z","SF","KC",0],["2026-12-28T01:20Z","JAX","DAL",0],["2026-12-29T01:15Z","NYG","DET",0],["2027-01-01T01:15Z","BAL","CIN",0],["2027-01-03T05:00Z","DEN","NE",1],["2027-01-03T05:00Z","KC","LAC",1],["2027-01-03T05:00Z","LAR","TB",1],["2027-01-03T05:00Z","WSH","JAX",1],["2027-01-03T18:00Z","BUF","MIA",0],["2027-01-03T18:00Z","IND","CLE",0],["2027-01-03T18:00Z","MIN","NYJ",0],["2027-01-03T18:00Z","NO","ATL",0],["2027-01-03T18:00Z","NYG","DAL",0],["2027-01-03T18:00Z","PIT","TEN",0],["2027-01-03T18:00Z","SEA","CAR",0],["2027-01-03T21:05Z","LV","ARI",0],["2027-01-03T21:25Z","DET","CHI",0],["2027-01-04T01:20Z","PHI","SF",0],["2027-01-05T01:15Z","HOU","GB",0],["2027-01-10T05:00Z","ATL","CAR",1],["2027-01-10T05:00Z","CHI","MIN",1],["2027-01-10T05:00Z","CLE","CIN",1],["2027-01-10T05:00Z","DAL","WSH",1],["2027-01-10T05:00Z","DET","GB",1],["2027-01-10T05:00Z","JAX","IND",1],["2027-01-10T05:00Z","LAC","DEN",1],["2027-01-10T05:00Z","LV","KC",1],["2027-01-10T05:00Z","MIA","NE",1],["2027-01-10T05:00Z","NYJ","BUF",1],["2027-01-10T05:00Z","PHI","NYG",1],["2027-01-10T05:00Z","PIT","BAL",1],["2027-01-10T05:00Z","SEA","LAR",1],["2027-01-10T05:00Z","SF","ARI",1],["2027-01-10T05:00Z","TB","NO",1],["2027-01-10T05:00Z","TEN","HOU",1]];
 var LIVE_URLS=["https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",   /* live scores; the next two are backups for when the first will not answer */
