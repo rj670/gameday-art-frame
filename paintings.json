@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), fall = early autumn (Sep 1-30), hw = Halloween (Oct 1-31), tg = Thanksgiving (Nov 1 to Thanksgiving Day); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), nye = New Year's Eve party set (Dec 31 6 PM to Jan 1 2 AM Eastern, with 8 of the ny paintings, set in nye.js), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7), summer = summer (Jun 1 to Aug 31, outside Jul 1-7), fall = early autumn (Sep 1-30), hw = Halloween (Oct 1-31), tg = Thanksgiving (Nov 1 to Thanksgiving Day); no set = winter. Empty place/museum/source = not recorded yet. card: the painting info card (paintinfo.js), with title, artist, date, medium and museum as the museum records them, a short about line, era (heading) and 2 or 3 checkable facts about the holiday in that time and place; sources lists where each came from. A painting with no card shows just its title and artist.",
  "paintings": [
   {
    "n": 1,
@@ -5325,6 +5325,216 @@
      "https://artsandculture.google.com/asset/gleaners/GgHsT2RumWxbtw",
      "https://www.napoleon.org/en/essential_napoleon/key_painting/files/476631.asp",
      "https://www.connexionfrance.com/article/Mag/French-Facts/Why-does-la-rentree-take-place-in-September-in-France"
+    ]
+   }
+  },
+  {
+   "n": 1001,
+   "file": "art1001.jpg",
+   "title": "Masked Ball at the Opera",
+   "artist": "Édouard Manet",
+   "byline": "É. Manet, 1873",
+   "year": "1873",
+   "place": "Paris, France",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Edouard_Manet,_Masked_Ball_at_the_Opera,_1873,_NGA_61246.jpg",
+   "license": "CC0 (National Gallery of Art open access)",
+   "set": "nye",
+   "card": {
+    "title": "Masked Ball at the Opera",
+    "artist": "Édouard Manet (1832-1883)",
+    "date": "1873",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Paris, France",
+    "about": "Men in black evening dress mingle with masked women at the yearly masked ball of the Paris Opéra. Manet sketched it on the spot, then spent months painting it in his studio, posing his friends and himself, probably the bearded blond man at right.",
+    "era": "New Year's in Paris, 1870s",
+    "facts": [
+     "An 1858 English guide called New Year's Day \"the Christmas Day of France.\" Crowds packed the boulevards from the Madeleine to the Château d'Eau, and the city allowed street stalls for about a week on each side of the holiday.",
+     "During the Prussian siege, a Paris menu for Christmas Day 1870 offered elephant consommé. The zoo elephants Castor and Pollux were sold to a butcher for 27,000 francs, and their trunks went for 40 to 45 francs a pound.",
+     "The opera house in this painting, the Salle Le Peletier, had opened in 1821. A huge fire destroyed it on 28 October 1873, only months after Manet sketched the ball there."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/61246-masked-ball-opera",
+     "https://en.wikipedia.org/wiki/Masked_Ball_at_the_Opera_House",
+     "https://excerptsandextracts.blogspot.com/2011/12/new-years-day-in-paris-in-1858.html",
+     "https://en.wikipedia.org/wiki/Castor_and_Pollux_(elephants)",
+     "https://www.operadeparis.fr/apropos/histoire/salle-le-peletier"
+    ]
+   }
+  },
+  {
+   "n": 1002,
+   "file": "art1002.jpg",
+   "title": "Une soirée au Pré-Catelan (An Evening at the Pré-Catelan)",
+   "artist": "Henri Gervex",
+   "byline": "H. Gervex, 1909",
+   "year": "1909",
+   "place": "Paris, France",
+   "museum": "Musée Carnavalet, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Une_soirée_au_Pré_Catelan_-_Henri_Gervex.jpg",
+   "license": "Public domain",
+   "set": "nye",
+   "card": {
+    "title": "Une soirée au Pré-Catelan (An Evening at the Pré-Catelan)",
+    "artist": "Henri Gervex (1852-1929)",
+    "date": "1909",
+    "medium": "Oil on canvas",
+    "museum": "Musée Carnavalet, Paris",
+    "place": "Paris, France",
+    "about": "Paris society dines at the Pré-Catelan, a fashionable restaurant in the Bois de Boulogne, among them the celebrated beauty Liane de Pougy and the aviator Alberto Santos-Dumont. The restaurant's owner, Léopold Mourrier, commissioned the picture, and it was shown at the 1909 Salon.",
+    "era": "New Year's Eve in Belle Époque Paris, 1900s",
+    "facts": [
+     "The Pré-Catelan restaurant in the Bois de Boulogne opened in 1905. Fashionable Paris held that you had to be seen there or at its rival, the Pavillon d'Armenonville.",
+     "Parisians of the day welcomed the year with the réveillon de la Saint-Sylvestre, a late supper named for Pope Sylvester I (314-335), whose feast is December 31. It often mattered more than Christmas.",
+     "Santos-Dumont, seated at left, had made history in Paris on 12 November 1906, flying his 14bis airplane 220 metres in 21.5 seconds. It was the first officially observed flight in Europe longer than 25 metres."
+    ],
+    "sources": [
+     "https://fhcm.paris/en/node/896",
+     "https://www.petitpalais.paris.fr/sites/default/files/content/press-kits/dp_paris_1900_fr.pdf",
+     "https://victorianparis.wordpress.com/2025/12/01/christmas-in-belle-epoque-paris-when-reveillon-trumped-roast-turkey/",
+     "https://www.connexionfrance.com/news/why-is-new-years-eve-known-as-reveillon-de-la-saint-sylvestre-in-france/433448",
+     "https://fai.org/news/12-november-1906-first-flight-santos-dumont"
+    ]
+   }
+  },
+  {
+   "n": 1003,
+   "file": "art1003.jpg",
+   "title": "Une soirée (An Evening Party)",
+   "artist": "Jean Béraud",
+   "byline": "J. Béraud, 1878",
+   "year": "1878",
+   "place": "Paris, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Une_soirée_(Jean_Béraud)_(Musée_d'Orsay)-WUS-07543.jpg",
+   "license": "Public domain (CC0 photo)",
+   "set": "nye",
+   "card": {
+    "title": "Une soirée (An Evening Party)",
+    "artist": "Jean Béraud (1849-1935)",
+    "date": "1878",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Paris, France",
+    "about": "Men in tailcoats and women in pale silk gowns fill a mirrored Paris drawing room hung with red curtains and chandeliers. Béraud, a pupil of Léon Bonnat who first showed at the Salon in 1872, became famous for painting the life of Paris, above all its nightlife.",
+    "era": "New Year's gifts in Paris, 1870s",
+    "facts": [
+     "In December 1875 a Paris society column called New Year's gifts a poll tax every inferior levied on his superior. Bachelors owed a box of bonbons to every lady who had invited them that year.",
+     "The same column told of a young Rothschild who cried that his grandmother had given him only an ugly old picture, and threw the torn pieces on the floor. The pieces were a 1,000 franc bank note.",
+     "The new Paris opera house, the Palais Garnier, opened on 5 January 1875 before about 2,500 guests. Its architect, Charles Garnier, was not invited and had to pay for his own seat."
+    ],
+    "sources": [
+     "https://www.pubhist.com/w32648",
+     "https://www.meisterdrucke.us/fine-art-prints/Jean-Beraud/1070650/An-Evening.html",
+     "https://en.wikipedia.org/wiki/Jean_B%C3%A9raud",
+     "https://dynamic-rsnz.natlib.govt.nz/newspapers/ESD18760226.2.27.5",
+     "https://www.herodote.net/histoire/evenement.php?jour=18750105"
+    ]
+   }
+  },
+  {
+   "n": 1004,
+   "file": "art1004.jpg",
+   "title": "The Wedding Dance",
+   "artist": "Pieter Bruegel the Elder",
+   "byline": "P. Bruegel the Elder, 1566",
+   "year": "1566",
+   "place": "Flanders, Low Countries",
+   "museum": "Detroit Institute of Arts",
+   "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Wedding_Dance_in_the_Open_Air_-_WGA03505.jpg",
+   "license": "Public domain",
+   "set": "nye",
+   "card": {
+    "title": "The Wedding Dance",
+    "artist": "Pieter Bruegel the Elder (1525-1569)",
+    "date": "1566",
+    "medium": "Oil on wood panel",
+    "museum": "Detroit Institute of Arts",
+    "place": "Flanders, Low Countries",
+    "about": "Dozens of villagers dance, flirt and drink at an outdoor wedding feast in the Flemish countryside. Infrared scans show Bruegel changed the bride's crown to a simple headband, and many areas that now look brown or grey were first painted a blue that has faded.",
+    "era": "Feasts and the New Year in Flanders, 1560s",
+    "facts": [
+     "In Bruegel's Flanders the new year did not begin on January 1. It started on Holy Saturday, the day before Easter, until an edict of King Philip II dated 16 June 1575 moved it to January 1.",
+     "When Brabant adopted the Gregorian calendar, 14 December 1582 was followed directly by 25 December. People went to bed ten days before Christmas and woke up on Christmas Day.",
+     "Village church festivals called kermises mixed piety and play. Bruegel's 1559 drawing of the kermis at Hoboken shows drinking, dancing, an archery contest, a play by a poetry society and a procession carrying a saint's statue."
+    ],
+    "sources": [
+     "https://dia.org/collection/wedding-dance-35573",
+     "https://www.theartnewspaper.com/2019/12/10/science-illuminates-art-in-detroits-celebration-of-bruegels-the-wedding-dance",
+     "https://dbnl.org/tekst/_bie001198501_01/_bie001198501_01_0114.php",
+     "https://dwc.knaw.nl/en/?p=293",
+     "https://frick.org/exhibitions/courtauld/pieter_bruegel_elder_kermesse_hoboken"
+    ]
+   }
+  },
+  {
+   "n": 1005,
+   "file": "art1005.jpg",
+   "title": "Too Early",
+   "artist": "James Tissot",
+   "byline": "J. Tissot, 1873",
+   "year": "1873",
+   "place": "London, England",
+   "museum": "Guildhall Art Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_Too_Early_-_1873.jpg",
+   "license": "Public domain",
+   "set": "nye",
+   "card": {
+    "title": "Too Early",
+    "artist": "James Tissot (1836-1902)",
+    "date": "1873",
+    "medium": "Oil on canvas",
+    "museum": "Guildhall Art Gallery, London",
+    "place": "London, England",
+    "about": "A father and his three daughters wait in an empty London ballroom, far too early, while the hostess instructs the orchestra and maids peek around a corner. Tissot, newly settled in London after the Franco-Prussian War, showed it at the 1873 Royal Academy exhibition.",
+    "era": "New Year's in Victorian London, 1870s",
+    "facts": [
+     "Many Victorians saw in the year at a Watch Night service that ran until midnight. John Wesley had revived these long services in the 1740s to keep coal miners out of the pubs.",
+     "In 1878 St Paul's Cathedral got twelve new bells weighing nearly 14 tons, largely paid for by City livery companies. London's first recorded New Year's Eve crowd gathered there that year to hear them.",
+     "Victorians sent New Year's cards as well as Christmas cards, and the designs could be strange. Popular pictures included mischievous monkeys, drunken frogs and even dead birds."
+    ],
+    "sources": [
+     "https://en.wikipedia.org/wiki/Too_Early",
+     "https://en.wikipedia.org/wiki/James_Tissot",
+     "https://www.mentalfloss.com/holidays/victorian-new-years-traditions",
+     "https://history.cccbr.org.uk/pdf/Chapter_9_St_Pauls_Cathedral.pdf",
+     "https://theculturetrip.com/europe/united-kingdom/articles/how-great-britain-has-celebrated-new-years-eve-over-time"
+    ]
+   }
+  },
+  {
+   "n": 1006,
+   "file": "art1006.jpg",
+   "title": "The Annual Girandola at the Castel Sant'Angelo, Rome",
+   "artist": "Joseph Wright of Derby",
+   "byline": "J. Wright of Derby, 1775-76",
+   "year": "1775-76",
+   "place": "Rome, Italy",
+   "museum": "Walker Art Gallery, Liverpool",
+   "source": "https://commons.wikimedia.org/wiki/File:Joseph_Wright_(of_Derby)_-_The_Annual_Girandola_at_the_Castel_Sant’Angelo,_Rome_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "nye",
+   "card": {
+    "title": "The Annual Girandola at the Castel Sant'Angelo, Rome",
+    "artist": "Joseph Wright of Derby (1734-1797)",
+    "date": "1775-76",
+    "medium": "Oil on canvas",
+    "museum": "Walker Art Gallery, Liverpool",
+    "place": "Rome, Italy",
+    "about": "Rockets burst over an imaginary Rome that gathers the Castel Sant'Angelo, St Peter's, the Pantheon and Trajan's Column into one view. Wright, in Rome in 1774-75, paired it with an eruption of Vesuvius: \"the greatest effect of Nature, the other of Art.\"",
+    "era": "Fireworks in Rome, 1770s",
+    "facts": [
+     "Rome's popes staged the Girandola at the Castel Sant'Angelo every Easter, on the eve of the Feast of Saints Peter and Paul on June 28, and whenever a new pope was elected.",
+     "The architect Robert Adam watched the 1755 Girandola and described thousands of rockets sent up one at a time. Each gave a crack and released about a dozen burning balls that drifted down until they died out.",
+     "The French writer Jérôme de Lalande, touring Italy in 1765-66, called the show the \"Maraviglia del tempo,\" the Wonder of Time. It took its name from the spinning wheel, or girandola, that fired the rockets."
+    ],
+    "sources": [
+     "https://artuk.org/discover/artworks/the-annual-girandola-at-the-castel-santangelo-rome-98979/search/actor:wright-of-derby-joseph-17341797/page/7/view_as/grid",
+     "https://artsandculture.google.com/asset/the-annual-girandola-at-the-castel-sant%E2%80%99angelo-rome-joseph-wright-of-derby/XQGaIosfH76Fsg",
+     "https://www.metmuseum.org/art/collection/search/335996",
+     "https://twonerdyhistorygirls.blogspot.com/2015/02/fireworks-on-grand-tour-1770s.html",
+     "https://direzionemuseiroma.cultura.gov.it/wp-content/uploads/2024/12/la-girandola.pdf"
     ]
    }
   }

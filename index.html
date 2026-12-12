@@ -391,6 +391,7 @@ var ROTATE_MIN=3;                  // minutes each painting stays up
    A skip with the arrows plays on that TV only; it rejoins the others at the next painting change or song end. */
 var EPOCH=Date.UTC(2026,11,1),clockFix=0;
 function now(){return Date.now()+clockFix;}
+function fsNow(){return now();}   /* the frame rotation and frame snow read this; nye.js holds the frame over midnight */
 /* set this TV's clock from the web server's clock to about a tenth of a second, so both TVs count the same time:
    the server's Date header only shows whole seconds, so ask a few times a second and catch the moment the second ticks over */
 function clockSync(){var tries=[],prev=null,n=0;
@@ -413,7 +414,7 @@ clockSync();setInterval(clockSync,30*60000);
   if(!cur||!nxt||!plq)return;
   var curSt="museum",busy=false,first=true,hold=null;
   function want(){var m=String(location.hash||"").match(/frame=(museum|louis|flor|silver)/i);if(m)return m[1].toLowerCase();
-    return STY[((Math.floor((now()-EPOCH)/PERIOD))%STY.length+STY.length)%STY.length];}
+    return STY[((Math.floor((fsNow()-EPOCH)/PERIOD))%STY.length+STY.length)%STY.length];}
   function preload(n,done){var l=IMG[n],left=l.length,bad=false,fin=false,keep=[];
     function one(ok){if(fin)return;if(!ok)bad=true;if(--left<=0){fin=true;done(!bad);}}
     l.forEach(function(u){var im=new Image();im.onload=function(){one(true);};im.onerror=function(){one(false);};im.src=u;keep.push(im);});
@@ -731,7 +732,7 @@ function rmPlaque(){var pl=null;RM.S.forEach(function(s){if(s.kind==="plaque")pl
   for(var c=0;c<RM.NC;c++){var x=(c+.5)*cw,on=pr.width&&x>pr.left-sr.left+2&&x<pr.right-sr.left-2,y=on?(pr.top-sr.top)/sr.height:NaN;
     if(on!==!isNaN(pl.y[c])){ch=true;pl.y[c]=y;if(!on)pl.p[c]=0;}}
   if(ch){rmCut();RM.dirty=true;}}
-function rmCheck(){if(!RM.clr)rmPlaque();var st=rmStyle(),px=Math.floor((now()-EPOCH)/R_PER);RM.e=((now()-EPOCH)%R_PER)/R_PER;
+function rmCheck(){if(!RM.clr)rmPlaque();var st=rmStyle(),px=Math.floor((fsNow()-EPOCH)/R_PER);RM.e=((fsNow()-EPOCH)%R_PER)/R_PER;
   var fz=String(location.hash||"").match(/frost=([\d.]+)/);if(fz)RM.e=Math.min(1,+fz[1]);   /* #frost=0.9 previews the drift as it looks 90% of the way through */
   if(st===RM.st&&px===RM.pix)return;var first=!RM.st;RM.st=st;RM.pix=px;
   /* a new frame (or a new 20 minutes): the old drift fades out with the old frame, then this frame's edges are read */
@@ -1202,12 +1203,14 @@ say.t=setTimeout(function(){if(!started)hint.classList.add("gone");},20000);
 var idle;function wake(){document.body.classList.remove("idle");clearTimeout(idle);idle=setTimeout(function(){document.body.classList.add("idle");},4000);}
 document.addEventListener("mousemove",wake);wake();
 try{stage.focus({preventScroll:true});}catch(e){}
+window.gafScope=function(c){return eval(c);};   /* lets nye.js (New Year's Eve) work with the names in here */
 })();
 </script>
 <script src="board.js"></script>
 <script src="ticker.js?v=2"></script>
 <script src="fireworks.js"></script>
 <script src="paintinfo.js?v=3"></script>
+<script src="nye.js?v=1"></script>
 <script src="popfacts.js?v=1"></script>
 </body>
 </html>
