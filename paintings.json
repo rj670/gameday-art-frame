@@ -3376,32 +3376,33 @@
   {
    "n": 101,
    "file": "art101.jpg",
-   "title": "Almond Blossom",
-   "artist": "Vincent van Gogh",
-   "byline": "V. van Gogh, 1890",
-   "year": "1890",
-   "place": "Saint-Rémy-de-Provence, France",
-   "museum": "Van Gogh Museum, Amsterdam",
-   "source": "https://commons.wikimedia.org/wiki/File:Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg",
-   "license": "Public domain",
+   "title": "Apple Blossoms",
+   "artist": "Charles-François Daubigny",
+   "byline": "C.-F. Daubigny, 1873",
+   "year": "1873",
+   "place": "France",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Blossoms_MET_DT2145.jpg",
+   "license": "CC0 (The Met Open Access)",
    "set": "spring",
    "card": {
-    "title": "Almond Blossom",
-    "artist": "Vincent van Gogh (1853-1890)",
-    "date": "1890",
-    "medium": "Oil paint",
-    "museum": "Van Gogh Museum, Amsterdam",
-    "place": "Saint-Rémy-de-Provence, France",
-    "about": "Van Gogh painted these blossoming branches for his brother Theo and sister-in-law Jo after the birth of their son Vincent Willem, who later founded the Van Gogh Museum.",
-    "era": "Spring in Provence, 1890",
+    "title": "Apple Blossoms",
+    "artist": "Charles-François Daubigny (1817-1878)",
+    "date": "1873",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "France",
+    "about": "Daubigny painted flowering orchards from about 1857 and came back to them nearly every spring. By 1873 he had taken up the brighter colors of younger painters like Monet, seen in the green leaves and blue sky.",
+    "era": "Orchards in bloom, France, 1873",
     "facts": [
-     "Almond trees are the first fruit trees to flower, signalling spring in Provence. Van Gogh saw the first blossoms from his bedroom window in the foothills of Les Alpilles.",
-     "On 21 May 1854, seven Provençal poets, Mistral and Roumanille among them, founded the Félibrige, a society of Provençal writers, at the château de Fontségugne near Avignon."
+     "The Van Gogh Museum calls Daubigny the first painter to take up orchards in blossom as a subject, and says he painted them almost every spring.",
+     "That same spring of 1873, Monet painted two views of fruit trees in bloom. One of them now hangs at the Met too.",
+     "In 1857 Daubigny fitted out a boat, the Botin, as a floating studio and painted from it along the Seine and the Oise. Monet later built a studio boat of his own."
     ],
     "sources": [
-     "https://www.vangoghmuseum.nl/en/collection/s0176V1962",
-     "https://www.theartnewspaper.com/2023/03/03/van-gogh-painted-his-lyrical-almond-blossom-to-herald-the-coming-of-spring",
-     "https://www.larousse.fr/encyclopedie/divers/félibrige/51537"
+     "https://www.metmuseum.org/art/collection/search/436085",
+     "https://www.vangoghmuseum.nl/en/stories/in-daubignys-footsteps",
+     "https://en.wikipedia.org/wiki/Charles-Fran%C3%A7ois_Daubigny"
     ]
    }
   },
@@ -4037,33 +4038,34 @@
   {
    "n": 121,
    "file": "art121.jpg",
-   "title": "Luncheon of the Boating Party",
-   "artist": "Pierre-Auguste Renoir",
-   "byline": "P.-A. Renoir, 1881",
-   "year": "1880-1881",
-   "place": "Chatou, on the Seine near Paris",
-   "museum": "The Phillips Collection, Washington",
-   "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+   "title": "The Return from Fishing: Hauling the Boat",
+   "artist": "Joaquín Sorolla",
+   "byline": "J. Sorolla, 1894",
+   "year": "1894",
+   "place": "El Cabañal beach, Valencia, Spain",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
    "license": "Public domain",
    "set": "summer",
    "card": {
-    "title": "Luncheon of the Boating Party",
-    "artist": "Pierre-Auguste Renoir (1841-1919)",
-    "date": "Between 1880 and 1881",
+    "title": "The Return from Fishing: Hauling the Boat",
+    "artist": "Joaquín Sorolla (1863-1923)",
+    "date": "1894",
     "medium": "Oil on canvas",
-    "museum": "The Phillips Collection, Washington, DC",
-    "place": "Maison Fournaise, Chatou, on the Seine near Paris",
-    "about": "Renoir's friends, among them Aline Charigot and the painter Gustave Caillebotte, share a long lunch by the river. Duncan Phillips bought it in 1923 and called it one of the world's greatest paintings.",
-    "era": "Boating on the Seine, 1880",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "El Cabañal beach, Valencia, Spain",
+    "about": "Two oxen haul a fishing boat up the beach at El Cabañal as the boats come in. Sorolla showed it at the Paris Salon of 1895, and the French state bought it for 6,000 francs.",
+    "era": "Summer on the Valencia shore, 1890s",
     "facts": [
-     "Deputy Benjamin Raspail proposed July 14 as France's national holiday in May 1880. The law of 6 July 1880 made it a public holiday, like the old religious feast days.",
-     "The first official Bastille Day, 14 July 1880, centred on a military parade at Longchamp racecourse, with banquets, dances and fireworks that evening.",
-     "The Fournaise family settled on the island at Chatou in 1857, as boating boomed near Paris. Monsieur Fournaise built boats there while his wife ran the restaurant."
+     "Sorolla started it in the summer of 1894 back home in Valencia, where fishermen still used teams of oxen to drag their boats up the sand.",
+     "Valencia's July Fair began in 1871. It grew from a trade fair into a summer festival with rides, flower fights, contests and fireworks.",
+     "The Battle of Flowers was first held in 1891, after the Baron of Cortes de Pallás saw a flower parade in Nice. Crowds threw carnations, and the battle still closes the July Fair each year."
     ],
     "sources": [
-     "https://www.phillipscollection.org/collection/luncheon-boating-party",
-     "https://www.elysee.fr/en/french-presidency/bastille-day-14-july",
-     "https://www.iledefrance.fr/toutes-les-actualites/le-hameau-fournaise-chatou-labellise-patrimoine-dinteret-regional"
+     "https://en.wikipedia.org/wiki/The_Return_from_Fishing:_Hauling_the_Boat",
+     "https://eclecticlight.co/2025/03/08/strolling-the-valencian-shore-with-sorollas-paintings-1-fishermen/",
+     "https://mhv.valencia.es/en/node/458",
+     "https://www.eldebate.com/espana/comunidad-valenciana/20250726/origen-batalla-flores-valencia-134-anos-lanzando-claveles-paseo-alameda_320265.html"
     ]
    }
   },
