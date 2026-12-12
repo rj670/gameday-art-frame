@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -964,6 +964,123 @@
    "museum": "Private collection",
    "source": "https://uploads2.wikiart.org/images/andrew-wyeth/snow-hill.jpg",
    "license": "In copyright; personal display only (image from WikiArt)"
+  },
+  {
+   "n": 79,
+   "file": "art79.jpg",
+   "title": "Donnybrook Fair",
+   "artist": "Erskine Nicol",
+   "byline": "E. Nicol, 1859",
+   "year": "1859",
+   "place": "Donnybrook, Dublin, Ireland",
+   "museum": "National Gallery of Ireland, Dublin",
+   "source": "https://commons.wikimedia.org/wiki/File:Erskine_nicol,_fiera_di_donnybrook,_1859,_02.jpg",
+   "license": "Public domain (photo on Wikimedia Commons)",
+   "set": "sp"
+  },
+  {
+   "n": 80,
+   "file": "art80.jpg",
+   "title": "In a Dublin Park, Light and Shade",
+   "artist": "Walter Osborne",
+   "byline": "W. Osborne, 1895",
+   "year": "1895",
+   "place": "Dublin, Ireland",
+   "museum": "National Gallery of Ireland, Dublin",
+   "source": "https://commons.wikimedia.org/wiki/File:Walter_Osborne_In_a_Dublin_Park,_Light_and_Shade.jpg",
+   "license": "Public domain",
+   "set": "sp"
+  },
+  {
+   "n": 81,
+   "file": "art81.jpg",
+   "title": "The Lower Lake, Killarney",
+   "artist": "Jonathan Fisher",
+   "byline": "J. Fisher, c. 1780-89",
+   "year": "c. 1780-1789",
+   "place": "Killarney, County Kerry, Ireland",
+   "museum": "National Gallery of Ireland, Dublin",
+   "source": "https://commons.wikimedia.org/wiki/File:Jonathan_fisher,_veduta_del_lower_lake,_killarney,_1780-89_ca.jpg",
+   "license": "Public domain (photo on Wikimedia Commons)",
+   "set": "sp"
+  },
+  {
+   "n": 82,
+   "file": "art82.jpg",
+   "title": "Knock Ninney and Lough Erne from Bellisle",
+   "artist": "Thomas Roberts",
+   "byline": "T. Roberts, 1771",
+   "year": "1771",
+   "place": "County Fermanagh, Ireland",
+   "museum": "Yale Center for British Art, New Haven",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Roberts_-_Knock_Ninney_and_Lough_Erne_from_Bellisle,_County_Fermanagh,_Ireland_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "sp"
+  },
+  {
+   "n": 83,
+   "file": "art83.jpg",
+   "title": "Military Manoeuvres",
+   "artist": "Richard Thomas Moynan",
+   "byline": "R. T. Moynan, 1891",
+   "year": "1891",
+   "place": "Ireland",
+   "museum": "National Gallery of Ireland, Dublin",
+   "source": "https://commons.wikimedia.org/wiki/File:Richard_thomas_moynan,_manovre_militari,_1891,_01.jpg",
+   "license": "Public domain (photo on Wikimedia Commons)",
+   "set": "sp"
+  },
+  {
+   "n": 84,
+   "file": "art84.jpg",
+   "title": "News of the Land League",
+   "artist": "Howard Helmick",
+   "byline": "H. Helmick, 1881",
+   "year": "1881",
+   "place": "Ireland",
+   "museum": "National Gallery of Ireland, Dublin",
+   "source": "https://commons.wikimedia.org/wiki/File:Howard_helmick,_notizie_della_land_league,_1881.jpg",
+   "license": "Public domain (photo on Wikimedia Commons)",
+   "set": "sp"
+  },
+  {
+   "n": 85,
+   "file": "art85.jpg",
+   "title": "Mount Kennedy, County Wicklow",
+   "artist": "William Ashford",
+   "byline": "W. Ashford, 1785",
+   "year": "1785",
+   "place": "County Wicklow, Ireland",
+   "museum": "Yale Center for British Art, New Haven",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Ashford_-_Mount_Kennedy,_County_Wicklow,_Ireland_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "sp"
+  },
+  {
+   "n": 86,
+   "file": "art86.jpg",
+   "title": "The Dublin Streets: a Vendor of Books",
+   "artist": "Walter Osborne",
+   "byline": "W. Osborne, 1889",
+   "year": "1889",
+   "place": "Dublin, Ireland",
+   "museum": "National Gallery of Ireland, Dublin",
+   "source": "https://uploads2.wikiart.org/00316/images/walter-osborne/walter-frederick-osborne-the-dublin-streets-a-vendor-of-books-1889-ngi-cr.jpg",
+   "license": "Public domain (image from WikiArt)",
+   "set": "sp"
+  },
+  {
+   "n": 87,
+   "file": "art87.jpg",
+   "title": "Galway Market Scene",
+   "artist": "Walter Osborne",
+   "byline": "W. Osborne",
+   "year": "",
+   "place": "Galway, Ireland",
+   "museum": "",
+   "source": "https://uploads8.wikiart.org/00316/images/walter-osborne/walter-osborne-galway-market-scene.jpg",
+   "license": "Public domain (image from WikiArt)",
+   "set": "sp"
   }
  ]
 }

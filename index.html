@@ -220,6 +220,16 @@ var ART=[
  {n:76,title:"The Love Lesson",by:"A. Watteau, c. 1716",set:"val"},
  {n:77,title:"Bowl of Roses on a Marble Table",by:"H. Fantin-Latour, 1885",set:"val"},
  {n:78,title:"Snow Hill",by:"A. Wyeth, 1989",snow:.4}
+ /* St. Patrick's set (Mar 1-17), added Dec 12 2026: Irish scenes and painters; smoke on the chimneys they show (daylight scenes, so no lit windows) */
+ ,{n:79,title:"Donnybrook Fair",by:"E. Nicol, 1859",set:"sp",smoke:[[36.6,14.5]]}
+ ,{n:80,title:"In a Dublin Park, Light and Shade",by:"W. Osborne, 1895",set:"sp"}
+ ,{n:81,title:"The Lower Lake, Killarney",by:"J. Fisher, c. 1780-89",set:"sp"}
+ ,{n:82,title:"Knock Ninney and Lough Erne from Bellisle",by:"T. Roberts, 1771",set:"sp"}
+ ,{n:83,title:"Military Manoeuvres",by:"R. T. Moynan, 1891",set:"sp",smoke:[[41,10],[31.5,16.5],[57.4,17]]}
+ ,{n:84,title:"News of the Land League",by:"H. Helmick, 1881",set:"sp"}
+ ,{n:85,title:"Mount Kennedy, County Wicklow",by:"W. Ashford, 1785",set:"sp",smoke:[[42,55],[45.4,56.2]]}
+ ,{n:86,title:"The Dublin Streets: a Vendor of Books",by:"W. Osborne, 1889",set:"sp",smoke:[[37,28,"g"],[47.6,28.5,"g"]]}
+ ,{n:87,title:"Galway Market Scene",by:"W. Osborne",set:"sp",smoke:[[37,3.5],[46.8,3],[64,18.8],[73.4,16.4]]}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
@@ -450,11 +460,12 @@ function thanksgiving(y){var w=new Date(y,10,1).getDay();return 1+(4-w+7)%7+21;}
 function seasonOf(d){var m=d.getMonth()+1,day=d.getDate();
   if(m===1&&day<=7)return "ny";
   if(m===2&&day<=14)return "val";
+  if(m===3&&day<=17)return "sp";
   if(m===12||(m===11&&day>thanksgiving(d.getFullYear())))return "xmas";
   return "winter";}
 function setList(k){var l=ALL.filter(function(a){var s=a.set||"winter";return k==="xmas"?(s==="winter"||s==="xmas"):s===k;});
   return l.length?l:ALL.filter(function(a){return !a.set;});}
-var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|winter)/i)||[])[1];
+var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|sp|winter)/i)||[])[1];
 var SEASON=SET_FORCED?SET_FORCED.toLowerCase():seasonOf(new Date(now()));
 ART=setList(SEASON);
 function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEASON){SEASON=s;ART=setList(s);artIx=-1;}}
