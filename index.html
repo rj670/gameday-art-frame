@@ -124,8 +124,8 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
    strength 1 by default (use about .5 for faint tooled halos). Any painting with halos gets the glow, so add halo:[...] to a new religious painting. */
 var ART=[
  {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",loop:{vt:0.040865,vs:1.08616,m:[[48.3,96,5.5,7]]},snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[9.7,53.9,1,3.8],[20.1,53.4,1,4]],figures:[{x:46.2,y:84.5,type:"dog"}]},
- {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",snow:.5},
- {n:19,title:"Home to Thanksgiving",by:"Currier & Ives after Durrie, 1867",snow:.7,smoke:[[94,17,"g"]],glow:[[95.1,63.3,4.7,12.5]]},
+ {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",loop:{vt:0.044444,vs:1.09756,m:[[50.5,79,6.5,19]]},snow:.5},
+ {n:19,title:"Home to Thanksgiving",by:"Currier & Ives after Durrie, 1867",loop:{vt:0.044444,vs:1.09756,m:[[64.5,78,7.5,16]]},snow:.7,smoke:[[94,17,"g"]],glow:[[95.1,63.3,4.7,12.5]]},
  {n:7,title:"First Snow at Veneux-Nadon",by:"A. Sisley, 1878",snow:1,smoke:[[50.5,23,"g"]]},
  {n:15,title:"The Farmer's Home, Winter",by:"Currier & Ives after Durrie, 1863",loop:{vt:0.040865,vs:1.08616,m:[[46.3,70.8,9,12]]},snow:.8,smoke:[[48.5,41],[64.5,25]],glow:[[61.4,43.9,1.6,6.1],[68.6,43.5,1.3,6.5]],figures:[{x:42,y:65,type:"cow"},{x:78,y:58,type:"horse"}]},
  {n:14,title:"Skating on the Frozen Amstel",by:"A. van Breen, 1611",loop:{vt:0.040865,vs:1.08616,m:[[93.2,33,8,24]]},snow:.5,smoke:[[32.5,30,"d"]]},
@@ -405,7 +405,7 @@ function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEA
 var ROT_MS=ROTATE_MIN*60000;
 function artAt(ms){return Math.floor((ms-EPOCH)/ROT_MS)%ART.length;}
 artIx=artAt(now());
-/* Moving paintings (Dec 12 2026): paintings 1, 14, 15, 16 and 18 have a 6-second Grok loop (loopN.mp4) of one figure, laid exactly
+/* Moving paintings (Dec 12 2026): paintings 1, 5, 14, 15, 16, 18 and 19 have a 6-second Grok loop (loopN.mp4) of one figure, laid exactly
    over the still once the still is up, muted and repeating; it fades in only once it is actually playing, so a TV that cannot play it
    just keeps the still. Only one loop element exists at a time, and it is removed when the painting changes.
    The clip has black bars top and bottom: vt is the bar's share of the clip height, vs the clip height over the painting height. */
