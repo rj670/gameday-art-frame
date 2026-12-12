@@ -1,17 +1,17 @@
 {
-"about": "Pop-up facts for the Gameday Art Frame (popfacts.js). spots[n] belongs to artN.jpg: x and y in percent of the picture (same units as the ART list in index.html), t is the bubble text, src is where the fact was checked (not shown on screen).",
+"about": "Pop-up facts for the Gameday Art Frame (popfacts.js). spots[n] belongs to artN.jpg: x and y in percent of the picture (same units as the ART list in index.html), t is the bubble text, src is where the fact was checked (not shown on screen). Dec 12 2026: texts rewritten in a lighter, playful voice (Rj: 'more whimisical'); every fact kept as checked.",
 "spots": {
 "1": [
 {
 "x": 90.0,
 "y": 60.5,
-"t": "These haystacks are built around a central pole, which you can see poking out the top. It steadies the stack.",
+"t": "These haystacks are built around a central pole, which you can see poking out the top. It steadies the stack. Hay with a spine.",
 "src": "https://en.wikipedia.org/wiki/Haystack"
 },
 {
 "x": 9.0,
 "y": 84.5,
-"t": "New England's stone walls peaked in the mid-1800s at an estimated 240,000 miles, piled from stones cleared from fields.",
+"t": "Fun fact: New England's stone walls peaked in the mid-1800s at an estimated 240,000 miles, piled from stones cleared from fields.",
 "src": "https://www.atlasobscura.com/articles/new-england-stone-walls"
 }
 ],
@@ -19,19 +19,19 @@
 {
 "x": 45.2,
 "y": 76.0,
-"t": "He's hauling an armload of dried cornstalks. Farmers cut and shocked corn in fall and saved the stalks as cattle feed.",
+"t": "He's hauling an armload of dried cornstalks. Farmers cut and shocked corn in fall and saved the stalks as cattle feed. Moo-velous.",
 "src": "https://www.farmcollector.com/farm-life/lets-talk-rusty-iron-aww-shucks/"
 },
 {
 "x": 63.3,
 "y": 67.0,
-"t": "Big doors on the long side mark an English barn: a center floor for threshing, hay on one side, livestock on the other.",
+"t": "See the big doors on the long side? They mark an English barn: center floor for threshing, hay one side, livestock on the other.",
 "src": "https://en.wikipedia.org/wiki/English_barn"
 },
 {
 "x": 96.5,
 "y": 76.1,
-"t": "This tom is strutting: male turkeys puff their feathers, fan their tails and drag their wings to court the hens.",
+"t": "This tom is strutting his stuff: male turkeys puff their feathers, fan their tails and drag their wings to court the hens.",
 "src": "https://en.wikipedia.org/wiki/Wild_turkey"
 }
 ],
@@ -39,7 +39,7 @@
 {
 "x": 58.0,
 "y": 84.0,
-"t": "Winter fuel. Colonial New England households are estimated to have burned 30 to 40 cords of firewood a year.",
+"t": "Winter fuel. Colonial New England households are estimated to have burned 30 to 40 cords of firewood a year. So yes, lots of wood.",
 "src": "https://www.exeterhistory.org/historically-speaking/2022/1/13/wood-fire-days"
 }
 ],
@@ -47,13 +47,13 @@
 {
 "x": 46.9,
 "y": 39.7,
-"t": "Haystacks got a rounded top so rain and dew rolled off. All winter, farmers cut slices off with a hay knife.",
+"t": "Haystacks got a rounded top so rain and dew rolled right off. All winter, farmers cut slices off with a hay knife. Hay, sliced.",
 "src": "https://en.wikipedia.org/wiki/Haystack"
 },
 {
 "x": 64.8,
 "y": 84.7,
-"t": "Hens lay few eggs in short winter days. They start laying again in spring once daylight reaches about 14 hours.",
+"t": "Hens lay few eggs in short winter days. They get back to it in spring, once daylight reaches about 14 hours.",
 "src": "https://www.canr.msu.edu/news/decreasing-daylight-and-its-effect-on-laying-hens"
 }
 ],
@@ -61,25 +61,25 @@
 {
 "x": 51.0,
 "y": 84.0,
-"t": "This horse wears spiked shoes so it can pull the sleigh across the slippery ice without falling.",
+"t": "Snow tires, horse edition: this horse wears spiked shoes so it can pull the sleigh across the slippery ice without falling.",
 "src": "https://www.nga.gov/artworks/50721-scene-ice"
 },
 {
 "x": 90.5,
 "y": 86.0,
-"t": "These boys are playing colf, a Dutch game that is a cross between hockey and golf.",
+"t": "These boys are playing colf, a Dutch game that is a cross between hockey and golf. Fore! Or is it goal?",
 "src": "https://www.nga.gov/artworks/50721-scene-ice"
 },
 {
 "x": 19.5,
 "y": 86.5,
-"t": "This man kneels to tie on his skate, with a brown and black dog close by.",
+"t": "This man kneels to tie on his skate. Spot the brown and black dog close by?",
 "src": "https://www.nga.gov/artworks/50721-scene-ice"
 },
 {
 "x": 86.7,
 "y": 66.4,
-"t": "Sleds like this one hauled goods as well as people along the frozen river.",
+"t": "Sleds like this one hauled goods as well as people along the frozen river. The original ice highway.",
 "src": "https://www.nga.gov/artworks/50721-scene-ice"
 }
 ],
@@ -87,25 +87,25 @@
 {
 "x": 50.0,
 "y": 86.0,
-"t": "These men are playing colf on the ice. Balls were usually elm or beech wood, and posts likely served as goals.",
+"t": "These men are playing colf on the ice. Balls were usually elm or beech wood, and posts likely served as goals. Wood you know it?",
 "src": "https://schaatshistorie.nl/english/on-and-around-the-ice/colf-on-ice"
 },
 {
 "x": 73.4,
 "y": 84.0,
-"t": "This little girl rides a sled, pushing herself along the ice with a pair of sticks.",
+"t": "This little girl rides a sled, pushing herself along the ice with a pair of sticks. Pedal power, minus the pedals.",
 "src": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene"
 },
 {
 "x": 59.0,
 "y": 73.0,
-"t": "This well-dressed couple is greeting friends. Fashionable men wore tall hats and hip-length capes over their jackets.",
+"t": "This well-dressed couple is greeting friends. Fashionable men wore tall hats and hip-length capes over their jackets. Capes: in.",
 "src": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene"
 },
 {
 "x": 84.0,
 "y": 85.0,
-"t": "This skater balances on one skate and looks right out at you, the viewer.",
+"t": "This skater balances on one skate and looks right out at you, the viewer. Yes, you. Wave back.",
 "src": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene"
 }
 ],
@@ -113,13 +113,13 @@
 {
 "x": 51.6,
 "y": 71.0,
-"t": "This skating scene went to Mexico City in 1968 for the art exhibition of the Olympic Games.",
+"t": "Well traveled: this skating scene went to Mexico City in 1968 for the art exhibition of the Olympic Games.",
 "src": "https://openaccess-api.clevelandart.org/api/collectiononline/metadata/1923.1339"
 },
 {
 "x": 84.0,
 "y": 9.0,
-"t": "Kroll rearranged views like this one. \"I shift the buildings, and I shift the trees,\" he said.",
+"t": "Kroll rearranged views like this one. \"I shift the buildings, and I shift the trees,\" he said. Artistic license, granted.",
 "src": "https://hillstrom.blog.gustavus.edu/2014/07/21/leon-kroll-central-park-new-york"
 }
 ],
@@ -127,19 +127,19 @@
 {
 "x": 53.1,
 "y": 34.7,
-"t": "On the horizon is the Quirinal Palace, then a papal residence. Cardinals met there to elect popes in 1823 and 1829.",
+"t": "Look to the horizon: the Quirinal Palace, then a papal residence. Cardinals met there to elect popes in 1823 and 1829.",
 "src": "https://en.wikipedia.org/wiki/Quirinal_Palace"
 },
 {
 "x": 54.7,
 "y": 67.2,
-"t": "Minim friars held this convent until 1828, right about when Giroux painted it. Then the Sacred Heart sisters moved in.",
+"t": "Moving day: Minim friars held this convent until 1828, right about when Giroux painted it. Then the Sacred Heart sisters moved in.",
 "src": "https://en.wikipedia.org/wiki/Trinit%C3%A0_dei_Monti"
 },
 {
 "x": 92.8,
 "y": 58.0,
-"t": "This obelisk is Roman-made. Its hieroglyphs were copied, badly, from the Piazza del Popolo obelisk; some run backward.",
+"t": "Plot twist: this obelisk is Roman-made. Its hieroglyphs were copied, badly, from the Piazza del Popolo obelisk. Some run backward!",
 "src": "https://www.turismoroma.it/en/places/sallustian-obelisk"
 }
 ],
@@ -147,19 +147,19 @@
 {
 "x": 71.9,
 "y": 76.3,
-"t": "His red-and-black shirt marks him as a boy from Amsterdam's city orphanage. He's carrying a kolf stick.",
+"t": "His red-and-black shirt marks him as a boy from Amsterdam's city orphanage. And yes, that's a kolf stick he's carrying.",
 "src": "https://www.nga.gov/collection/art-object-page.150754"
 },
 {
 "x": 82.4,
 "y": 79.4,
-"t": "Her long black overgown is called a vlieger. Her partner's gold breeches are tied at the knee with ribbon.",
+"t": "Fashion report: her long black overgown is called a vlieger. Her partner's gold breeches are tied at the knee with ribbon.",
 "src": "https://www.nga.gov/collection/art-object-page.150754"
 },
 {
 "x": 70.5,
 "y": 43.5,
-"t": "That skyline is Amsterdam. Van Breen put in three of its churches: the Nieuwe Kerk, the Oude Kerk and the Zuiderkerk.",
+"t": "Yes, that skyline is Amsterdam. Van Breen put in three of its churches: the Nieuwe Kerk, the Oude Kerk and the Zuiderkerk.",
 "src": "https://www.nga.gov/collection/art-object-page.150754"
 }
 ],
@@ -167,13 +167,13 @@
 {
 "x": 57.3,
 "y": 77.0,
-"t": "This red jacket was colored by hand. Currier & Ives colorists worked assembly-line style, one color per worker.",
+"t": "Teamwork: this red jacket was colored by hand. Currier & Ives colorists worked assembly-line style, one color per worker.",
 "src": "https://en.wikipedia.org/wiki/Currier_and_Ives"
 },
 {
 "x": 62.0,
 "y": 42.0,
-"t": "Every color on this house was brushed on by hand. Colorists earned $6 for each 100 prints they finished.",
+"t": "Every color on this house was brushed on by hand. Colorists earned $6 for each 100 prints they finished. Busy brushes!",
 "src": "https://en.wikipedia.org/wiki/Currier_and_Ives"
 }
 ],
@@ -181,7 +181,7 @@
 {
 "x": 42.6,
 "y": 80.9,
-"t": "Hockey historians cite these four men with curved sticks as a rough early form of hockey, in Virginia around 1835.",
+"t": "Plot twist: hockey historians cite these four men with curved sticks as a rough early form of hockey, in Virginia around 1835.",
 "src": "https://globalnews.ca/news/246693/hockey-researchers-rag-the-puck-back-to-1796-for-earliest-known-portrait-of-a-player/"
 }
 ],
@@ -189,19 +189,19 @@
 {
 "x": 14.6,
 "y": 65.5,
-"t": "This farmhand is carrying a big forkful of hay to the horse waiting in its stall.",
+"t": "This farmhand is carrying a big forkful of hay to the horse waiting in its stall. Dinner is served.",
 "src": "https://metmuseum.org/art/collection/search/774393"
 },
 {
 "x": 51.5,
 "y": 66.0,
-"t": "Peek into the shed: a cow and a sheep are sheltering inside, out of the snow.",
+"t": "Peek into the shed: a cow and a sheep are sheltering inside, out of the snow. Smart move.",
 "src": "https://metmuseum.org/art/collection/search/774393"
 },
 {
 "x": 18.8,
 "y": 85.0,
-"t": "This cow is helping itself to the haystack while chickens perch on the fence beside it.",
+"t": "This cow is helping itself to the haystack while chickens perch on the fence beside it. Self-serve buffet.",
 "src": "https://metmuseum.org/art/collection/search/774393"
 }
 ],
@@ -209,19 +209,19 @@
 {
 "x": 55.0,
 "y": 64.0,
-"t": "Catlin's catalog calls these men La Salle and two companions, walking Lake Ontario's south shore in February 1679.",
+"t": "Brr. Catlin's catalog calls these men La Salle and two companions, walking Lake Ontario's south shore in February 1679.",
 "src": "https://www.nga.gov/collection/art-object-page.50628.html"
 },
 {
 "x": 79.7,
 "y": 77.0,
-"t": "A dog dragged La Salle's baggage on a sledge, about 250 miles through snowy forest and over the ice of Lake Ontario.",
+"t": "A dog dragged La Salle's baggage on a sledge, about 250 miles through snowy forest and over the ice of Lake Ontario. Good dog.",
 "src": "https://historyweblog.com/2018/10/parkman-vol-3-chapter-11"
 },
 {
 "x": 90.6,
 "y": 81.0,
-"t": "Their only food was a bag of parched corn. It ran out two days before the fort, so they finished the trek fasting.",
+"t": "Rough trip: their only food was a bag of parched corn. It ran out two days before the fort, so they finished the trek fasting.",
 "src": "https://historyweblog.com/2018/10/parkman-vol-3-chapter-11"
 }
 ],
@@ -229,13 +229,13 @@
 {
 "x": 68.1,
 "y": 77.9,
-"t": "Sleighs glide almost silently over packed snow, so strings of bells like these warned people on foot to step aside.",
+"t": "Sleighs glide almost silently over packed snow, so strings of bells like these warned people on foot to step aside. Jingle!",
 "src": "https://en.wikipedia.org/wiki/Sleigh_bell"
 },
 {
 "x": 82.2,
 "y": 73.3,
-"t": "His parents meet him at the door: the story is a city son coming home to the family farm.",
+"t": "His parents meet him at the door: the story is a city son coming home to the family farm. Welcome home!",
 "src": "https://springfieldmuseums.org/collections/item/home-to-thanksgiving-currier-ives/"
 }
 ],
@@ -243,13 +243,13 @@
 {
 "x": 5.5,
 "y": 58.0,
-"t": "Isaiah's scroll reads Ecce virgo concipiet, \"Behold, a virgin shall conceive,\" from Isaiah 7:14.",
+"t": "Read along: Isaiah's scroll reads Ecce virgo concipiet, \"Behold, a virgin shall conceive,\" from Isaiah 7:14.",
 "src": "https://nga.gov/collection/art-object-page.10.html"
 },
 {
 "x": 73.0,
 "y": 48.9,
-"t": "The angel's scroll says Annuntio vobis gaudium magnum, \"I bring you news of great joy,\" from Luke 2:10.",
+"t": "Good news: the angel's scroll says Annuntio vobis gaudium magnum, \"I bring you news of great joy,\" from Luke 2:10.",
 "src": "https://nga.gov/collection/art-object-page.10.html"
 },
 {
@@ -263,19 +263,19 @@
 {
 "x": 71.0,
 "y": 19.0,
-"t": "The bird gliding over the valley is a magpie, while crows sit in the bare trees around it.",
+"t": "Spot the bird gliding over the valley? It's a magpie, while crows sit in the bare trees around it.",
 "src": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow"
 },
 {
 "x": 84.0,
 "y": 9.0,
-"t": "Jagged peaks like these don't exist in the flat Low Countries, where Bruegel lived and worked.",
+"t": "Jagged peaks like these don't exist in the flat Low Countries, where Bruegel lived and worked. Imagination 1, geography 0.",
 "src": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow"
 },
 {
 "x": 78.4,
 "y": 73.3,
-"t": "These men are sliding stones on the ice in eisstock, a cousin of curling still played as a sport today.",
+"t": "Stone cold fun: these men are sliding stones on the ice in eisstock, a cousin of curling still played as a sport today.",
 "src": "https://en.wikipedia.org/wiki/Ice_stock_sport"
 }
 ],
@@ -283,13 +283,13 @@
 {
 "x": 19.9,
 "y": 61.1,
-"t": "The sign here bears the Habsburg double-headed eagle, while a scribe below takes down each villager's details.",
+"t": "The sign here bears the Habsburg double-headed eagle, while a scribe below takes down each villager's details. Paperwork!",
 "src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
 },
 {
 "x": 50.5,
 "y": 56.5,
-"t": "This spoked wheel sits at the very center of the painting. Some read it as the wheel of fortune.",
+"t": "Spin to win? This spoked wheel sits at the very center of the painting. Some read it as the wheel of fortune.",
 "src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
 },
 {
@@ -301,7 +301,7 @@
 {
 "x": 87.5,
 "y": 16.8,
-"t": "Bruegel based this crumbling castle on the towers and gates of Amsterdam.",
+"t": "Bruegel based this crumbling castle on the towers and gates of Amsterdam. A real fixer-upper.",
 "src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
 }
 ],
@@ -309,13 +309,13 @@
 {
 "x": 77.5,
 "y": 87.0,
-"t": "The bird trap: an old door propped on a stick, with a rope to a house. One yank and it drops on the birds.",
+"t": "Low tech, high drama: the bird trap is an old door propped on a stick, with a rope to a house. One yank and it drops on the birds.",
 "src": "https://en.wikipedia.org/wiki/Winter_Landscape_with_a_Bird_Trap"
 },
 {
 "x": 47.0,
 "y": 56.0,
-"t": "This village is said to be based on Sint-Anna-Pede, a village near Brussels.",
+"t": "This village is said to be based on Sint-Anna-Pede, a village near Brussels. Hello, Sint-Anna-Pede!",
 "src": "https://en.wikipedia.org/wiki/Winter_Landscape_with_a_Bird_Trap"
 }
 ],
@@ -323,25 +323,25 @@
 {
 "x": 69.1,
 "y": 80.9,
-"t": "These men haul buckets of water up the steps from a hole someone has cut in the frozen water.",
+"t": "Bucket brigade: these men haul buckets of water up the steps from a hole someone has cut in the frozen water.",
 "src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
 },
 {
 "x": 52.0,
 "y": 48.9,
-"t": "Mules carry the Three Kings' baggage. They are the only animals in the kings' train.",
+"t": "Mules carry the Three Kings' baggage. They are the only animals in the kings' train. So yes, no camels.",
 "src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
 },
 {
 "x": 73.4,
 "y": 45.8,
-"t": "A huge beam props up this crumbling building, the ruin of an old Romanesque palace.",
+"t": "A huge beam props up this crumbling building, the ruin of an old Romanesque palace. Hang in there, palace.",
 "src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
 },
 {
 "x": 10.0,
 "y": 78.0,
-"t": "The Adoration itself is tucked into this stable at bottom left, easy to miss amid the crowd and snow.",
+"t": "Hide and seek: the Adoration itself is tucked into this stable at bottom left, easy to miss amid the crowd and snow.",
 "src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
 }
 ],
@@ -349,19 +349,19 @@
 {
 "x": 20.2,
 "y": 43.0,
-"t": "This magpie is the only living creature in the whole scene, and the painting is named for it.",
+"t": "This magpie is the only living creature in the whole scene, and the painting is named for it. Star of the show.",
 "src": "https://news.artnet.com/art-world/monet-the-magpie-three-facts-2399720"
 },
 {
 "x": 54.7,
 "y": 64.5,
-"t": "This low fence is wattle, woven from branches. Monet edged it with strong violet strokes.",
+"t": "This low fence is wattle, woven from branches. Monet edged it with strong violet strokes. Fancy fence.",
 "src": "https://en.wikipedia.org/wiki/The_Magpie_(Monet)"
 },
 {
 "x": 50.8,
 "y": 83.2,
-"t": "These blue shadows are among Monet's first colored shadows. Yellow sunlight on snow makes the shade look blue.",
+"t": "Feeling blue? These blue shadows are among Monet's first colored shadows. Yellow sunlight on snow makes the shade look blue.",
 "src": "https://en.wikipedia.org/wiki/The_Magpie_(Monet)"
 }
 ],
@@ -369,7 +369,7 @@
 {
 "x": 50.8,
 "y": 65.0,
-"t": "These walkers may be heading to or from Argenteuil's railway station, which was right behind Monet as he painted.",
+"t": "Coming or going? These walkers may be heading to or from Argenteuil's railway station, right behind Monet as he painted.",
 "src": "https://www.nationalgallery.org.uk/paintings/NG6607"
 },
 {
@@ -381,7 +381,7 @@
 {
 "x": 61.7,
 "y": 48.9,
-"t": "Monet repeated the blue of the walker in the middle of the road in this church's windows.",
+"t": "Matchy-matchy: Monet repeated the blue of the walker in the middle of the road in this church's windows.",
 "src": "https://www.nationalgallery.org.uk/paintings/NG6607"
 }
 ],
@@ -389,19 +389,19 @@
 {
 "x": 64.0,
 "y": 22.0,
-"t": "Not a haystack but a grain stack: bundled wheat sheaves, thatched on top to keep the rain out.",
+"t": "Surprise! Not a haystack but a grain stack: bundled wheat sheaves, thatched on top to keep the rain out.",
 "src": "https://www.artic.edu/digital-publications/48/monet-paintings-and-drawings-at-the-art-institute-of-chicago-2/398/cats-27-33-stacks-of-wheat-189091"
 },
 {
 "x": 85.0,
 "y": 87.0,
-"t": "Monet painted this shadow blue, not gray. It picks up the colors of the cold winter light on the stacks.",
+"t": "Look closer: Monet painted this shadow blue, not gray. It picks up the colors of the cold winter light on the stacks.",
 "src": "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/ib_wheatstacks.html"
 },
 {
 "x": 30.0,
 "y": 85.0,
-"t": "There is no pure white anywhere in this snow, only light blues, pinks and yellows.",
+"t": "Whiteout? Nope. There is no pure white anywhere in this snow, only light blues, pinks and yellows.",
 "src": "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/ib_wheatstacks.html"
 }
 ],
@@ -409,13 +409,13 @@
 {
 "x": 16.4,
 "y": 83.2,
-"t": "The Seine froze in mid-January 1893 and began to break up on January 23, leaving floes like these.",
+"t": "The Seine froze in mid-January 1893 and began to break up on January 23, leaving floes like these. Go with the floe.",
 "src": "https://www.metmuseum.org/art/collection/search/437123"
 },
 {
 "x": 34.4,
 "y": 68.0,
-"t": "Monet had painted Seine ice floes years before, near Vétheuil. These 1893 floes are much softer and less crisp.",
+"t": "Monet had painted Seine ice floes years before, near Vétheuil. These 1893 floes are much softer and less crisp. A softer sequel.",
 "src": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Monets_in_the_Metropolitan_Museum_The_Metropolitan_Museum_Journal_v_3_1970.pdf"
 }
 ],
@@ -423,19 +423,19 @@
 {
 "x": 48.4,
 "y": 63.0,
-"t": "Tall lampposts down the middle of this boulevard carried electric lights, a modern touch installed in 1878.",
+"t": "Lights on: tall lampposts down the middle of this boulevard carried electric lights, a modern touch installed in 1878.",
 "src": "https://www.nationalgallery.org.uk/paintings/picture-of-the-month/picture-of-the-month-april-2023"
 },
 {
 "x": 33.6,
 "y": 72.0,
-"t": "From his window Pissarro had \"almost a bird's-eye view of carriages, omnibuses, people\" in the street.",
+"t": "From his window Pissarro had \"almost a bird's-eye view of carriages, omnibuses, people\" in the street. Best seat in the house.",
 "src": "https://www.metmuseum.org/art/collection/search/437310"
 },
 {
 "x": 84.0,
 "y": 22.0,
-"t": "Pissarro's view took in \"big trees, big houses that have to be set straight,\" as he wrote of this scene.",
+"t": "Big everything: Pissarro's view took in \"big trees, big houses that have to be set straight,\" as he wrote of this scene.",
 "src": "https://www.metmuseum.org/art/collection/search/437310"
 }
 ],
@@ -443,13 +443,13 @@
 {
 "x": 41.6,
 "y": 46.5,
-"t": "Several pots on one chimney mean fireplaces on different floors share it. Each pot also improves the draft.",
+"t": "Several pots on one chimney mean fireplaces on different floors share it. Each pot also improves the draft. Pot luck!",
 "src": "https://en.wikipedia.org/wiki/Chimney_pot"
 },
 {
 "x": 66.4,
 "y": 16.8,
-"t": "Caillebotte kept the view mostly gray, then picked out building features like these with added color.",
+"t": "Caillebotte kept the view mostly gray, then picked out building features like these with added color. A little pop.",
 "src": "https://en.wikipedia.org/wiki/Vue_de_toits_(Effet_de_neige)"
 }
 ],
@@ -463,7 +463,7 @@
 {
 "x": 75.0,
 "y": 76.0,
-"t": "These two brave the snow in straw rain capes and wide umbrella hats.",
+"t": "These two brave the snow in straw rain capes and wide umbrella hats. Hands-free umbrellas!",
 "src": "https://artsandculture.google.com/asset/evening-snow-kambara-from-the-series-the-fifty-three-stations-of-the-tokaido-hoeido-edition/BQHjBJ3DpHLJqg"
 }
 ],
@@ -471,19 +471,19 @@
 {
 "x": 82.0,
 "y": 18.3,
-"t": "The climb ends at the Kyoguchi Gate, finished in 1672. Thorny orange trees lined the slope to slow attackers.",
+"t": "The climb ends at the Kyoguchi Gate, finished in 1672. Thorny orange trees lined the slope to slow attackers. Ouch.",
 "src": "https://en.wikipedia.org/wiki/Kameyama-juku"
 },
 {
 "x": 67.2,
 "y": 71.8,
-"t": "Lords' processions avoided staying at Kameyama: its castle was kept as a lodging for the shogun.",
+"t": "VIP only. Lords' processions avoided staying at Kameyama: its castle was kept as a lodging for the shogun.",
 "src": "https://en.wikipedia.org/wiki/Kameyama-juku"
 },
 {
 "x": 7.8,
 "y": 85.5,
-"t": "Kameyama was the 46th of the 53 post stations on the Tokaido, the road linking Edo and Kyoto.",
+"t": "Next stop, Kameyama: the 46th of the 53 post stations on the Tokaido, the road linking Edo and Kyoto.",
 "src": "https://en.wikipedia.org/wiki/Kameyama-juku"
 }
 ],
@@ -503,13 +503,13 @@
 {
 "x": 13.3,
 "y": 86.2,
-"t": "Blades of grass poke through the melting snow here, a hint of spring and rebirth.",
+"t": "Blades of grass poke through the melting snow here, a hint of spring and rebirth. Hello, spring!",
 "src": "https://www.nationalgallery.org.uk/paintings/NG6517"
 },
 {
 "x": 88.0,
 "y": 38.0,
-"t": "Friedrich made this mist by dabbing smalt, a blue pigment, with the tip of his brush.",
+"t": "Friedrich made this mist by dabbing smalt, a blue pigment, with the tip of his brush. A real dab hand.",
 "src": "https://www.nationalgallery.org.uk/paintings/NG6517"
 }
 ],
@@ -517,13 +517,13 @@
 {
 "x": 60.2,
 "y": 79.0,
-"t": "This man is pollarding a willow: chopping its shoots for firewood and basket wicker. They grow right back.",
+"t": "This man is pollarding a willow: chopping its shoots for firewood and basket wicker. They grow right back. Haircut, anyone?",
 "src": "https://en.wikipedia.org/wiki/Pollarding"
 },
 {
 "x": 68.2,
 "y": 24.4,
-"t": "Antwerp Cathedral's spire, finished in 1521. At 123 meters it's still the tallest church tower in the Low Countries.",
+"t": "Look up! Antwerp Cathedral's spire, finished in 1521. At 123 meters it's still the tallest church tower in the Low Countries.",
 "src": "https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_(Antwerp)"
 },
 {
@@ -537,13 +537,13 @@
 {
 "x": 43.8,
 "y": 71.8,
-"t": "This is the Hemlock Pool. Its still water mirrors the trees, snow and sky around it.",
+"t": "This is the Hemlock Pool. Its still water mirrors the trees, snow and sky around it. Mirror, mirror.",
 "src": "https://www.jhtwachtman.org/catalogue/entry.php?id=75"
 },
 {
 "x": 49.5,
 "y": 45.0,
-"t": "The pool lies on Horseneck Brook, just west of Twachtman's home in Greenwich, Connecticut. It was a favorite subject.",
+"t": "Home turf: the pool lies on Horseneck Brook, just west of Twachtman's home in Greenwich, Connecticut. It was a favorite subject.",
 "src": "https://greenwichhistory.org/the-greenwich-paintings-of-john-henry-twachtman/"
 }
 ],
@@ -551,13 +551,13 @@
 {
 "x": 61.0,
 "y": 56.5,
-"t": "This painted arch is the shaft bow. In a troika the middle horse trots while the two side horses canter.",
+"t": "This painted arch is the shaft bow. Three horses, two speeds: in a troika the middle horse trots while the two side horses canter.",
 "src": "https://en.wikipedia.org/wiki/Troika_(driving)"
 },
 {
 "x": 15.6,
 "y": 58.5,
-"t": "A balagan: a temporary holiday theatre set up in a town square. Its shows were often comic, and some were freak shows.",
+"t": "Showtime! A balagan: a temporary holiday theatre set up in a town square. Its shows were often comic, and some were freak shows.",
 "src": "https://en.wikipedia.org/wiki/Balagan"
 }
 ],
@@ -565,25 +565,25 @@
 {
 "x": 36.0,
 "y": 44.0,
-"t": "The rider smashing through the wall was modeled on Dmitry, a stove-maker from Krasnoyarsk.",
+"t": "The rider smashing through the wall was modeled on Dmitry, a stove-maker from Krasnoyarsk. Model citizen!",
 "src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
 },
 {
 "x": 62.0,
 "y": 40.0,
-"t": "The defenders swing whips and rattles to scare the attackers' horses away from their snow town.",
+"t": "Shoo! The defenders swing whips and rattles to scare the attackers' horses away from their snow town.",
 "src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
 },
 {
 "x": 82.0,
 "y": 33.0,
-"t": "The girl in the blue hat, back to us, was painted from Surikov's great-niece, Tatiana Domozhilova.",
+"t": "All in the family: the girl in the blue hat, back to us, was painted from Surikov's great-niece, Tatiana Domozhilova.",
 "src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
 },
 {
 "x": 86.0,
 "y": 62.0,
-"t": "The bright rug draped over the back of this sleigh is a Tyumen carpet.",
+"t": "The bright rug draped over the back of this sleigh is a Tyumen carpet. Sleighing in style.",
 "src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
 }
 ],
@@ -591,7 +591,7 @@
 {
 "x": 63.3,
 "y": 11.5,
-"t": "This tree is pollarded: cut back at the top so it sprouts straight shoots for firewood, fence poles and baskets.",
+"t": "Trim job: this tree is pollarded, cut back at the top so it sprouts straight shoots for firewood, fence poles and baskets.",
 "src": "https://en.wikipedia.org/wiki/Pollarding"
 }
 ],
@@ -605,13 +605,13 @@
 {
 "x": 47.0,
 "y": 53.0,
-"t": "Courbet painted this pelt without fussy detail, yet you can almost feel the depth and texture of the fur.",
+"t": "Courbet painted this pelt without fussy detail, yet you can almost feel the depth and texture of the fur. No petting, please.",
 "src": "https://www.getdailyart.com/en/17757/gustave-courbet/fox-in-the-snow"
 },
 {
 "x": 88.0,
 "y": 40.0,
-"t": "Snowy landscapes were uncommon then. They became a Courbet specialty, and collectors often asked him for one.",
+"t": "Snowy landscapes were uncommon then. They became a Courbet specialty, and collectors often asked him for one. Snow business!",
 "src": "https://www.getdailyart.com/en/17757/gustave-courbet/fox-in-the-snow"
 }
 ],
@@ -619,19 +619,19 @@
 {
 "x": 21.3,
 "y": 65.3,
-"t": "The two lions here come from Antwerp's coat of arms. The building may be a brewery or inn called The Half Moon.",
+"t": "Heraldry alert: the two lions here come from Antwerp's coat of arms. The building may be a brewery or inn called The Half Moon.",
 "src": "https://www.rijksmuseum.nl/en/collection/SK-A-1718"
 },
 {
 "x": 13.1,
 "y": 78.2,
-"t": "Look closely: this little lavatory over the ice has a bare bottom showing.",
+"t": "Look closely, then maybe look away: this little lavatory over the ice has a bare bottom showing.",
 "src": "https://www.rijksmuseum.nl/en/collection/SK-A-1718"
 },
 {
 "x": 92.7,
 "y": 80.2,
-"t": "Avercamp signed the painting right here, scratched like graffiti on the fisherman's hut.",
+"t": "The original tagger: Avercamp signed the painting right here, scratched like graffiti on the fisherman's hut.",
 "src": "https://en.wikipedia.org/wiki/Winter_Landscape_with_Skaters"
 }
 ],
@@ -639,19 +639,19 @@
 {
 "x": 50.0,
 "y": 21.0,
-"t": "Bow Bridge, cast iron with eight planting urns, was brand new: it was completed in 1862, the year of this print.",
+"t": "Hot off the forge: Bow Bridge, cast iron with eight planting urns, was brand new, completed in 1862, the year of this print.",
 "src": "https://en.wikipedia.org/wiki/Bow_Bridge_(Central_Park)"
 },
 {
 "x": 57.4,
 "y": 71.8,
-"t": "Skating was one of the few places men and women could mingle up close in public. Chaperones watched from warming huts.",
+"t": "Skating was one of the few places men and women could mingle up close in public. Naturally, chaperones watched from warming huts.",
 "src": "https://mcny.org/node/6459"
 },
 {
 "x": 25.8,
 "y": 85.5,
-"t": "On the ice women could wear shorter skirts than usual, showing their ankles, which was considered racy back then.",
+"t": "Scandal on skates: on the ice women could wear shorter skirts than usual, showing their ankles, considered racy back then.",
 "src": "https://mcny.org/node/6459"
 }
 ],
@@ -659,13 +659,13 @@
 {
 "x": 76.0,
 "y": 45.0,
-"t": "This is Martha Johansen, the painter's wife, holding hands with daughters Ellen, 9, and Nanna, 3.",
+"t": "Meet the family: this is Martha Johansen, the painter's wife, holding hands with daughters Ellen, 9, and Nanna, 3.",
 "src": "https://pov.international/glade-jul-historien-om-et-af-hojtidens-mest-elskede-malerier/"
 },
 {
 "x": 34.0,
 "y": 72.0,
-"t": "Johansen meant to finish by Christmas 1890, but the children took turns with measles. It was done after Easter.",
+"t": "Best laid plans: Johansen meant to finish by Christmas 1890, but the children took turns with measles. It was done after Easter.",
 "src": "https://pov.international/glade-jul-historien-om-et-af-hojtidens-mest-elskede-malerier/"
 }
 ],
@@ -673,13 +673,13 @@
 {
 "x": 50.8,
 "y": 56.5,
-"t": "The Christmas ham: boiled, coated with egg, breadcrumbs and mustard, then browned in the oven.",
+"t": "Recipe card, anyone? The Christmas ham: boiled, coated with egg, breadcrumbs and mustard, then browned in the oven.",
 "src": "https://en.wikipedia.org/wiki/Christmas_ham"
 },
 {
 "x": 65.6,
 "y": 56.5,
-"t": "Larsson called this spread an \"agricultural exhibition\": home-churned butter, smoked mutton, meatballs, ham.",
+"t": "Bring your appetite. Larsson called this spread an \"agricultural exhibition\": home-churned butter, smoked mutton, meatballs, ham.",
 "src": "https://carllarsson.se/lilla-hyttnas/rummen/"
 }
 ],
@@ -687,7 +687,7 @@
 {
 "x": 58.6,
 "y": 79.0,
-"t": "As in its Cologne twin, the baby is the only light source here, his glow falling on every face.",
+"t": "No lamps needed: as in its Cologne twin, the baby is the only light source here, his glow falling on every face.",
 "src": "https://www.codart.nl/guide/agenda/wonderful-honthorsts-adoration-shepherds/"
 }
 ],
@@ -695,25 +695,25 @@
 {
 "x": 7.8,
 "y": 47.0,
-"t": "Old legends of Jesus' infancy say this ox kept the newborn warm with its breath.",
+"t": "Talk about a warm welcome: old legends of Jesus' infancy say this ox kept the newborn warm with its breath.",
 "src": "https://semcpt.es/publicaciones/pie-y-humanidades/adoracion-de-los-pastores-murillo/"
 },
 {
 "x": 33.6,
 "y": 59.5,
-"t": "The light seems to pour from the Child himself, with soft shadows that show Zurbarán's influence on Murillo.",
+"t": "Here the light seems to pour from the Child himself, with soft shadows that show Zurbarán's influence on Murillo.",
 "src": "https://lacamaradelarte.com/obra/adoracion-de-los-pastores/"
 },
 {
 "x": 75.2,
 "y": 45.5,
-"t": "This woman holds a basket of eggs, a humble gift for the newborn Child.",
+"t": "Farm fresh: this woman holds a basket of eggs, a humble gift for the newborn Child.",
 "src": "https://semcpt.es/publicaciones/pie-y-humanidades/adoracion-de-los-pastores-murillo/"
 },
 {
 "x": 86.7,
 "y": 52.0,
-"t": "This lamb catches its own light, a symbol of Christ as the Lamb of God (Agnus Dei).",
+"t": "Look here: this lamb catches its own light, a symbol of Christ as the Lamb of God (Agnus Dei).",
 "src": "https://semcpt.es/publicaciones/pie-y-humanidades/adoracion-de-los-pastores-murillo/"
 }
 ],
@@ -721,7 +721,7 @@
 {
 "x": 18.2,
 "y": 86.0,
-"t": "These men haul a net up through a hole in the ice. Arctic peoples have netted fish under ice since the last ice age.",
+"t": "These men haul a net up through a hole in the ice. Arctic peoples have netted fish under ice since the last ice age. Classic.",
 "src": "https://en.wikipedia.org/wiki/Ice_Fishing"
 }
 ],
@@ -729,19 +729,19 @@
 {
 "x": 74.0,
 "y": 82.0,
-"t": "The museum reads this man and boy as just out for a stroll, not on their way to work.",
+"t": "Day off, apparently: the museum reads this man and boy as just out for a stroll, not on their way to work.",
 "src": "https://brooklynmuseum.org/objects/1051"
 },
 {
 "x": 67.0,
 "y": 48.0,
-"t": "Behind the strollers stand train tracks and industrial machinery that would be busy on a workday.",
+"t": "The quiet giveaway: behind the strollers stand train tracks and industrial machinery that would be busy on a workday.",
 "src": "https://brooklynmuseum.org/objects/1051"
 },
 {
 "x": 40.0,
 "y": 55.0,
-"t": "The museum notes how this fence and the tall trees form a quiet grid across the picture.",
+"t": "Graph paper, anyone? The museum notes how this fence and the tall trees form a quiet grid across the picture.",
 "src": "https://brooklynmuseum.org/opencollection/research/luce/object/62592"
 }
 ],
@@ -749,19 +749,19 @@
 {
 "x": 22.9,
 "y": 58.0,
-"t": "This man with a bundle of wood is on the old road to Ennery, near Pontoise, named in the painting's full title.",
+"t": "Spot him? This man with a bundle of wood is on the old road to Ennery, near Pontoise, named in the painting's full title.",
 "src": "https://www.thehistoryofart.org/camille-pissarro/hoarfrost/"
 },
 {
 "x": 72.3,
 "y": 67.2,
-"t": "Some of these long shadows fall from trees outside the picture. Critics in 1874 attacked them for it.",
+"t": "Some of these long shadows fall from trees outside the picture. Critics in 1874 attacked them for it. Tough crowd.",
 "src": "https://worldhistory.org/image/15668/hoar-frost-by-pissarro"
 },
 {
 "x": 84.0,
 "y": 77.0,
-"t": "Where shadows cross ploughed earth Pissarro made them dark brown; over frosty grass they turn blue-green.",
+"t": "Color-changing shadows: where they cross ploughed earth Pissarro made them dark brown; over frosty grass they turn blue-green.",
 "src": "https://eclecticlight.co/2022/11/08/sunrise-on-impressionism-16-camille-pissarro/"
 }
 ],
@@ -769,13 +769,13 @@
 {
 "x": 25.0,
 "y": 61.0,
-"t": "The Saint-Siméon farm was an inn. Its hostess, Mother Toutain, fed visiting painters, and some paid her in pictures.",
+"t": "Will paint for food: Saint-Siméon farm was an inn. Hostess Mother Toutain fed visiting painters, and some paid her in pictures.",
 "src": "https://www.fermesaintsimeon.fr/en/our-history-saint-simeon-farm/"
 },
 {
 "x": 61.0,
 "y": 71.0,
-"t": "The road leads to a single vanishing point, a device thought to come from Hiroshige's Japanese snow scenes.",
+"t": "All roads lead here: the road runs to a single vanishing point, a device thought to come from Hiroshige's Japanese snow scenes.",
 "src": "https://en.wikipedia.org/wiki/A_Cart_on_the_Snowy_Road_at_Honfleur"
 }
 ],
@@ -783,13 +783,13 @@
 {
 "x": 55.7,
 "y": 33.6,
-"t": "This steeple sits right at the vanishing point, where the lines of the garden lead your eye.",
+"t": "Bullseye: this steeple sits right at the vanishing point, where the lines of the garden lead your eye.",
 "src": "https://collections.hammer.ucla.edu/artwork/AH.90.79"
 },
 {
 "x": 60.0,
 "y": 80.0,
-"t": "Van Gogh wrote in a letter: \"When there was snow, I also painted a few studies of our garden.\"",
+"t": "Straight from a Van Gogh letter: \"When there was snow, I also painted a few studies of our garden.\"",
 "src": "https://www.webexhibits.org/vangogh/letter/15/394.htm"
 }
 ],
@@ -797,19 +797,19 @@
 {
 "x": 50.0,
 "y": 30.5,
-"t": "Van Gogh probably set up his easel several kilometres outside Arles, over the white fields south of town.",
+"t": "Quite the commute: Van Gogh probably set up his easel several kilometres outside Arles, over the white fields south of town.",
 "src": "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background"
 },
 {
 "x": 48.4,
 "y": 73.0,
-"t": "Bright color hard against snowy white is a trick Van Gogh copied from his Japanese prints.",
+"t": "Borrowed brilliance: bright color hard against snowy white is a trick Van Gogh copied from his Japanese prints.",
 "src": "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background"
 },
 {
 "x": 83.6,
 "y": 68.7,
-"t": "The dark greens and browns in this growth follow 17th-century Dutch landscape painting.",
+"t": "Old-school roots: the dark greens and browns in this growth follow 17th-century Dutch landscape painting.",
 "src": "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background"
 }
 ],
@@ -817,25 +817,25 @@
 {
 "x": 50.5,
 "y": 7.5,
-"t": "This is Krøyer himself. He based his own face on a portrait of him by Oscar Björck, also at this party.",
+"t": "Cameo alert: this is Krøyer himself. He based his own face on a portrait of him by Oscar Björck, also at this party.",
 "src": "https://collection.goteborgskonstmuseum.se/en/collection/item/2138"
 },
 {
 "x": 59.8,
 "y": 9.5,
-"t": "Degn Brøndum, in the hat, ran Skagen's Brøndums Hotel, where broke artists could pay their bills with paintings.",
+"t": "Degn Brøndum, in the hat, ran Skagen's Brøndums Hotel, where broke artists could pay their bills with paintings. Art as currency.",
 "src": "https://en.wikipedia.org/wiki/Degn_Br%C3%B8ndum"
 },
 {
 "x": 68.5,
 "y": 55,
-"t": "Little Helga Ancher was under a year old at the 1884 party. Krøyer painted her older, likely added later.",
+"t": "Instant growth spurt: little Helga Ancher was under a year old at the 1884 party. Krøyer painted her older, likely added later.",
 "src": "https://en.wikipedia.org/wiki/Hip,_Hip,_Hurrah!"
 },
 {
 "x": 82,
 "y": 84,
-"t": "Krøyer first painted Anna Ancher's skirt, and her daughter's, dark. He later repainted both pale.",
+"t": "Wardrobe change: Krøyer first painted Anna Ancher's skirt, and her daughter's, dark. He later repainted both pale.",
 "src": "https://collection.goteborgskonstmuseum.se/en/collection/item/2138"
 }
 ],
@@ -843,19 +843,19 @@
 {
 "x": 63.7,
 "y": 9.2,
-"t": "This glowing globe is an electric lamp. The Courtauld calls this the first painting ever to show electric lighting.",
+"t": "Lightbulb moment: this glowing globe is an electric lamp. The Courtauld calls this the first painting to show electric lighting.",
 "src": "https://courtauld.ac.uk/wp-content/uploads/2021/11/A-closer-look-ABATFB.pdf"
 },
 {
 "x": 48.4,
 "y": 15.0,
-"t": "She was a real barmaid at the Folies-Bergère, known as Suzon. Manet had her pose for him in his studio.",
+"t": "Not just a model: she was a real barmaid at the Folies-Bergère, known as Suzon. Manet had her pose for him in his studio.",
 "src": "https://en.wikipedia.org/wiki/A_Bar_at_the_Folies-Berg%C3%A8re"
 },
 {
 "x": 83.0,
 "y": 45.0,
-"t": "Critics long called this shifted reflection impossible. A staged reconstruction in 2000 showed it can really happen.",
+"t": "Plot twist: critics long called this shifted reflection impossible. A staged reconstruction in 2000 showed it can really happen.",
 "src": "https://en.wikipedia.org/wiki/A_Bar_at_the_Folies-Berg%C3%A8re"
 }
 ],
@@ -863,19 +863,19 @@
 {
 "x": 88.9,
 "y": 78.0,
-"t": "These are glasses of grenadine, says Larousse's entry on the painting, set out at the models' table.",
+"t": "Order up: these are glasses of grenadine, says Larousse's entry on the painting, set out at the models' table.",
 "src": "https://www.larousse.fr/encyclopedie/oeuvre/Moulin_de_la_Galette/126778"
 },
 {
 "x": 87.5,
 "y": 45.8,
-"t": "Renoir's friends at this table: painters Franc-Lamy and Norbert Goeneutte, and the writer Georges Rivière.",
+"t": "Who's who at this table: Renoir's friends, painters Franc-Lamy and Norbert Goeneutte, and the writer Georges Rivière.",
 "src": "https://www.larousse.fr/encyclopedie/oeuvre/Moulin_de_la_Galette/126778"
 },
 {
 "x": 45.3,
 "y": 64.0,
-"t": "The girl seated on the bench in the striped dress is Estelle, one of Renoir's models for this picture.",
+"t": "Spot her? The girl seated on the bench in the striped dress is Estelle, one of Renoir's models for this picture.",
 "src": "https://fr.wikipedia.org/wiki/Bal_du_moulin_de_la_Galette_(Renoir)"
 }
 ],
@@ -883,25 +883,25 @@
 {
 "x": 63.0,
 "y": 28.0,
-"t": "Drinking from her glass is actress Ellen Andree, who also posed for Degas's famous L'Absinthe (1875-76).",
+"t": "Busy model: drinking from her glass is actress Ellen Andree, who also posed for Degas's famous L'Absinthe (1875-76).",
 "src": "https://en.wikipedia.org/wiki/Ellen_Andr%C3%A9e"
 },
 {
 "x": 54.0,
 "y": 33.0,
-"t": "The man in the bowler, back to us, is Baron Raoul Barbier, a former mayor of colonial Saigon.",
+"t": "Fancy company: the man in the bowler, back to us, is Baron Raoul Barbier, a former mayor of colonial Saigon.",
 "src": "https://en.wikipedia.org/wiki/Luncheon_of_the_Boating_Party"
 },
 {
 "x": 41.0,
 "y": 21.0,
-"t": "Smiling at the rail is Alphonsine Fournaise, the owner's daughter. Her brother, far left, ran the boat rental.",
+"t": "Family business: smiling at the rail is Alphonsine Fournaise, the owner's daughter. Her brother, far left, ran the boat rental.",
 "src": "https://en.wikipedia.org/wiki/Luncheon_of_the_Boating_Party"
 },
 {
 "x": 38.0,
 "y": 48.0,
-"t": "This is the balcony of Maison Fournaise in Chatou. It closed in 1906, sat abandoned, and reopened in 1990.",
+"t": "This is the balcony of Maison Fournaise in Chatou. It closed in 1906, sat abandoned, and reopened in 1990. Quite the comeback.",
 "src": "https://en.wikipedia.org/wiki/Maison_Fournaise"
 }
 ],
@@ -909,13 +909,13 @@
 {
 "x": 61.3,
 "y": 20.6,
-"t": "Measured with a photometer, this sun is no brighter than the sky. In a black and white copy it almost vanishes.",
+"t": "Now you see it: measured with a photometer, this sun is no brighter than the sky. In a black and white copy it almost vanishes.",
 "src": "https://en.wikipedia.org/wiki/Impression,_Sunrise"
 },
 {
 "x": 85.0,
 "y": 65.0,
-"t": "Big sailing ships could use this shallow harbor only near high tide. Tides helped date the view: Nov 13, 1872, 7:35 a.m.",
+"t": "Big sailing ships could use this shallow harbor only near high tide. Tides helped date the view: Nov 13, 1872, 7:35 a.m. Precise.",
 "src": "https://news.txst.edu/about/news-archive/press-releases/2014/september-2014/olson090214.html"
 }
 ],
@@ -923,25 +923,25 @@
 {
 "x": 75.9,
 "y": 8.5,
-"t": "In early printings, a halo of Prussian blue around the peak brings the summit forward.",
+"t": "Feeling blue? In early printings, a halo of Prussian blue around the peak brings the summit forward.",
 "src": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning"
 },
 {
 "x": 81.0,
 "y": 39.5,
-"t": "Lingering snow streaks set the season: in early autumn a south wind and clear sky let sunrise turn Fuji red.",
+"t": "Weather report: lingering snow streaks set the season. In early autumn a south wind and clear sky let sunrise turn Fuji red.",
 "src": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning"
 },
 {
 "x": 70.0,
 "y": 65.0,
-"t": "Later printings used a strong benigara (Bengal red) pigment on these slopes, which gave the print its nickname.",
+"t": "Seeing red: later printings used a strong benigara (Bengal red) pigment on these slopes, which gave the print its nickname.",
 "src": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning"
 },
 {
 "x": 35.0,
 "y": 83.0,
-"t": "Later printings recut the green block, lowering the line where this forest meets the mountain slope.",
+"t": "A little landscaping: later printings recut the green block, lowering the line where this forest meets the mountain slope.",
 "src": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning"
 }
 ],
@@ -949,13 +949,13 @@
 {
 "x": 76.6,
 "y": 17.0,
-"t": "The print pinned to the mantel shows a monkey seated before an owl, probably illustrating a Dutch proverb.",
+"t": "Art within art: the print pinned to the mantel shows a monkey seated before an owl, probably illustrating a Dutch proverb.",
 "src": "https://www.rct.uk/collection/407489/a-twelfth-night-feast-the-king-drinks"
 },
 {
 "x": 68.5,
 "y": 42.5,
-"t": "He became king by drawing lots. Each time he drinks, the whole company has to shout 'The King drinks!'",
+"t": "Lucky draw: he became king by drawing lots. Each time he drinks, the whole company has to shout 'The King drinks!'",
 "src": "https://www.rct.uk/collection/themes//masters-of-the-everyday/the-queens-gallery-buckingham-palace/a-twelfth-night-feast-the-king-drinks"
 }
 ],
@@ -963,13 +963,13 @@
 {
 "x": 50.8,
 "y": 23.0,
-"t": "Jordaens modeled this bean king on his own father-in-law, the painter Adam van Noort.",
+"t": "Keeping it in the family: Jordaens modeled this bean king on his own father-in-law, the painter Adam van Noort.",
 "src": "https://www.wga.hu/html_m/j/jordaens/1/beankin.html"
 },
 {
 "x": 14.8,
 "y": 65.6,
-"t": "A drunk is being sick up front. Scholars still debate whether the scene warns against excess or revels in it.",
+"t": "Avert your eyes: a drunk is being sick up front. Scholars still debate whether the scene warns against excess or revels in it.",
 "src": "https://www.wga.hu/html_m/j/jordaens/1/beankin.html"
 }
 ],
@@ -977,19 +977,19 @@
 {
 "x": 46,
 "y": 28,
-"t": "The red-haired woman with her back to us is dancer Jane Avril, nicknamed La Mélinite, after an explosive.",
+"t": "What a nickname: the red-haired woman with her back to us is dancer Jane Avril, nicknamed La Mélinite, after an explosive.",
 "src": "https://en.wikipedia.org/wiki/Jane_Avril"
 },
 {
 "x": 54.5,
 "y": 18,
-"t": "The top-hatted men are photographers Paul Sescau and Maurice Guibert. Guibert was an agent for Moët and Chandon.",
+"t": "Pop the cork: the top-hatted men are photographers Paul Sescau and Maurice Guibert. Guibert was an agent for Moët and Chandon.",
 "src": "https://en.wikipedia.org/wiki/Maurice_Guibert"
 },
 {
 "x": 18,
 "y": 75,
-"t": "This sharp diagonal is a railing. It keeps you outside the group, looking in on the party.",
+"t": "No invite for you: this sharp diagonal is a railing. It keeps you outside the group, looking in on the party.",
 "src": "https://smarthistory.org/henri-de-toulouse-lautrec-at-the-moulin-rouge"
 }
 ],
@@ -997,13 +997,13 @@
 {
 "x": 12.0,
 "y": 82.0,
-"t": "This striped dress with its black velvet bodice turns up again in Tissot's London Visitors and Gravesend.",
+"t": "Repeat outfit: this striped dress with its black velvet bodice turns up again in Tissot's London Visitors and Gravesend.",
 "src": "https://www.famsf.org/stories/tissot-fascination"
 },
 {
 "x": 76.0,
 "y": 55.0,
-"t": "Matching outfits weren't odd then; sisters often dressed alike. Every dress here appears in another Tissot painting.",
+"t": "Twinning: matching outfits weren't odd then; sisters often dressed alike. Every dress here appears in another Tissot painting.",
 "src": "https://www.famsf.org/stories/tissot-fascination"
 }
 ],
@@ -1011,19 +1011,19 @@
 {
 "x": 42.0,
 "y": 49.0,
-"t": "Bella's memoir describes this moment: \"I suddenly felt as if I were taking off.\"",
+"t": "Up, up and away. Bella's memoir describes this moment: \"I suddenly felt as if I were taking off.\"",
 "src": "https://imagejournal.org/?p=27342"
 },
 {
 "x": 9.4,
 "y": 50.0,
-"t": "Chagall wrote: \"I had only to open the window of my room and blue air, love and flowers entered with her.\"",
+"t": "Swoon. Chagall wrote: \"I had only to open the window of my room and blue air, love and flowers entered with her.\"",
 "src": "https://www.smithsonianmag.com/arts-culture/the-elusive-marc-chagall-95114921/?page=2"
 },
 {
 "x": 90.0,
 "y": 45.0,
-"t": "Bella's shawls didn't stay wrapped: she draped them around his room, like this one on the wall.",
+"t": "Instant decor. Bella's shawls didn't stay wrapped: she draped them around his room, like this one on the wall.",
 "src": "https://staging2.phaidon.com/agenda/art/articles/2015/july/06/how-marc-chagall-painted-his-own-birthday-inspired-the-love-and-gifts-of-his-muse-bella"
 }
 ],
@@ -1031,25 +1031,25 @@
 {
 "x": 37.0,
 "y": 36.0,
-"t": "His robe is all black and white rectangles, Klimt's shorthand for masculine angularity and strength.",
+"t": "Very square of him: his robe is all black and white rectangles, Klimt's shorthand for masculine angularity and strength.",
 "src": "https://artsandculture.google.com/story/zQURmESPplFKJQ"
 },
 {
 "x": 55.0,
 "y": 70.0,
-"t": "Her dress is round, colorful circles and flowers, meant to say softness and tenderness.",
+"t": "Going in circles: her dress is round, colorful circles and flowers, meant to say softness and tenderness.",
 "src": "https://artsandculture.google.com/story/zQURmESPplFKJQ"
 },
 {
 "x": 51.0,
 "y": 9.0,
-"t": "He wears a crown of vines, a match for the crown of flowers in her hair.",
+"t": "Couple goals: he wears a crown of vines, a match for the crown of flowers in her hair.",
 "src": "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)"
 },
 {
 "x": 85.0,
 "y": 55.0,
-"t": "The background is flecked with fine gold flakes, so it looks like a cosmic nebula.",
+"t": "Out of this world: the background is flecked with fine gold flakes, so it looks like a cosmic nebula.",
 "src": "https://artsandculture.google.com/story/zQURmESPplFKJQ"
 }
 ],
@@ -1057,13 +1057,13 @@
 {
 "x": 93.0,
 "y": 58.0,
-"t": "Through the open door, elegant ladies sit in the next room. She seems to have slipped away from them to meet him.",
+"t": "Sneaky! Through the open door, elegant ladies sit in the next room. She seems to have slipped away from them to meet him.",
 "src": "https://en.wikipedia.org/wiki/The_Stolen_Kiss_(painting)"
 },
 {
 "x": 83.0,
 "y": 72.0,
-"t": "Her silk shawl ends the picture's long diagonal, which runs from her leaning body down to this little table.",
+"t": "Follow the line: her silk shawl ends the picture's long diagonal, which runs from her leaning body down to this little table.",
 "src": "https://en.wikipedia.org/wiki/The_Stolen_Kiss_(painting)"
 }
 ],
@@ -1071,19 +1071,19 @@
 {
 "x": 86.0,
 "y": 22.0,
-"t": "Infrared photos show Rembrandt first painted a barred window here, then raised this plant to hide it.",
+"t": "Nothing to see here: infrared photos show Rembrandt first painted a barred window here, then raised this plant to hide it.",
 "src": "https://bulletin.rijksmuseum.nl/article/download/18580/20552/41173"
 },
 {
 "x": 59.9,
 "y": 6.9,
-"t": "The museum's restoration report found her head ornament was first painted larger, as a little crown.",
+"t": "Downsized: the museum's restoration report found her head ornament was first painted larger, as a little crown.",
 "src": "https://bulletin.rijksmuseum.nl/article/download/18580/20552/41173"
 },
 {
 "x": 55.0,
 "y": 33.0,
-"t": "The 'Jewish Bride' name came from an 1800s collector who saw a father giving his daughter a necklace at her wedding.",
+"t": "Fun fact: the 'Jewish Bride' name came from an 1800s collector who saw a father giving his daughter a necklace at her wedding.",
 "src": "https://en.wikipedia.org/wiki/The_Jewish_Bride"
 }
 ],
@@ -1091,25 +1091,25 @@
 {
 "x": 86.5,
 "y": 48.0,
-"t": "This statue of Venus has Cupid's bow tied around it and a vine of roses climbing it, both signs of love.",
+"t": "Hint, hint: this statue of Venus has Cupid's bow tied around it and a vine of roses climbing it, both signs of love.",
 "src": "https://smarthistory.org/?p=4916"
 },
 {
 "x": 80.5,
 "y": 82.0,
-"t": "A little Cupid sits here with his quiver set down on the ground: on this island, love takes no effort.",
+"t": "Cupid's day off. A little Cupid sits here with his quiver set down on the ground: on this island, love takes no effort.",
 "src": "https://smarthistory.org/?p=4916"
 },
 {
 "x": 6.0,
 "y": 76.0,
-"t": "The golden boat's prow is a carved nude woman, and red silk drapes the whole front of the boat.",
+"t": "Fancy ride: the golden boat's prow is a carved nude woman, and red silk drapes the whole front of the boat.",
 "src": "https://smarthistory.org/?p=4916"
 },
 {
 "x": 15.0,
 "y": 45.0,
-"t": "This little putto carries a torch, and the flying cupids lead your eye off into the hazy distance.",
+"t": "Tour guides, with wings: this little putto carries a torch, and the flying cupids lead your eye off into the hazy distance.",
 "src": "https://smarthistory.org/?p=4916"
 }
 ],
@@ -1117,25 +1117,25 @@
 {
 "x": 23.4,
 "y": 45.8,
-"t": "This man at far left is thought to be Rubens himself. The painting is believed to celebrate his second marriage.",
+"t": "Spot him? This man at far left is thought to be Rubens himself. The painting is believed to celebrate his second marriage.",
 "src": "https://en.wikipedia.org/wiki/The_Garden_of_Love_(Rubens)"
 },
 {
 "x": 63.7,
 "y": 16.8,
-"t": "Under the portico, this man raises his hat to shield a woman from a spray of fountain water.",
+"t": "What a gentleman: under the portico, this man raises his hat to shield a woman from a spray of fountain water.",
 "src": "https://museodelprado.es/en/the-collection/art-work/the-garden-of-love/8c9e39be-c70c-403a-a386-e7609e7af236"
 },
 {
 "x": 85.2,
 "y": 18.3,
-"t": "This fountain is Venus seated on a fish, water streaming from her breasts: a symbol of childbearing.",
+"t": "Symbol spotting: this fountain is Venus seated on a fish, water streaming from her breasts: a symbol of childbearing.",
 "src": "https://en.wikipedia.org/wiki/The_Garden_of_Love_(Rubens)"
 },
 {
 "x": 97.5,
 "y": 30.0,
-"t": "That tail is a peacock's, the bird of Juno. Here it hints at marriage and motherhood.",
+"t": "Tail tells all: that tail is a peacock's, the bird of Juno. Here it hints at marriage and motherhood.",
 "src": "https://museodelprado.es/en/the-collection/art-work/the-garden-of-love/8c9e39be-c70c-403a-a386-e7609e7af236"
 }
 ],
@@ -1143,19 +1143,19 @@
 {
 "x": 46.5,
 "y": 76,
-"t": "Van Gogh borrowed these bold dark outlines on the branches from Japanese woodblock prints.",
+"t": "See the outlines? Van Gogh borrowed these bold dark outlines on the branches from Japanese woodblock prints.",
 "src": "https://vangoghmuseum.nl/en/collection/s0176V1962"
 },
 {
 "x": 59,
 "y": 62,
-"t": "These branches look like one tree, but Van Gogh expert Martin Bailey thinks they come from three different trees.",
+"t": "Plot twist: these branches look like one tree, but Van Gogh expert Martin Bailey thinks they come from three different trees.",
 "src": "https://www.theartnewspaper.com/2023/03/03/van-gogh-painted-his-lyrical-almond-blossom-to-herald-the-coming-of-spring"
 },
 {
 "x": 64,
 "y": 54,
-"t": "He likely began it around 19 February 1890, just after a warm spell made the almond buds burst open.",
+"t": "Perfect timing: he likely began it around 19 February 1890, just after a warm spell made the almond buds burst open.",
 "src": "https://www.theartnewspaper.com/2023/03/03/van-gogh-painted-his-lyrical-almond-blossom-to-herald-the-coming-of-spring"
 }
 ],
@@ -1163,13 +1163,13 @@
 {
 "x": 57.0,
 "y": 55.0,
-"t": "The pink came from red lake paints, which fade in light. Van Gogh knew it: 'paintings fade like flowers,' he noted.",
+"t": "Here the pink came from red lake paints, which fade in light. Van Gogh knew it: 'paintings fade like flowers,' he noted.",
 "src": "https://www.metmuseum.org/press-releases/van-gogh-irises-and-roses-2015-exhibitions"
 },
 {
 "x": 75.4,
 "y": 43.5,
-"t": "Cut roses wilt fast. Van Gogh said bouquets like this had to be painted 'in one go.'",
+"t": "Race against the clock: cut roses wilt fast. Van Gogh said bouquets like this had to be painted 'in one go.'",
 "src": "https://www.metmuseum.org/press-releases/van-gogh-irises-and-roses-2015-exhibitions"
 }
 ],
@@ -1177,19 +1177,19 @@
 {
 "x": 90.0,
 "y": 17.5,
-"t": "This little satyr blows a conch shell into Mars's ear, trying, and failing, to wake him.",
+"t": "Wakey wakey: this little satyr blows a conch shell into Mars's ear, trying, and failing, to wake him.",
 "src": "https://www.nationalgallery.org.uk/paintings/sandro-botticelli-venus-and-mars"
 },
 {
 "x": 96.5,
 "y": 83.2,
-"t": "Another satyr has crawled inside Mars's breastplate, tucked under his arm. Only his little hand peeks out.",
+"t": "Hide and seek: another satyr has crawled inside Mars's breastplate, tucked under his arm. Only his little hand peeks out.",
 "src": "https://en.wikipedia.org/wiki/Venus_and_Mars_(Botticelli)"
 },
 {
 "x": 66.4,
 "y": 12.2,
-"t": "These bushes are myrtle, Venus's plant and a sign of marriage. Some scholars see Medici laurel here too.",
+"t": "Garden of symbols: these bushes are myrtle, Venus's plant and a sign of marriage. Some scholars see Medici laurel here too.",
 "src": "https://en.wikipedia.org/wiki/Venus_and_Mars_(Botticelli)"
 }
 ],
@@ -1197,13 +1197,13 @@
 {
 "x": 44.0,
 "y": 54.5,
-"t": "A guitar like his had five pairs of gut strings, and its frets were gut too, tied around the neck.",
+"t": "Gutsy instrument: a guitar like his had five pairs of gut strings, and its frets were gut too, tied around the neck.",
 "src": "https://en.wikipedia.org/wiki/Baroque_guitar"
 },
 {
 "x": 61.0,
 "y": 85.0,
-"t": "The girl in yellow rests a notebook on her knee while the young man behind her leans in close.",
+"t": "Personal space, anyone? The girl in yellow rests a notebook on her knee while the young man behind her leans in close.",
 "src": "https://artsandculture.google.com/asset/the-love-lesson/wAHuosi_S7XV0g"
 }
 ],
@@ -1211,13 +1211,13 @@
 {
 "x": 24.6,
 "y": 86.0,
-"t": "This loose red rose seems ready to join the bowl. With the angled tabletop, it leads your eye into the picture.",
+"t": "Rogue rose: this loose red rose seems ready to join the bowl. With the angled tabletop, it leads your eye into the picture.",
 "src": "https://clarkart.edu/artpiece/detail/Bowl-of-Roses-on-a-Marble-Table-(1)"
 },
 {
 "x": 88.0,
 "y": 80.0,
-"t": "The marble tabletop barely registers: Fantin let it fade into the background so the roses take over.",
+"t": "Upstaged: the marble tabletop barely registers. Fantin let it fade into the background so the roses take over.",
 "src": "https://media.clarkart.edu/1955.920_EuroCat.pdf"
 }
 ],
@@ -1231,19 +1231,19 @@
 {
 "x": 35.5,
 "y": 71.8,
-"t": "Anna Kuerner, Karl's wife, wears the work pinafore and hat from Wyeth's 1971 painting The Kuerners.",
+"t": "Encore outfit: Anna Kuerner, Karl's wife, wears the work pinafore and hat from Wyeth's 1971 painting The Kuerners.",
 "src": "https://www.curatormagazine.com/shemaiah-gonzalez/snow-hill/"
 },
 {
 "x": 58.6,
 "y": 69.1,
-"t": "Bill Loper had one arm. Helga is holding on to the curve of his prosthetic hook.",
+"t": "Look closely: Bill Loper had one arm, and Helga is holding on to the curve of his prosthetic hook.",
 "src": "https://www.curatormagazine.com/shemaiah-gonzalez/snow-hill/"
 },
 {
 "x": 68.4,
 "y": 63.7,
-"t": "Helga Testorf posed for Wyeth for 15 years. When the pictures came out in 1986, she was on Time and Newsweek covers.",
+"t": "Helga Testorf posed for Wyeth for 15 years. Long sitting! When the pictures came out in 1986, she made Time and Newsweek covers.",
 "src": "https://en.wikipedia.org/wiki/Helga_Testorf"
 }
 ],
@@ -1251,7 +1251,7 @@
 {
 "x": 45.1,
 "y": 21.8,
-"t": "The pig on this sign is 'Paddy Maguire's Learned Pig Toby', billed as able to tell the hours of the day.",
+"t": "Meet 'Paddy Maguire's Learned Pig Toby', the pig on this sign, billed as able to tell the hours of the day. Who needs a clock?",
 "src": "https://core.ac.uk/download/223384803.pdf"
 }
 ],
@@ -1259,13 +1259,13 @@
 {
 "x": 41.8,
 "y": 14.5,
-"t": "It is an autumn evening, and the light falls on her from the left, making her the brightest figure on the bench.",
+"t": "Autumn evening light falls on her from the left, making her the brightest figure on the bench. Star of the bench!",
 "src": "https://en.wikipedia.org/wiki/In_a_Dublin_Park,_Light_and_Shade"
 },
 {
 "x": 90.6,
 "y": 27.0,
-"t": "Osborne nearly cropped this old man out of the picture: the boy has time in abundance, the old man has little.",
+"t": "Close call: Osborne nearly cropped this old man out of the picture. The boy has time in abundance, the old man has little.",
 "src": "https://en.wikipedia.org/wiki/In_a_Dublin_Park,_Light_and_Shade"
 }
 ],
@@ -1273,13 +1273,13 @@
 {
 "x": 39.0,
 "y": 72.0,
-"t": "The Lower Lake is Lough Leane, about 19 square km, the largest of Killarney's three lakes.",
+"t": "Meet Lough Leane, the Lower Lake: about 19 square km, the largest of Killarney's three lakes. Big kid on the block.",
 "src": "https://en.wikipedia.org/wiki/Lakes_of_Killarney"
 },
 {
 "x": 78.0,
 "y": 78.0,
-"t": "These waters hold two rare fish of conservation concern: the Killarney shad and the blunt-snouted Irish char.",
+"t": "VIP fish alert: these waters hold two rare fish of conservation concern, the Killarney shad and the blunt-snouted Irish char.",
 "src": "https://en.wikipedia.org/wiki/Lough_Leane"
 }
 ],
@@ -1287,13 +1287,13 @@
 {
 "x": 19,
 "y": 68.5,
-"t": "Knock Ninney means \"St. Ninnidh's hill\", after a 6th-century saint nicknamed the \"squinting saint\".",
+"t": "Name check: Knock Ninney means \"St. Ninnidh's hill\", after a 6th-century saint nicknamed the \"squinting saint\".",
 "src": "https://en.wikipedia.org/wiki/Knockninny"
 },
 {
 "x": 35.5,
 "y": 75.5,
-"t": "In 1739 a visitor praised a 3-mile avenue of wooded islands leading from Bellisle to \"the beautiful hill of Knockninny.\"",
+"t": "1739 rave review: a visitor praised a 3-mile avenue of wooded islands from Bellisle to \"the beautiful hill of Knockninny.\"",
 "src": "https://www.countrylife.co.uk/architecture/belle-isle-co-fermanagh-the-ups-and-downs-of-a-norther-irish-gem-223506"
 }
 ],
@@ -1301,19 +1301,19 @@
 {
 "x": 87.5,
 "y": 40.0,
-"t": "This plumed brass helmet is a band helmet from the soldier's own regiment, the 4th (Royal Irish) Dragoon Guards.",
+"t": "Fancy hat check: this plumed brass helmet is a band helmet from the soldier's own regiment, the 4th (Royal Irish) Dragoon Guards.",
 "src": "https://kildarelibraries.ie/ehistory/?p=926"
 },
 {
 "x": 18.0,
 "y": 47.5,
-"t": "This boy's trumpet is a rolled paper cone. Elsewhere the band has saucepan lid cymbals and a biscuit tin.",
+"t": "This boy's trumpet is a rolled paper cone. Elsewhere the band has saucepan lid cymbals and a biscuit tin. Kitchen rock!",
 "src": "https://kildarelibraries.ie/ehistory/?p=926"
 },
 {
 "x": 59.0,
 "y": 61.0,
-"t": "His drum is a wooden box, one of the real and makeshift instruments this pretend band plays.",
+"t": "His drum is a wooden box, one of the real and makeshift instruments this pretend band plays. Ba-dum-tss.",
 "src": "https://onlinecollection.nationalgallery.ie/objects/details/8520"
 }
 ],
@@ -1327,7 +1327,7 @@
 {
 "x": 49.3,
 "y": 38.0,
-"t": "Here the news comes by newspaper. The National Gallery of Ireland notes literacy and politics recurred in Irish art.",
+"t": "Extra, extra! Here the news comes by newspaper. The National Gallery of Ireland notes literacy and politics recurred in Irish art.",
 "src": "https://onlinecollection.nationalgallery.ie/objects/details/8679"
 }
 ],
@@ -1335,19 +1335,19 @@
 {
 "x": 38.0,
 "y": 72.0,
-"t": "James Wyatt drew this house in 1772. Thomas Cooley altered the design and finished it in 1784-85.",
+"t": "James Wyatt drew this house in 1772. Thomas Cooley altered the design and finished it in 1784-85. Group project!",
 "src": "https://www.archiseek.com/1772-mount-kennedy-newtownmountkennedy-co-wicklow/"
 },
 {
 "x": 49.0,
 "y": 66.0,
-"t": "Lt. General Robert Cuninghame, later Lord Rossmore, bought the estate in 1769. The Kennedys' 1670 house burned.",
+"t": "Title upgrade: Lt. General Robert Cuninghame, later Lord Rossmore, bought the estate in 1769. The Kennedys' 1670 house burned.",
 "src": "https://www.archiseek.com/1772-mount-kennedy-newtownmountkennedy-co-wicklow/"
 },
 {
 "x": 73.0,
 "y": 84.0,
-"t": "She rides sidesaddle. The second, lower pommel that let women gallop and jump safely came only in the 1830s.",
+"t": "She rides sidesaddle. The second, lower pommel that let women gallop and jump safely came only in the 1830s. Hold on tight!",
 "src": "https://en.wikipedia.org/wiki/Sidesaddle"
 }
 ],
@@ -1355,19 +1355,19 @@
 {
 "x": 49.5,
 "y": 14.5,
-"t": "This view of Gandon's Custom House did not last: in 1891 the Loopline railway bridge was built right across it.",
+"t": "Bridge photobomb: this view of Gandon's Custom House did not last. In 1891 the Loopline railway bridge was built right across it.",
 "src": "https://en.wikipedia.org/wiki/Dublin_Streets:_a_Vendor_of_Books"
 },
 {
 "x": 15.0,
 "y": 47.0,
-"t": "O'Connell Bridge, rebuilt in 1877-80, is about 50 m wide but spans only 45 m of river: wider than it is long.",
+"t": "Bridge riddle: O'Connell Bridge, rebuilt in 1877-80, is about 50 m wide but spans only 45 m of river: wider than it is long.",
 "src": "https://en.wikipedia.org/wiki/O%27Connell_Bridge"
 },
 {
 "x": 42.5,
 "y": 83.0,
-"t": "Her basket is still full of daffodils, a sign the flower sellers have had no luck finding buyers.",
+"t": "Her basket is still full of daffodils, a sign the flower sellers have had no luck finding buyers. Tough day at the office.",
 "src": "https://en.wikipedia.org/wiki/Dublin_Streets:_a_Vendor_of_Books"
 }
 ],
@@ -1375,25 +1375,25 @@
 {
 "x": 31.8,
 "y": 65.0,
-"t": "Judas sits in shadow, clutching a small bag, perhaps the silver paid for his betrayal. He tips over the salt cellar.",
+"t": "Spill alert: Judas sits in shadow, clutching a small bag, perhaps the silver paid for his betrayal. He tips over the salt cellar.",
 "src": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)"
 },
 {
 "x": 49.6,
 "y": 47.0,
-"t": "Every perspective line in the room converges here, on Jesus's head: it is the picture's vanishing point.",
+"t": "All roads lead here: every perspective line in the room converges on Jesus's head. It is the picture's vanishing point.",
 "src": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)"
 },
 {
 "x": 57.3,
 "y": 52.0,
-"t": "Thomas raises his index finger, foreshadowing his doubt about the Resurrection.",
+"t": "Point taken: Thomas raises his index finger, foreshadowing his doubt about the Resurrection.",
 "src": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)"
 },
 {
 "x": 50.8,
 "y": 84.0,
-"t": "In 1652 a doorway was cut right through the painting here. It was later bricked up, leaving this arch.",
+"t": "Ouch: in 1652 a doorway was cut right through the painting here. It was later bricked up, leaving this arch.",
 "src": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)"
 }
 ],
@@ -1401,19 +1401,19 @@
 {
 "x": 80.1,
 "y": 60.8,
-"t": "The scallop shell pinned to his coat is a pilgrim's badge. His flung-out arms echo the shape of the Cross.",
+"t": "Spot the shell: the scallop shell pinned to his coat is a pilgrim's badge. His flung-out arms echo the shape of the Cross.",
 "src": "https://www.nationalgallery.org.uk/paintings/michelangelo-merisi-da-caravaggio-the-supper-at-emmaus"
 },
 {
 "x": 62.5,
 "y": 82.4,
-"t": "The basket teeters over the table's edge, and its shadow on the cloth makes the shape of a fish, a symbol of Christ.",
+"t": "Shadow play: the basket teeters over the table's edge, and its shadow on the cloth forms a fish, a symbol of Christ.",
 "src": "https://www.nationalgallery.org.uk/paintings/michelangelo-merisi-da-caravaggio-the-supper-at-emmaus"
 },
 {
 "x": 20.7,
 "y": 62.6,
-"t": "Caravaggio gave this disciple a rip in his sleeve, right at the elbow that juts out toward us.",
+"t": "Mind the elbow: Caravaggio gave this disciple a rip in his sleeve, right at the elbow that juts out toward us.",
 "src": "https://www.nationalgallery.org.uk/paintings/michelangelo-merisi-da-caravaggio-the-supper-at-emmaus"
 },
 {
@@ -1427,7 +1427,7 @@
 {
 "x": 24,
 "y": 83.5,
-"t": "Christ carries a gardener's spade. In John's Gospel, Mary at first takes him for the gardener.",
+"t": "Christ carries a gardener's spade. In John's Gospel, Mary at first takes him for the gardener. Dressed for the part.",
 "src": "https://sammlung.staedelmuseum.de/en/work/christ-appears-in-front-of-mary-magdalene"
 },
 {
@@ -1441,19 +1441,19 @@
 {
 "x": 60.2,
 "y": 25.7,
-"t": "He carries a hoe because Mary first took him for the gardener. The tool itself isn't in the Gospel story.",
+"t": "Prop note: he carries a hoe because Mary first took him for the gardener. The tool itself isn't in the Gospel story.",
 "src": "https://www.christianiconography.info/Florence/sanMarco/noliMeTangereFraAngelico.html"
 },
 {
 "x": 74.5,
 "y": 23.5,
-"t": "A halo with a cross inside marks the Holy Trinity, most often Jesus. Mary Magdalene's halo has none.",
+"t": "Halo decoder: a halo with a cross inside marks the Holy Trinity, most often Jesus. Mary Magdalene's halo has none.",
 "src": "https://en.wikipedia.org/wiki/Halo_(religious_iconography)"
 },
 {
 "x": 95.3,
 "y": 85.2,
-"t": "These red flowers come in groups of five, seven times over, echoing the red wound marks on Christ's hand and foot.",
+"t": "Count them: these red flowers come in groups of five, seven times over, echoing the red wound marks on Christ's hand and foot.",
 "src": "https://artandtheology.org/2018/04/20/sowing-the-stigmata-a-reading-of-fra-angelicos-noli-me-tangere-by-georges-didi-huberman/"
 }
 ],
@@ -1461,7 +1461,7 @@
 {
 "x": 3.6,
 "y": 69.5,
-"t": "Two rabbits face off on this path below the cherubs' cloud. Mantegna put more of them play-fighting by the stream.",
+"t": "Bunny standoff: two rabbits face off on this path below the cherubs' cloud. Mantegna put more of them play-fighting by the stream.",
 "src": "https://www.nationalgallery.org.uk/paintings/andrea-mantegna-the-agony-in-the-garden"
 },
 {
@@ -1473,7 +1473,7 @@
 {
 "x": 50.6,
 "y": 42.7,
-"t": "Atop this column stands a knight on horseback, covered in gold leaf.",
+"t": "Bling alert: atop this column stands a knight on horseback, covered in gold leaf.",
 "src": "https://www.nationalgallery.org.uk/paintings/andrea-mantegna-the-agony-in-the-garden"
 }
 ],
@@ -1481,25 +1481,25 @@
 {
 "x": 69.6,
 "y": 22.7,
-"t": "This hawk is seizing a duck, read as good against evil, or as sacrifice for the flock like Christ.",
+"t": "Bird drama: this hawk is seizing a duck, read as good against evil, or as sacrifice for the flock like Christ.",
 "src": "https://www.visitflorence.com/what-to-see-in-florence/last-supper-at-ognissanti-church.html"
 },
 {
 "x": 82.0,
 "y": 42.0,
-"t": "The orange and cedar trees evoke Paradise; this palm and the cypresses foretell martyrdom and death.",
+"t": "Tree talk: the orange and cedar trees evoke Paradise; this palm and the cypresses foretell martyrdom and death.",
 "src": "https://www.visitflorence.com/what-to-see-in-florence/last-supper-at-ognissanti-church.html"
 },
 {
 "x": 55.0,
 "y": 80.0,
-"t": "Judas sits alone on the near side of the table, on a stool lower than the others.",
+"t": "Odd one out: Judas sits alone on the near side of the table, on a stool lower than the others.",
 "src": "https://www.visitflorence.com/what-to-see-in-florence/last-supper-at-ognissanti-church.html"
 },
 {
 "x": 88.0,
 "y": 84.0,
-"t": "The tablecloth is finely embroidered, with a border of little dragons.",
+"t": "The tablecloth is finely embroidered, with a border of little dragons. Fancy linens!",
 "src": "https://www.visitflorence.com/what-to-see-in-florence/last-supper-at-ognissanti-church.html"
 }
 ],
@@ -1507,7 +1507,7 @@
 {
 "x": 62.5,
 "y": 52.0,
-"t": "The two thieves ride to execution in this cart, clutching crucifixes and confessing to priests: an anachronism.",
+"t": "Time slip: the two thieves ride to execution in this cart, clutching crucifixes and confessing to priests, an anachronism.",
 "src": "https://en.wikipedia.org/wiki/The_Procession_to_Calvary_(Bruegel)"
 },
 {
@@ -1533,7 +1533,7 @@
 {
 "x": 39.5,
 "y": 54.0,
-"t": "Christ stands before Pilate. Up on a window ledge to the left, a rooster nods to Peter's denial.",
+"t": "Christ stands before Pilate. Feathered clue: up on a window ledge to the left, a rooster nods to Peter's denial.",
 "src": "https://it.wikipedia.org/wiki/Passione_di_Torino"
 },
 {
@@ -1545,7 +1545,7 @@
 {
 "x": 95.2,
 "y": 87.5,
-"t": "Maria Baroncelli married Portinari in 1470. No child is shown, which helps date the panel to about 1471.",
+"t": "Maria Baroncelli married Portinari in 1470. No child is shown, which helps date the panel to about 1471. Detective work!",
 "src": "https://it.wikipedia.org/wiki/Passione_di_Torino"
 }
 ],
@@ -1559,13 +1559,13 @@
 {
 "x": 42.0,
 "y": 71.0,
-"t": "Art historian Dmitri Sarabianov pointed out this old man carrying his icon upside down.",
+"t": "Art historian Dmitri Sarabianov pointed out this old man carrying his icon upside down. Whoops, wrong way up.",
 "src": "https://gurneyjourney.blogspot.com/2010/01/perovs-easter-procession.html?m=1"
 },
 {
 "x": 37.5,
 "y": 33.0,
-"t": "Banners like this are called gonfalons. Amid the tipsy procession, God's all-seeing eye still looks out from it.",
+"t": "Word of the day: banners like this are called gonfalons. Amid the tipsy procession, God's all-seeing eye still looks out from it.",
 "src": "https://mydailyartdisplay.uk/tag/peredvizhniki/"
 }
 ],
@@ -1573,19 +1573,19 @@
 {
 "x": 3.8,
 "y": 78.0,
-"t": "The donor Pieter Bultinc kneels here with his son. His wife Katalijne kneels at the far lower right.",
+"t": "Family portrait: the donor Pieter Bultinc kneels here with his son. His wife Katalijne kneels at the far lower right.",
 "src": "https://mydailyartdisplay.uk/2010/11/19/"
 },
 {
 "x": 61.3,
 "y": 11.5,
-"t": "The Three Kings' story ends here, with the voyage home by sea.",
+"t": "The Three Kings' story ends here, with the voyage home by sea. Bon voyage!",
 "src": "https://www.sammlung.pinakothek.de/en/artwork/k2xnBroxPd/hans-memling/die-sieben-freuden-mariens"
 },
 {
 "x": 86.3,
 "y": 76.3,
-"t": "Christ steps from his sealed tomb as the guards sleep: one of 25 episodes Memling packed into this one panel.",
+"t": "Christ steps from his sealed tomb as the guards sleep: one of 25 episodes Memling packed into this one panel. Busy panel!",
 "src": "https://www.wikiwand.com/en/articles/Advent_and_Triumph_of_Christ"
 }
 ],
@@ -1593,19 +1593,19 @@
 {
 "x": 76,
 "y": 35.6,
-"t": "Flowers spill from the nymph Chloris's mouth: the sign she is turning into Flora, goddess of spring.",
+"t": "Flowers spill from the nymph Chloris's mouth: the sign she is turning into Flora, goddess of spring. Say it with flowers.",
 "src": "https://en.wikipedia.org/wiki/Primavera_(Botticelli)"
 },
 {
 "x": 66.6,
 "y": 30.6,
-"t": "Flora's smile was very unusual in paintings made at this date.",
+"t": "Say cheese: Flora's smile was very unusual in paintings made at this date.",
 "src": "https://en.wikipedia.org/wiki/Primavera_(Botticelli)"
 },
 {
 "x": 69,
 "y": 7.5,
-"t": "Venus's grove is orange trees, a Medici symbol. The fruit recalls the golden balls on the Medici coat of arms.",
+"t": "Product placement: Venus's grove is orange trees, a Medici symbol. The fruit recalls the golden balls on the Medici coat of arms.",
 "src": "https://en.wikipedia.org/wiki/Primavera_(Botticelli)"
 },
 {
@@ -1619,19 +1619,19 @@
 {
 "x": 26.6,
 "y": 75.0,
-"t": "His cap and sleeveless vest mark him as likely a laborer, lounging near a gentleman in a top hat.",
+"t": "Dress code: his cap and sleeveless vest mark him as likely a laborer, lounging near a gentleman in a top hat.",
 "src": "https://news.artnet.com/art-world/three-things-seurats-a-sunday-on-la-grande-jatte-2127114"
 },
 {
 "x": 38.0,
 "y": 66.0,
-"t": "Seurat dotted this sunlit grass with bright zinc yellow. It has dulled to ochre brown, a change seen as early as 1892.",
+"t": "Plot twist: Seurat dotted this sunlit grass with bright zinc yellow. It has dulled to ochre brown, a change seen as early as 1892.",
 "src": "https://colourlex.com/project/seurat-la-grande-jatte/"
 },
 {
 "x": 44.6,
 "y": 79.0,
-"t": "No black paint here: Seurat built this dark dog from ultramarine blue and red lake. He seldom used pure black.",
+"t": "No black paint here: Seurat built this dark dog from ultramarine blue and red lake. He seldom used pure black. Good dog.",
 "src": "https://colourlex.com/project/seurat-la-grande-jatte/"
 }
 ],
@@ -1653,7 +1653,7 @@
 {
 "x": 66.5,
 "y": 35.0,
-"t": "Van Gogh called these \"violet irises.\" His red, geranium lake, faded in the light, and left them looking blue.",
+"t": "Plot twist: Van Gogh called these \"violet irises.\" His red, geranium lake, faded in the light, and left them looking blue.",
 "src": "https://www.getty.edu/news/getty-investigates-color-change-of-van-goghs-irises/"
 }
 ],
@@ -1669,13 +1669,13 @@
 {
 "x": 45.0,
 "y": 25.0,
-"t": "No leaves yet among these blossoms, a sign Van Gogh painted the trees just after they flowered.",
+"t": "Early bird: no leaves yet among these blossoms, a sign Van Gogh painted the trees just after they flowered.",
 "src": "https://en.wikipedia.org/wiki/Flowering_Orchards"
 },
 {
 "x": 43.8,
 "y": 79.0,
-"t": "Van Gogh's brushstrokes here run up and down, following the direction of the vertical trunk.",
+"t": "Going with the grain: Van Gogh's brushstrokes here run up and down, following the direction of the vertical trunk.",
 "src": "https://en.wikipedia.org/wiki/Flowering_Orchards"
 }
 ],
@@ -1683,13 +1683,13 @@
 {
 "x": 52,
 "y": 30,
-"t": "Monet made five bulb-field pictures on a ten-day trip near Leiden. Three of them include windmills.",
+"t": "Monet made five bulb-field pictures on a ten-day trip near Leiden. Three of them include windmills. Busy trip!",
 "src": "https://media.clarkart.edu/1955.615_EuroCat.pdf"
 },
 {
 "x": 18,
 "y": 87,
-"t": "Monet said the huge fields in full flower were \"quite admirable, but drive the poor painter mad.\"",
+"t": "Monet said the huge fields in full flower were \"quite admirable, but drive the poor painter mad.\" Relatable.",
 "src": "https://media.clarkart.edu/1955.615_EuroCat.pdf"
 }
 ],
@@ -1697,7 +1697,7 @@
 {
 "x": 60.0,
 "y": 22.0,
-"t": "Van Gogh laid these blossoms on so thick he asked Theo to shave some off. Sharp ridges of paint still remain.",
+"t": "Paint pile-up: Van Gogh laid these blossoms on so thick he asked Theo to shave some off. Sharp ridges of paint still remain.",
 "src": "https://en.wikipedia.org/wiki/Flowering_Orchards"
 },
 {
@@ -1709,7 +1709,7 @@
 {
 "x": 22.0,
 "y": 84.0,
-"t": "The grass is short dabs of separate colors laid side by side, an Impressionist technique.",
+"t": "The grass is short dabs of separate colors laid side by side, an Impressionist technique. Dab-ulous.",
 "src": "https://en.wikipedia.org/wiki/Flowering_Orchards"
 }
 ],
@@ -1717,7 +1717,7 @@
 {
 "x": 20.0,
 "y": 48.5,
-"t": "\"A St Nicolas\" was a wine and spirits shop. The building still stands; today it is the café Le Brazza.",
+"t": "\"A St Nicolas\" was a wine and spirits shop. The building still stands; today it is the café Le Brazza. Cheers to that.",
 "src": "https://fr.wikipedia.org/wiki/L%27Inondation_%C3%A0_Port-Marly"
 }
 ],
@@ -1725,25 +1725,25 @@
 {
 "x": 57.0,
 "y": 19.0,
-"t": "This flag didn't exist yet in December 1776. Congress adopted the Stars and Stripes in June 1777.",
+"t": "Time-traveling flag: this flag didn't exist yet in December 1776. Congress adopted the Stars and Stripes in June 1777.",
 "src": "https://en.wikipedia.org/wiki/Flag_Resolution_of_1777"
 },
 {
 "x": 44.0,
 "y": 38.0,
-"t": "The 1853 exhibition catalogue names the man holding the flag as Lieutenant James Monroe.",
+"t": "Flag bearer ID: the 1853 exhibition catalogue names the man holding the flag as Lieutenant James Monroe.",
 "src": "https://en.wikipedia.org/wiki/Washington_Crossing_the_Delaware_(1851_painting)"
 },
 {
 "x": 87.5,
 "y": 61.0,
-"t": "The man at the stern wears what looks like Native American dress, one of many peoples Leutze put aboard.",
+"t": "Full boat: the man at the stern wears what looks like Native American dress, one of many peoples Leutze put aboard.",
 "src": "https://en.wikipedia.org/wiki/Washington_Crossing_the_Delaware_(1851_painting)"
 },
 {
 "x": 62.0,
 "y": 87.5,
-"t": "The real boats were far bigger, 40 to 60 feet long, and carried horses and heavy cannon.",
+"t": "Reality check: the real boats were far bigger, 40 to 60 feet long, and carried horses and heavy cannon.",
 "src": "https://en.wikipedia.org/wiki/Washington_Crossing_the_Delaware_(1851_painting)"
 }
 ],
@@ -1757,13 +1757,13 @@
 {
 "x": 24.0,
 "y": 48.0,
-"t": "Inside, a steam engine pumped water up into two wooden tanks in the building's domed top.",
+"t": "Old-school plumbing: inside, a steam engine pumped water up into two wooden tanks in the building's domed top.",
 "src": "https://waterhistoryphl.org/articles/graf-philadelphia-water-works-history/the-centre-square-works-1801"
 },
 {
 "x": 7.0,
 "y": 84.0,
-"t": "A street vendor sells food and beer here. Her drink stand is read as Krimmel's warning against alcohol.",
+"t": "A street vendor sells food and beer here. Her drink stand is read as Krimmel's warning against alcohol. Cautionary tale!",
 "src": "https://en.wikipedia.org/wiki/Fourth_of_July_Celebration_in_Centre_Square"
 }
 ],
@@ -1771,7 +1771,7 @@
 {
 "x": 47.3,
 "y": 23.7,
-"t": "Trumbull hung captured British flags here, believing such trophies were probably displayed in the room.",
+"t": "Educated guess: Trumbull hung captured British flags here, believing such trophies were probably displayed in the room.",
 "src": "https://www.aoc.gov/explore-capitol-campus/art/declaration-independence"
 },
 {
@@ -1783,13 +1783,13 @@
 {
 "x": 92.5,
 "y": 25.0,
-"t": "Trumbull covered the windows with heavy drapes like these. The real room had venetian blinds.",
+"t": "Artistic license: Trumbull covered the windows with heavy drapes like these. The real room had venetian blinds.",
 "src": "https://www.aoc.gov/explore-capitol-campus/art/declaration-independence"
 },
 {
 "x": 82.5,
 "y": 72.0,
-"t": "Trumbull painted fancier furniture than the room likely had. Similar chairs appear in his Washington resigning scene.",
+"t": "Upgrade: Trumbull painted fancier furniture than the room likely had. Similar chairs appear in his Washington resigning scene.",
 "src": "https://www.aoc.gov/explore-capitol-campus/art/declaration-independence"
 }
 ],
@@ -1797,25 +1797,25 @@
 {
 "x": 47.0,
 "y": 50.0,
-"t": "In red, convention secretary William Jackson holds up four fingers, apparently counting votes.",
+"t": "Count with me: in red, convention secretary William Jackson holds up four fingers, apparently counting votes.",
 "src": "https://en.wikipedia.org/wiki/Scene_at_the_Signing_of_the_Constitution_of_the_United_States"
 },
 {
 "x": 88.0,
 "y": 18.0,
-"t": "Christy said these are the Stars and Stripes, a Maryland dragoon flag and Massachusetts and New Hampshire colors.",
+"t": "Flag lineup: Christy said these are the Stars and Stripes, a Maryland dragoon flag and Massachusetts and New Hampshire colors.",
 "src": "https://en.wikipedia.org/wiki/Scene_at_the_Signing_of_the_Constitution_of_the_United_States"
 },
 {
 "x": 76.0,
 "y": 62.0,
-"t": "Christy borrowed Washington's breeches from the Smithsonian to paint these.",
+"t": "Borrowed pants! Christy borrowed Washington's breeches from the Smithsonian to paint these.",
 "src": "https://en.wikipedia.org/wiki/Scene_at_the_Signing_of_the_Constitution_of_the_United_States"
 },
 {
 "x": 70.5,
 "y": 51.0,
-"t": "On the desk sits the silver Syng inkstand, made in 1752. It was used to sign the Declaration in 1776, too.",
+"t": "On the desk sits the silver Syng inkstand, made in 1752. It was used to sign the Declaration in 1776, too. Busy inkstand!",
 "src": "https://en.wikipedia.org/wiki/Syng_inkstand"
 }
 ],
@@ -1823,19 +1823,19 @@
 {
 "x": 41,
 "y": 67,
-"t": "General Charles O'Hara led the British line out and handed over the sword in Cornwallis's place.",
+"t": "Plot twist: General Charles O'Hara led the British line out and handed over the sword in Cornwallis's place.",
 "src": "https://en.wikipedia.org/wiki/Surrender_of_Lord_Cornwallis"
 },
 {
 "x": 79,
 "y": 21,
-"t": "The Americans line up under the Stars and Stripes; the French face them under the white Bourbon royal banner.",
+"t": "Flag face-off: the Americans line up under the Stars and Stripes; the French face them under the white Bourbon royal banner.",
 "src": "https://en.wikipedia.org/wiki/Surrender_of_Lord_Cornwallis"
 },
 {
 "x": 34.5,
 "y": 55,
-"t": "Trumbull went to Yorktown in 1791 to sketch this landscape at the real surrender site.",
+"t": "Trumbull went to Yorktown in 1791 to sketch this landscape at the real surrender site. Location scouting, 1791 style.",
 "src": "https://en.wikipedia.org/wiki/Surrender_of_Lord_Cornwallis"
 }
 ],
@@ -1843,25 +1843,25 @@
 {
 "x": 8.6,
 "y": 42.3,
-"t": "Terrapin Tower, built in 1833: a spiral stair led to its viewing deck. Its owners blew it up in 1873.",
+"t": "Terrapin Tower, built in 1833: a spiral stair led to its viewing deck. Its owners blew it up in 1873. Dramatic exit.",
 "src": "https://en.wikipedia.org/wiki/Terrapin_Point"
 },
 {
 "x": 37.0,
 "y": 67.0,
-"t": "John Ruskin admired this rainbow. At first he thought it was real light from a window falling on the canvas.",
+"t": "John Ruskin admired this rainbow, at first thinking it was real light from a window falling on the canvas. Convincing!",
 "src": "https://en.wikipedia.org/wiki/Niagara_(painting)"
 },
 {
 "x": 17.0,
 "y": 87.5,
-"t": "This is a whole uprooted tree, roots and all, in the rapids. It's the only foreground object, there for scale.",
+"t": "Yes, this is a whole uprooted tree, roots and all, in the rapids. It's the only foreground object, there for scale.",
 "src": "https://en.wikipedia.org/wiki/Niagara_(painting)"
 },
 {
 "x": 75.0,
 "y": 15.0,
-"t": "Church reworked this sky in 1886, nearly 30 years after he first painted it.",
+"t": "Church reworked this sky in 1886, nearly 30 years after he first painted it. Talk about a long project.",
 "src": "https://en.wikipedia.org/wiki/Niagara_(painting)"
 }
 ],
@@ -1869,13 +1869,13 @@
 {
 "x": 61.7,
 "y": 49.4,
-"t": "These logging scars spell Noah in Hebrew. Read upside down, they spell Shaddai, 'The Almighty'.",
+"t": "Hidden message: these logging scars spell Noah in Hebrew. Read upside down, they spell Shaddai, 'The Almighty'.",
 "src": "https://en.wikipedia.org/wiki/The_Oxbow"
 },
 {
 "x": 78.0,
 "y": 68.0,
-"t": "In 1840, four years after this painting, floodwaters cut through the bend's narrow neck, cutting off this loop.",
+"t": "Spoiler: in 1840, four years after this painting, floodwaters cut through the bend's narrow neck, cutting off this loop.",
 "src": "https://en.wikipedia.org/wiki/The_Oxbow_(Connecticut_River)"
 }
 ],
@@ -1895,7 +1895,7 @@
 {
 "x": 84.5,
 "y": 15.0,
-"t": "To paint these peaks, Leutze traveled to the Colorado region in summer 1861 to sketch the Rocky Mountains.",
+"t": "To paint these peaks, Leutze traveled to the Colorado region in summer 1861 to sketch the Rocky Mountains. Field trip!",
 "src": "https://aoc.gov/explore-capitol-campus/art/westward-course-empire-takes-its-way"
 }
 ],
@@ -1903,25 +1903,25 @@
 {
 "x": 8.0,
 "y": 52.0,
-"t": "Willy Lott, the tenant farmer who lived here, reportedly spent only four nights of his life away from this house.",
+"t": "Homebody alert: Willy Lott, the tenant farmer who lived here, reportedly spent only four nights of his life away from this house.",
 "src": "https://en.wikipedia.org/wiki/Willy_Lott%27s_Cottage"
 },
 {
 "x": 31.2,
 "y": 78.0,
-"t": "A woman kneels on a wooden platform jutting into the river, filling a jug with water.",
+"t": "Water run: a woman kneels on a wooden platform jutting into the river, filling a jug with water.",
 "src": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain"
 },
 {
 "x": 62.5,
 "y": 84.0,
-"t": "This man points to a gap in the far bank where the cart can ford the river.",
+"t": "Shortcut spotted: this man points to a gap in the far bank where the cart can ford the river.",
 "src": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain"
 },
 {
 "x": 88.4,
 "y": 78.5,
-"t": "A man in a black hat with a fishing rod pushes through the reeds toward a small moored rowing boat.",
+"t": "Spot him? A man in a black hat with a fishing rod pushes through the reeds toward a small moored rowing boat.",
 "src": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain"
 }
 ],
@@ -1929,25 +1929,25 @@
 {
 "x": 64.0,
 "y": 62.0,
-"t": "This shade tree is a pear tree. Nine harvesters rest and eat their midday meal beneath it.",
+"t": "Lunch break: this shade tree is a pear tree. Nine harvesters rest and eat their midday meal beneath it.",
 "src": "https://www.metmuseum.org/perspectives/patrick-bringley-harvesters"
 },
 {
 "x": 77.5,
 "y": 70.0,
-"t": "Bent over to gather sheaves, this woman makes a triangle shape that echoes the wheat she is binding.",
+"t": "Geometry class: bent over to gather sheaves, this woman makes a triangle shape that echoes the wheat she is binding.",
 "src": "https://www.metmuseum.org/art/collection/search/435809"
 },
 {
 "x": 75.5,
 "y": 85.0,
-"t": "Bread was the staple, but these harvesters are eating wheaten porridge from bowls.",
+"t": "Bread was the staple, but these harvesters are eating wheaten porridge from bowls. A lunchtime plot twist.",
 "src": "https://www.metmuseum.org/art/collection/search/435809"
 },
 {
 "x": 34.0,
 "y": 77.0,
-"t": "The wheat stands as high as this man carrying jugs: historian Linda Civitello calls it 'enormous wheat'.",
+"t": "The wheat stands as high as this man carrying jugs: historian Linda Civitello calls it 'enormous wheat'. Fair call.",
 "src": "https://www.metmuseum.org/art/collection/search/435809"
 }
 ],
@@ -1955,19 +1955,19 @@
 {
 "x": 35,
 "y": 68,
-"t": "The woman at the fence is probably Jeanne-Marguerite Lecadre, the wife of Monet's cousin.",
+"t": "Family cameo: the woman at the fence is probably Jeanne-Marguerite Lecadre, the wife of Monet's cousin.",
 "src": "https://en.wikipedia.org/wiki/Garden_at_Sainte-Adresse"
 },
 {
 "x": 73,
 "y": 8,
-"t": "Monet called this \"the Chinese painting in which there are flags.\" Renoir called it \"the Japanese painting.\"",
+"t": "Monet called this \"the Chinese painting in which there are flags.\" Renoir called it \"the Japanese painting.\" Agree to disagree.",
 "src": "https://en.wikipedia.org/wiki/Garden_at_Sainte-Adresse"
 },
 {
 "x": 60,
 "y": 47,
-"t": "A Hokusai print of a temple terrace looking out on water may have inspired this view. Monet's copy is at Giverny.",
+"t": "Muse alert: a Hokusai print of a temple terrace looking out on water may have inspired this view. Monet's copy is at Giverny.",
 "src": "https://en.wikipedia.org/wiki/Garden_at_Sainte-Adresse"
 }
 ],
@@ -1975,19 +1975,19 @@
 {
 "x": 27.5,
 "y": 56.0,
-"t": "Homer first painted a boy sitting here in the bow, then replaced him with this anchor, a symbol of hope.",
+"t": "Swap alert: Homer first painted a boy sitting here in the bow, then replaced him with this anchor, a symbol of hope.",
 "src": "https://www.nga.gov/stories/articles/new-view-americas-centennial-winslow-homer-breezing-up"
 },
 {
 "x": 51.6,
 "y": 83.2,
-"t": "In an earlier version this boat was named Flirt. Homer renamed it Gloucester for this painting.",
+"t": "In an earlier version this boat was named Flirt. Homer renamed it Gloucester for this painting. Less flirty.",
 "src": "https://www.nga.gov/stories/articles/new-view-americas-centennial-winslow-homer-breezing-up"
 },
 {
 "x": 89.8,
 "y": 62.6,
-"t": "Homer first painted two schooners out here, then painted one over. Infrared imaging found it.",
+"t": "Homer first painted two schooners out here, then painted one over. Infrared imaging found it. Busted.",
 "src": "https://en.wikipedia.org/wiki/Breezing_Up_(A_Fair_Wind)"
 }
 ],
@@ -1995,25 +1995,25 @@
 {
 "x": 31.5,
 "y": 82.0,
-"t": "A bell buoy warns of hidden hazards or channel edges. The swell rocks it and rings the copper-green bell inside.",
+"t": "Ding ding: a bell buoy warns of hidden hazards or channel edges. The swell rocks it and rings the copper-green bell inside.",
 "src": "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-ground-swell-1939"
 },
 {
 "x": 54.7,
 "y": 13.7,
-"t": "Feathery cirrus clouds like these often come before a change in weather, forming at the edges of storms.",
+"t": "Weather report: feathery cirrus clouds like these often come before a change in weather, forming at the edges of storms.",
 "src": "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-ground-swell-1939"
 },
 {
 "x": 82.0,
 "y": 30.5,
-"t": "Hopper laid this sail on thickly with a palette knife, and drew the boat's rigging in pencil graphite.",
+"t": "Hopper laid this sail on thickly with a palette knife, and drew the boat's rigging in pencil graphite. Mixed media!",
 "src": "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-ground-swell-1939"
 },
 {
 "x": 61.3,
 "y": 71.0,
-"t": "Hopper's record book lists her outfit: \"Red headkerchief & halter on girl & dark slacks.\"",
+"t": "Fashion notes! Hopper's record book lists her outfit: \"Red headkerchief & halter on girl & dark slacks.\"",
 "src": "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-ground-swell-1939"
 }
 ],
@@ -2027,13 +2027,13 @@
 {
 "x": 5.0,
 "y": 50.0,
-"t": "Swimmers in the Seine. Monet's letter from that summer of 1869 mentions 'the baths of La Grenouillere'.",
+"t": "Splash zone: swimmers in the Seine. Monet's letter from that summer of 1869 mentions 'the baths of La Grenouillere'.",
 "src": "https://en.wikipedia.org/wiki/La_Grenouill%C3%A8re_(Monet)"
 },
 {
 "x": 75.0,
 "y": 48.0,
-"t": "Gangplanks like this tied the little island to the floating cafe and to the Ile de la Grenouillere.",
+"t": "Gangplanks like this tied the little island to the floating cafe and to the Ile de la Grenouillere. Mind your step.",
 "src": "https://en.wikipedia.org/wiki/La_Grenouill%C3%A8re_(Renoir)"
 }
 ],
@@ -2041,13 +2041,13 @@
 {
 "x": 95.0,
 "y": 50.5,
-"t": "This walkway ran from the riverbank to a tiny island nicknamed the Camembert, just past the right edge.",
+"t": "Cheese, please: this walkway ran from the riverbank to a tiny island nicknamed the Camembert, just past the right edge.",
 "src": "https://www.nationalgallery.org.uk/paintings/claude-monet-bathers-at-la-grenouillere"
 },
 {
 "x": 82.0,
 "y": 30.0,
-"t": "These women wear dark knee-length bathing suits, hair tied up in scarves, and chat with a man in a brimmed hat.",
+"t": "Style check: these women wear dark knee-length bathing suits, hair tied up in scarves, and chat with a man in a brimmed hat.",
 "src": "https://www.nationalgallery.org.uk/paintings/claude-monet-bathers-at-la-grenouillere"
 }
 ],
@@ -2055,19 +2055,19 @@
 {
 "x": 87.0,
 "y": 64.0,
-"t": "Seurat went back later and reworked this orange hat with spots of yellow and blue.",
+"t": "Touch-up time: Seurat went back later and reworked this orange hat with spots of yellow and blue.",
 "src": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres"
 },
 {
 "x": 77.0,
 "y": 38.8,
-"t": "A well-off couple is ferried across the river in a boat flying the French tricolour flag.",
+"t": "VIP crossing: a well-off couple is ferried across the river in a boat flying the French tricolour flag.",
 "src": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres"
 },
 {
 "x": 40.0,
 "y": 30.5,
-"t": "A railway bridge partly hides a road bridge beside it. The low white plume of steam marks a passing train.",
+"t": "Peekaboo: a railway bridge partly hides a road bridge beside it. The low white plume of steam marks a passing train.",
 "src": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres"
 },
 {
@@ -2081,7 +2081,7 @@
 {
 "x": 94.0,
 "y": 41.0,
-"t": "On race Sundays, crowds of strollers like this figure flocked to the riverbank at Argenteuil.",
+"t": "Race day! On race Sundays, crowds of strollers like this figure flocked to the riverbank at Argenteuil.",
 "src": "https://www.musee-orsay.fr/fr/oeuvres/regates-argenteuil-1089"
 },
 {
@@ -2121,7 +2121,7 @@
 {
 "x": 49.5,
 "y": 68,
-"t": "The abbey's tall Gothic window has lost all its glass. Only the stone tracery is left.",
+"t": "The abbey's tall Gothic window has lost all its glass. Only the stone tracery is left. Breezy.",
 "src": "https://en.wikipedia.org/wiki/The_Abbey_in_the_Oakwood"
 },
 {
@@ -2135,19 +2135,19 @@
 {
 "x": 58.0,
 "y": 77.0,
-"t": "That's Ichabod's saddle falling off: its girths gave way mid-chase. It was Hans Van Ripper's borrowed Sunday saddle.",
+"t": "Uh oh. That's Ichabod's saddle falling off: its girths gave way mid-chase. It was Hans Van Ripper's borrowed Sunday saddle.",
 "src": "https://www.gutenberg.org/files/41/41-h/41-h.htm"
 },
 {
 "x": 75.0,
 "y": 56.5,
-"t": "Ichabod's borrowed horse, Gunpowder, was 'a broken-down plow-horse' that had outlived all but its viciousness.",
+"t": "Meet Gunpowder, Ichabod's borrowed horse: 'a broken-down plow-horse' that had outlived all but its viciousness.",
 "src": "https://www.gutenberg.org/files/41/41-h/41-h.htm"
 },
 {
 "x": 92.0,
 "y": 54.0,
-"t": "In the distance is the Old Dutch Church. Ichabod raced for the bridge near it, which the ghost could not cross.",
+"t": "In the distance is the Old Dutch Church. Ichabod raced for the bridge near it, which the ghost could not cross. Safe zone!",
 "src": "https://en.wikipedia.org/wiki/The_Headless_Horseman_Pursuing_Ichabod_Crane"
 }
 ],
@@ -2155,19 +2155,19 @@
 {
 "x": 59.8,
 "y": 56.9,
-"t": "That bright point near the moon is the evening star, the planet Venus. The men are gazing at both.",
+"t": "Double feature: that bright point near the moon is the evening star, the planet Venus. The men are gazing at both.",
 "src": "https://en.wikipedia.org/wiki/Two_Men_Contemplating_the_Moon"
 },
 {
 "x": 47.1,
 "y": 59.2,
-"t": "Look closely: the moon's dark side glows faintly. That's earthshine, sunlight bounced off the Earth.",
+"t": "Look closely: the moon's dark side glows faintly. That's earthshine, sunlight bounced off the Earth. Cosmic bank shot.",
 "src": "https://en.wikipedia.org/wiki/Two_Men_Contemplating_the_Moon"
 },
 {
 "x": 28.1,
 "y": 58.0,
-"t": "His cape and beret are \"Old German\" dress, a patriotic style banned under the Carlsbad Decrees of 1819.",
+"t": "Fashion statement: his cape and beret are \"Old German\" dress, a patriotic style banned under the Carlsbad Decrees of 1819.",
 "src": "https://en.wikipedia.org/wiki/Two_Men_Contemplating_the_Moon"
 },
 {
@@ -2181,13 +2181,13 @@
 {
 "x": 77.8,
 "y": 36.0,
-"t": "This dial glows because it was lit from behind, at first by gas lamps. Each dial holds 324 pieces of opal glass.",
+"t": "Glow-up: this dial glows because it was lit from behind, at first by gas lamps. Each dial holds 324 pieces of opal glass.",
 "src": "https://en.wikipedia.org/wiki/Big_Ben"
 },
 {
 "x": 40.0,
 "y": 64.5,
-"t": "Westminster Bridge opened in 1862. It is painted green to match the leather seats of the House of Commons.",
+"t": "Westminster Bridge opened in 1862. It is painted green to match the leather seats of the House of Commons. Coordinated!",
 "src": "https://en.wikipedia.org/wiki/Westminster_Bridge"
 }
 ],
@@ -2195,7 +2195,7 @@
 {
 "x": 59.8,
 "y": 85.3,
-"t": "The sale catalogue describes fishermen and their wives idling away the last hours of the day on the quayside.",
+"t": "Quitting time: the sale catalogue describes fishermen and their wives idling away the last hours of the day on the quayside.",
 "src": "https://www.sothebys.com/en/auctions/ecatalogue/2012/british-irish-art/lot.3.html"
 }
 ],
@@ -2203,19 +2203,19 @@
 {
 "x": 50.5,
 "y": 72.0,
-"t": "Two sailboats are moored by a sandbar used for loading and unloading boats, just below where Van Gogh stood.",
+"t": "Parking spot: two sailboats are moored by a sandbar used for loading and unloading boats, just below where Van Gogh stood.",
 "src": "https://www.theartnewspaper.com/2025/08/22/van-goghs-starry-night-is-back-in-arles-revealing-some-of-its-mysteries"
 },
 {
 "x": 94.0,
 "y": 46.0,
-"t": "This thin strip of lights on the right is Trinquetaille, the suburb across the river from Arles.",
+"t": "Lights on: this thin strip of lights on the right is Trinquetaille, the suburb across the river from Arles.",
 "src": "https://www.theartnewspaper.com/2025/08/22/van-goghs-starry-night-is-back-in-arles-revealing-some-of-its-mysteries"
 },
 {
 "x": 62.2,
 "y": 11.0,
-"t": "These big stars are the Great Bear. Van Gogh moved it: it points to the North Star, which was behind him.",
+"t": "These big stars are the Great Bear. Van Gogh moved it: it points to the North Star, which was behind him. Artistic license!",
 "src": "https://www.theartnewspaper.com/2025/08/22/van-goghs-starry-night-is-back-in-arles-revealing-some-of-its-mysteries"
 }
 ],
@@ -2223,7 +2223,7 @@
 {
 "x": 44.5,
 "y": 50.0,
-"t": "The man who lost the bet was Ryder's usual waiter at the Hotel Albert, which Ryder's brother managed.",
+"t": "Fun fact: the man who lost the bet was Ryder's usual waiter at the Hotel Albert, which Ryder's brother managed.",
 "src": "https://vault.si.com/vault/1975/02/03/grim-truth-in-a-midwest-gallery-for-the-horseplayers-who-never-say-die"
 }
 ],
@@ -2231,19 +2231,19 @@
 {
 "x": 87,
 "y": 32.8,
-"t": "This crag with its perched boulder appears in all five Course of Empire paintings, marking the same valley.",
+"t": "Recurring cameo: this crag with its perched boulder appears in all five Course of Empire paintings, marking the same valley.",
 "src": "https://en.wikipedia.org/wiki/The_Course_of_Empire_(paintings)"
 },
 {
 "x": 53.7,
 "y": 34,
-"t": "The moon rises over the sea near where the sun rose in the first painting of the series.",
+"t": "Full circle: the moon rises over the sea near where the sun rose in the first painting of the series.",
 "src": "https://en.wikipedia.org/wiki/The_Course_of_Empire_(paintings)"
 },
 {
 "x": 75,
 "y": 70,
-"t": "These broken arches are what's left of the empire's grand triumphal bridge.",
+"t": "These broken arches are what's left of the empire's grand triumphal bridge. Not so triumphal now.",
 "src": "https://en.wikipedia.org/wiki/The_Course_of_Empire_(paintings)"
 }
 ],
@@ -2251,7 +2251,7 @@
 {
 "x": 46.0,
 "y": 50.0,
-"t": "One critic sneered that these three gleaners \"pose as the Three Fates of Poverty.\"",
+"t": "One critic sneered that these three gleaners \"pose as the Three Fates of Poverty.\" Tough crowd.",
 "src": "https://en.wikipedia.org/wiki/The_Gleaners"
 }
 ],
@@ -2271,7 +2271,7 @@
 {
 "x": 17.0,
 "y": 72.0,
-"t": "This upright handle is the couple's potato fork, left standing in the soil while they pray.",
+"t": "Tools down: this upright handle is the couple's potato fork, left standing in the soil while they pray.",
 "src": "https://www.musee-orsay.fr/fr/oeuvres/langelus-345"
 }
 ],
@@ -2285,13 +2285,13 @@
 {
 "x": 44.5,
 "y": 25.0,
-"t": "Van Gogh wanted us to see these folk 'eating their potatoes by the light of their little lamp'.",
+"t": "Dinner is served: Van Gogh wanted us to see these folk 'eating their potatoes by the light of their little lamp'.",
 "src": "https://en.wikipedia.org/wiki/The_Potato_Eaters"
 },
 {
 "x": 50.8,
 "y": 73.0,
-"t": "A figure with its back to us at the center echoes Jozef Israëls's painting A Peasant Family at the Table.",
+"t": "Homage moment: a figure with its back to us at the center echoes Jozef Israëls's painting A Peasant Family at the Table.",
 "src": "https://en.wikipedia.org/wiki/The_Potato_Eaters"
 }
 ],
@@ -2299,19 +2299,19 @@
 {
 "x": 68.8,
 "y": 49.0,
-"t": "This is the flank of Storm King. Dutch settlers called it Butter Hill; writer N. P. Willis proposed Storm King.",
+"t": "Name game: this is the flank of Storm King. Dutch settlers called it Butter Hill; writer N. P. Willis proposed Storm King.",
 "src": "https://en.wikipedia.org/wiki/Storm_King_Mountain_(New_York)"
 },
 {
 "x": 31.6,
 "y": 81.7,
-"t": "Three hunters and their dogs rest here, gazing into the sunlight.",
+"t": "Break time: three hunters and their dogs rest here, gazing into the sunlight.",
 "src": "https://getty.edu/research/publications/electronic_publications/cdwa/examples/40_landscape.html"
 },
 {
 "x": 81.7,
 "y": 84.3,
-"t": "Cows wade in the stream here, one of Cropsey's signs of people living in peace with nature.",
+"t": "Cows wade in the stream here, one of Cropsey's signs of people living in peace with nature. Udderly peaceful.",
 "src": "https://getty.edu/research/publications/electronic_publications/cdwa/examples/40_landscape.html"
 }
 ],
@@ -2325,7 +2325,7 @@
 {
 "x": 46.5,
 "y": 56,
-"t": "The viaduct is 1,040 feet long and about 100 feet high, and trains still cross it today.",
+"t": "Built to last: the viaduct is 1,040 feet long and about 100 feet high, and trains still cross it today.",
 "src": "https://en.wikipedia.org/wiki/Starrucca_Viaduct"
 }
 ],
@@ -2333,13 +2333,13 @@
 {
 "x": 68.0,
 "y": 38.0,
-"t": "Homer is said to have been inspired by local boys at the Hurley schoolhouse in New York's Hudson Valley.",
+"t": "Back to school: Homer is said to have been inspired by local boys at the Hurley schoolhouse in New York's Hudson Valley.",
 "src": "https://en.wikipedia.org/wiki/Snap_the_Whip"
 },
 {
 "x": 70.0,
 "y": 14.0,
-"t": "In Homer's second version, now at the Met, he kept the schoolhouse but painted out these hills.",
+"t": "In Homer's second version, now at the Met, he kept the schoolhouse but painted out these hills. Bye, hills.",
 "src": "https://en.wikipedia.org/wiki/Snap_the_Whip"
 }
 ],
@@ -2347,7 +2347,7 @@
 {
 "x": 45.0,
 "y": 22.0,
-"t": "Van Gogh told his brother Theo this sky was like 'a piece of Scotch plaid'.",
+"t": "Tartan skies: Van Gogh told his brother Theo this sky was like 'a piece of Scotch plaid'.",
 "src": "https://metmuseum.org/art/collection/search/436535"
 },
 {
@@ -2359,7 +2359,7 @@
 {
 "x": 85.0,
 "y": 35.0,
-"t": "Van Gogh compared the shape of these cypresses to an Egyptian obelisk.",
+"t": "Van Gogh compared the shape of these cypresses to an Egyptian obelisk. Tall order.",
 "src": "https://metmuseum.org/art/collection/search/436535"
 }
 ],
@@ -2367,7 +2367,7 @@
 {
 "x": 62.5,
 "y": 54.0,
-"t": "Donut-shaped roundhouses like this let steam locomotives turn around and were where they got maintenance.",
+"t": "Donut-shaped roundhouses like this let steam locomotives turn around and were where they got maintenance. Pit stop, steam style.",
 "src": "https://www.nga.gov/stories/articles/rediscovering-george-innesss-lackawanna-valley"
 }
 ],
@@ -2375,13 +2375,13 @@
 {
 "x": 28.0,
 "y": 69.2,
-"t": "Cutting wheat properly took a scythe fitted with a cradle. Homer painted a bare scythe, and critics objected.",
+"t": "Cutting wheat properly took a scythe fitted with a cradle. Homer painted a bare scythe, and critics objected. Sticklers!",
 "src": "https://en.wikipedia.org/wiki/The_Veteran_in_a_New_Field"
 },
 {
 "x": 52.0,
 "y": 35.0,
-"t": "Homer shows him only from behind, a device that keeps the man's identity hidden.",
+"t": "Mystery man: Homer shows him only from behind, a device that keeps the man's identity hidden.",
 "src": "https://en.wikipedia.org/wiki/The_Veteran_in_a_New_Field"
 },
 {

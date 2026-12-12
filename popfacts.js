@@ -1,16 +1,20 @@
 /* Gameday Art Frame: pop-up facts (Dec 12 2026, Rj: "Add pop-up facts" ... "with the little bloop noise").
-   Every so often a small bubble pops up pointing at one spot in the painting (a figure, a building, a detail) with a short fact
-   about that spot, stays about 9 seconds, then pops away. Each pop makes a soft "bloop", made here in the browser (no sound file),
-   kept well under the music, and silent whenever no music is playing.
+   Every so often a bubble pops up pointing at one spot in the painting (a figure, a building, a detail) with a short fact
+   about that spot, stays about 14 seconds, then pops away. Each pop makes a "bloop" (bloop.wav), played through an ordinary
+   audio player like the music itself, set a little above the music so it is heard over the jazz, and silent whenever no music plays.
+   Dec 12 2026, Rj: "i don't hear the bloop - the popup should be more whimisical" and "is should stay a bit longer":
+   the bloop moved off Web Audio (which never woke on the TV, since no key is pressed there) to the music's own kind of player and
+   got louder and brighter; the bubbles became round, bright and bouncy (overshoot pop-in, gentle wobble, quick burst pop-out),
+   with a rounded playful font and a lighter voice in popfacts.json; each now stays 14 s instead of 9.
 
    The facts live in popfacts.json: spots[n] is the list for artN.jpg, each {x, y, t}: x and y in percent of the picture
    (the same units as the ART list in index.html), t the text; src is where the fact was checked (not shown).
 
    Timing comes from the shared clock (window.gafPop.now from index.html), so every TV shows the same bubble at the same moment:
-   inside each 3-minute painting, bubbles at 25, 65, 105 and 145 seconds, at most as many as the painting has facts.
+   inside each 3-minute painting, bubbles at 25, 65, 105 and 145 seconds (14 s each, so the last is gone by 159 s), at most as many as the painting has facts.
    Which fact comes first moves on each time the painting comes round.
 
-   Light on the TV: no animation loop. One small element, CSS transform and opacity only; the bubble's shape is one SVG path
+   Light on the TV: no script animation loop. One small element, CSS transform and opacity only; the bubble's shape is one SVG path
    drawn when it appears. Placement keeps clear of the info card, the scrolling strip, the plaque and the on-screen hints,
    and stays inside the painting; a spot that can't fit a bubble is skipped.
 
@@ -25,7 +29,7 @@
   var stage = document.getElementById("stage"), art = document.getElementById("art");
   if (!stage || !art) return;
   var OFF_STORE = "gaf-pop-off", IW = 2560, IH = 1310;
-  var AT = [25, 65, 105, 145], SHOW_S = 9, TEST_EVERY = 6000, TEST_SHOW = 5000;
+  var AT = [25, 65, 105, 145], SHOW_S = 14, TEST_EVERY = 6000, TEST_SHOW = 5000;
 
   function store(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
@@ -49,20 +53,39 @@
     x.send();
   }
 
-  /* Look: the same see-through style as the info card: a smoky field about 80% see-through with a thin gold rim,
-     solid lettering with a soft dark glow. Rounded bubble with a short tail to the spot, and a small ring on the spot itself. */
+  /* Look (Dec 12, "more whimsical"): a round, brightly colored speech bubble with a curved tail to the spot, a soft drop shadow,
+     a little shine, dark rounded lettering; colors take turns (sunny yellow, mint, pink, sky blue, peach). Pops in with an overshoot
+     (small, too big, a touch small, settle), wobbles gently while up, and bursts away quickly. A bright dot marks the spot and pings once. */
+  try {
+    var fl = document.createElement("link");
+    fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap";
+    document.head.appendChild(fl);
+  } catch (e) {}
+  var PAL = [["#ffe45c", "#d99a00", "#3b2a00"], ["#9ff0c8", "#1f9e66", "#0d3826"], ["#ffb5d3", "#de437e", "#4a0f29"],
+             ["#ade0ff", "#2c84d4", "#0d2c4a"], ["#ffc98f", "#e2762a", "#4a2307"]];
   var css = document.createElement("style");
   css.textContent =
-    ".popf{position:absolute;z-index:4;left:0;top:0;pointer-events:none;--pu:calc(var(--u)*.8);opacity:0;transform:scale(.05);" +
-    "transition:transform .22s cubic-bezier(.3,1.6,.5,1),opacity .14s ease}" +
-    ".popf.on{opacity:1;transform:scale(1)}" +
-    ".popf.out{opacity:0;transform:scale(.6);transition:transform .25s ease-in,opacity .25s ease-in}" +
+    ".popf{position:absolute;z-index:4;left:0;top:0;pointer-events:none;--pu:calc(var(--u)*.8);opacity:0;transform:scale(.05)}" +
+    ".popf.on{animation:pfIn .6s linear forwards}" +
+    "@keyframes pfIn{0%{opacity:0;transform:scale(.05);animation-timing-function:cubic-bezier(.2,.8,.4,1)}12%{opacity:1}" +
+    "50%{transform:scale(1.17);animation-timing-function:ease-in-out}70%{transform:scale(.92);animation-timing-function:ease-in-out}" +
+    "86%{transform:scale(1.04);animation-timing-function:ease-in-out}100%{opacity:1;transform:scale(1)}}" +
+    ".popf.out{animation:pfOut .22s ease-in forwards}" +
+    "@keyframes pfOut{0%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(1.13)}100%{opacity:0;transform:scale(1.32)}}" +
+    ".popf .pw{position:absolute;left:0;top:0;width:100%;height:100%}" +
+    ".popf.on .pw{animation:pfWob 2.4s ease-in-out .6s infinite alternate}" +
+    "@keyframes pfWob{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.6deg)}}" +
     ".popf svg{position:absolute;left:0;top:0;overflow:visible}" +
-    ".popf .pf{fill:rgba(32,24,16,.22);stroke:rgba(214,186,116,.62);stroke-linejoin:round}" +
-    ".popf .pr{fill:none;stroke:rgba(248,235,189,.85)}" +
-    ".popf p{position:absolute;margin:0;box-sizing:border-box;width:max-content;max-width:calc(var(--pu)*22);" +
-    "padding:calc(var(--pu)*.7) calc(var(--pu)*1.05);font:600 calc(var(--pu)*1.12)/1.34 Georgia,'Times New Roman',serif;color:var(--ink,#f1e5c0);" +
-    "text-shadow:0 0 calc(var(--pu)*.1) #000,0 0 calc(var(--pu)*.3) rgba(0,0,0,.95),0 0 calc(var(--pu)*.7) rgba(0,0,0,.85),0 0 calc(var(--pu)*1.2) rgba(0,0,0,.6)}" +
+    ".popf .ps{fill:rgba(0,0,0,.34)}" +
+    ".popf .pf{fill:var(--pff);stroke:var(--pfr);stroke-linejoin:round}" +
+    ".popf .ph{fill:#fff;opacity:.5}" +
+    ".popf .pr{fill:var(--pff);stroke:var(--pfr)}" +
+    ".popf .pp{fill:none;stroke:var(--pff);transform-box:fill-box;transform-origin:center;opacity:0}" +
+    ".popf.on .pp{animation:pfPing 1.1s ease-out .15s 2}" +
+    "@keyframes pfPing{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}" +
+    ".popf p{position:absolute;margin:0;box-sizing:border-box;width:max-content;max-width:calc(var(--pu)*20);text-align:center;" +
+    "padding:calc(var(--pu)*.85) calc(var(--pu)*1.5);font:600 calc(var(--pu)*1.26)/1.28 Fredoka,'Baloo 2','Comic Sans MS','Chalkboard SE',sans-serif;" +
+    "color:var(--pfi);letter-spacing:.01em}" +
     "body.video .popf{display:none}";
   document.head.appendChild(css);
 
@@ -70,39 +93,53 @@
   var el = document.createElement("div");
   el.className = "popf";
   el.setAttribute("aria-live", "polite");
-  var svg = document.createElementNS(SVGNS, "svg"), shape = document.createElementNS(SVGNS, "path"), ring = document.createElementNS(SVGNS, "circle");
-  shape.setAttribute("class", "pf"); ring.setAttribute("class", "pr");
-  svg.appendChild(shape); svg.appendChild(ring);
+  function mk(tag, cls) { var e = document.createElementNS(SVGNS, tag); e.setAttribute("class", cls); return e; }
+  var svg = document.createElementNS(SVGNS, "svg"), shadow = mk("path", "ps"), shape = mk("path", "pf"), shine = mk("ellipse", "ph"),
+      ping = mk("circle", "pp"), ring = mk("circle", "pr");
+  svg.appendChild(shadow); svg.appendChild(shape); svg.appendChild(shine); svg.appendChild(ping); svg.appendChild(ring);
+  var wob = document.createElement("div"); wob.className = "pw";
   var txt = document.createElement("p");
-  el.appendChild(svg); el.appendChild(txt);
+  wob.appendChild(svg); wob.appendChild(txt); el.appendChild(wob);
   stage.appendChild(el);
 
   /* ---------- the bloop ---------- */
-  /* A short rising sine "bloop" (about 0.17 s), soft-edged through a low-pass filter. Its loudness follows the music's own volume
-     (window.gafPop.music(), 0 when nothing is playing), so it sits gently under the jazz and is silent when the music is off. */
-  var ac = null, BLOOP = 0.12;
+  /* bloop.wav (a bright two-step "bl-oop", 0.24 s) played through ordinary audio players, the same kind the jazz plays through, so the
+     TV browser lets it sound without a key press, just as it lets the music start. Two players take turns so a quick second pop still
+     sounds. Loudness follows the music's own volume (window.gafPop.music(), 0 when nothing plays): BLOOP x music volume, which puts the
+     pop a little above the jazz, clearly heard on a TV speaker or soundbar; silent when the music is off.
+     If the audio player refuses, a synthesized pop through Web Audio is tried instead (that path needs a key press on most TVs). */
+  var BLOOP = 0.55, players = [], pIx = 0;
+  try { for (var bi = 0; bi < 2; bi++) { var au = new Audio("bloop.wav?v=1"); au.preload = "auto"; players.push(au); } } catch (e) {}
+  var ac = null;
   function ctx() {
     if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { ac = new A(); } catch (e) { return null; } }
     if (ac.state === "suspended") { try { ac.resume(); } catch (e) {} }
     return ac;
   }
-  /* TV browsers let sound start only from a press: wake the sound on the same press that starts the music */
-  ["keydown", "pointerdown", "touchstart", "click"].forEach(function (ev) { document.addEventListener(ev, ctx, true); });
+  ["keydown", "pointerdown", "touchstart", "click"].forEach(function (ev) { document.addEventListener(ev, function () { ctx(); }, true); });
   function musicLevel() { try { var m = gp().music; return m ? Math.max(0, Math.min(1, +m() || 0)) : 0; } catch (e) { return 0; } }
-  function bloop() {
-    var lv = musicLevel(); if (!(lv > 0)) return;
+  function synth(lv) {
     var a = ctx(); if (!a || a.state !== "running") return;
     try {
-      var t = a.currentTime + 0.02, peak = BLOOP * lv;
-      var o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain(), f = a.createBiquadFilter();
-      o.type = "sine"; o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(760, t + 0.075); o.frequency.exponentialRampToValueAtTime(700, t + 0.16);
-      o2.type = "sine"; o2.frequency.setValueAtTime(660, t); o2.frequency.exponentialRampToValueAtTime(1520, t + 0.075);
-      g2.gain.value = 0.18;
-      f.type = "lowpass"; f.frequency.value = 1900; f.Q.value = 0.4;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
-      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(f); f.connect(a.destination);
-      o.start(t); o2.start(t); o.stop(t + 0.2); o2.stop(t + 0.2);
+      var t = a.currentTime + 0.02, peak = Math.min(0.9, 0.9 * lv * BLOOP);
+      [[520, 1450, 0, 0.11, 1], [980, 1900, 0.075, 0.1, 0.75]].forEach(function (q) {
+        var o = a.createOscillator(), g = a.createGain(), s0 = t + q[2];
+        o.type = "triangle"; o.frequency.setValueAtTime(q[0], s0); o.frequency.exponentialRampToValueAtTime(q[1], s0 + q[3] * 0.6);
+        g.gain.setValueAtTime(0.0001, s0); g.gain.exponentialRampToValueAtTime(peak * q[4], s0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, s0 + q[3]);
+        o.connect(g); g.connect(a.destination); o.start(s0); o.stop(s0 + q[3] + 0.02);
+      });
     } catch (e) {}
+  }
+  function bloop() {
+    var lv = musicLevel(); if (!(lv > 0)) return;
+    var p = players[pIx++ % (players.length || 1)];
+    if (!p) { synth(lv); return; }
+    try {
+      p.volume = Math.min(1, lv * BLOOP);
+      try { p.currentTime = 0; } catch (e) {}
+      var r = p.play();
+      if (r && r.catch) r.catch(function () { synth(lv); });
+    } catch (e) { synth(lv); }
   }
 
   /* ---------- where things are on screen ---------- */
@@ -136,14 +173,14 @@
   function hit(a, b, pad) { return a.l < b.r + pad && a.r > b.l - pad && a.t < b.b + pad && a.b > b.t - pad; }
 
   /* ---------- one bubble ---------- */
-  var upTimer = 0, outTimer = 0, showing = null;
+  var upTimer = 0, outTimer = 0, showing = null, colIx = 0;
   function hide(quick) {
     clearTimeout(upTimer); clearTimeout(outTimer);
     if (!showing) return;
     showing = null;
     if (quick) { el.className = "popf"; return; }
     el.classList.add("out");
-    outTimer = setTimeout(function () { el.className = "popf"; }, 300);
+    outTimer = setTimeout(function () { el.className = "popf"; }, 260);
   }
   function show(n, spot, ms) {
     var p = toStage(spot.x, spot.y), A = p.ar;
@@ -173,29 +210,44 @@
     }
     if (!best) return false;
 
-    /* the bubble shape: rounded box with a tail whose tip stops just short of the spot; drawn in the bubble's own coordinates */
-    var rad = Math.min(pu * 1.1, h / 2), cx = best.l + w / 2, cy = best.t + h / 2;
+    /* the bubble shape: a round-cornered bubble (corners as round as the height allows) with a curved tail whose tip stops just short
+       of the spot; drawn in the bubble's own coordinates */
+    var rad = Math.min(pu * 2.6, h / 2), cx = best.l + w / 2, cy = best.t + h / 2;
     var tx = p.x - best.l, ty = p.y - best.t, dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-    tx -= dx / d * pu * .9; ty -= dy / d * pu * .9;
-    var bw = pu * 1.0, path;
+    tx -= dx / d * pu * .75; ty -= dy / d * pu * .75;
+    var bw = pu * 1.25, path;
     var side = Math.abs(dy) * w > Math.abs(dx) * h ? (dy > 0 ? "b" : "t") : (dx > 0 ? "r" : "l");
     function clampX(v) { return Math.max(rad + bw, Math.min(w - rad - bw, v)); }
-    function clampY(v) { return Math.max(rad + bw, Math.min(h - rad - bw, v)); }
+    function clampY(v) { return Math.max(Math.min(rad, h / 2 - bw) + bw, Math.min(h - Math.min(rad, h / 2 - bw) - bw, v)); }
     var bx = clampX(Math.min(Math.max(tx, w * .22), w * .78)), by = clampY(h / 2);
+    /* tail from base point a to the tip and back to base point b, each side bowed a little so it reads as a cartoon tail */
+    function tail(ax, ay, bx2, by2) {
+      var m1x = (ax + tx) / 2 + (bx2 - ax) * .18, m1y = (ay + ty) / 2 + (by2 - ay) * .18;
+      var m2x = (bx2 + tx) / 2 - (bx2 - ax) * .02, m2y = (by2 + ty) / 2 - (by2 - ay) * .02;
+      return " L" + ax + "," + ay + " Q" + m1x.toFixed(1) + "," + m1y.toFixed(1) + " " + tx.toFixed(1) + "," + ty.toFixed(1) +
+             " Q" + m2x.toFixed(1) + "," + m2y.toFixed(1) + " " + bx2 + "," + by2;
+    }
     path = "M" + rad + ",0";
-    path += side === "t" ? " L" + (bx - bw) + ",0 L" + tx + "," + ty + " L" + (bx + bw) + ",0" : "";
+    path += side === "t" ? tail(bx - bw, 0, bx + bw, 0) : "";
     path += " L" + (w - rad) + ",0 Q" + w + ",0 " + w + "," + rad;
-    path += side === "r" ? " L" + w + "," + (by - bw) + " L" + tx + "," + ty + " L" + w + "," + (by + bw) : "";
+    path += side === "r" ? tail(w, by - bw, w, by + bw) : "";
     path += " L" + w + "," + (h - rad) + " Q" + w + "," + h + " " + (w - rad) + "," + h;
-    path += side === "b" ? " L" + (bx + bw) + "," + h + " L" + tx + "," + ty + " L" + (bx - bw) + "," + h : "";
+    path += side === "b" ? tail(bx + bw, h, bx - bw, h) : "";
     path += " L" + rad + "," + h + " Q0," + h + " 0," + (h - rad);
-    path += side === "l" ? " L0," + (by + bw) + " L" + tx + "," + ty + " L0," + (by - bw) : "";
+    path += side === "l" ? tail(0, by + bw, 0, by - bw) : "";
     path += " L0," + rad + " Q0,0 " + rad + ",0 Z";
-    shape.setAttribute("d", path);
-    shape.setAttribute("stroke-width", (pu * .1).toFixed(2));
-    ring.setAttribute("cx", (p.x - best.l).toFixed(1)); ring.setAttribute("cy", (p.y - best.t).toFixed(1));
-    ring.setAttribute("r", (pu * .55).toFixed(1)); ring.setAttribute("stroke-width", (pu * .14).toFixed(2));
+    shape.setAttribute("d", path); shadow.setAttribute("d", path);
+    shadow.setAttribute("transform", "translate(" + (pu * .2).toFixed(1) + "," + (pu * .32).toFixed(1) + ")");
+    shape.setAttribute("stroke-width", (pu * .2).toFixed(2));
+    shine.setAttribute("cx", (Math.min(rad * 1.1, w * .2)).toFixed(1)); shine.setAttribute("cy", (pu * .55).toFixed(1));
+    shine.setAttribute("rx", (pu * 1.1).toFixed(1)); shine.setAttribute("ry", (pu * .28).toFixed(1));
+    var sx = (p.x - best.l).toFixed(1), sy = (p.y - best.t).toFixed(1);
+    ring.setAttribute("cx", sx); ring.setAttribute("cy", sy); ring.setAttribute("r", (pu * .42).toFixed(1)); ring.setAttribute("stroke-width", (pu * .18).toFixed(2));
+    ping.setAttribute("cx", sx); ping.setAttribute("cy", sy); ping.setAttribute("r", (pu * .42).toFixed(1)); ping.setAttribute("stroke-width", (pu * .16).toFixed(2));
     svg.setAttribute("width", w); svg.setAttribute("height", h);
+    var col = PAL[colIx++ % PAL.length];
+    el.style.setProperty("--pff", col[0]); el.style.setProperty("--pfr", col[1]); el.style.setProperty("--pfi", col[2]);
+    wob.style.transformOrigin = sx + "px " + sy + "px";
 
     el.style.left = best.l + "px"; el.style.top = best.t + "px"; el.style.width = w + "px"; el.style.height = h + "px";
     el.style.transformOrigin = (p.x - best.l) + "px " + (p.y - best.t) + "px";
@@ -265,7 +317,7 @@
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === "p" || e.key === "P") { off = !off; put(OFF_STORE, off ? "1" : null); schedule(); }
   });
-  window.gafPopShow = function (n, i) { if (String(fileN()) !== String(n)) return false; var l = list(String(n)); if (l && l[i || 0]) return show(String(n), l[i || 0], 8000); return false; };   /* for checking the look on a computer */
+  window.gafPopShow = function (n, i) { if (String(fileN()) !== String(n)) return false; var l = list(String(n)); if (l && l[i || 0]) return show(String(n), l[i || 0], 14000); return false; };   /* for checking the look on a computer */
   readHash();
   load(0);
   schedule();
