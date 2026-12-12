@@ -205,14 +205,14 @@ var ART=[
  {n:24,title:"The Adoration of the Kings in the Snow",by:"P. Bruegel the Elder, 1563",set:"xmas",snow:.8,smoke:[[20.2,2.1,"g"],[33.1,2.6,"g"]],glow:[[38.45,29.3,1.5,2.3],[29.5,41.5,1.3,2.3],[42.0,41.9,0.75,2.1]]},
  {n:25,title:"The Magpie",by:"C. Monet, 1868-69",snow:.4,smoke:[[63.4,21.5,"g"],[73.6,22.3,"g"]]},
  {n:26,title:"Snow at Argenteuil",by:"C. Monet, 1875",snow:.8},
- {n:27,title:"Wheatstacks, Snow Effect, Morning",by:"C. Monet, 1891",snow:.3},
- {n:28,title:"Ice Floes",by:"C. Monet, 1893",snow:.3},
+ {n:27,title:"Wheatstacks, Snow Effect, Morning",by:"C. Monet, 1891",snow:.3,shade:.3},
+ {n:28,title:"Ice Floes",by:"C. Monet, 1893",snow:.3,shade:.3},
  {n:29,title:"The Boulevard Montmartre on a Winter Morning",by:"C. Pissarro, 1897",lantern:[[48.9,61.8,1.0]],snow:.3},
  {n:30,title:"The Road to Versailles at Louveciennes, Snow",by:"C. Pissarro, 1870",snow:.7,smoke:[[6.3,37.9,"g"],[9.05,39.0,"g"],[11.9,45.6,"g"]],glow:[[6.3,57.0,0.8,5.4],[8.5,57.2,0.7,5.2]]},
  {n:31,title:"Rooftops in the Snow",by:"G. Caillebotte, 1878",snow:.6,smoke:[[49.9,12.3],[12.1,36.9],[15.6,37.0]]},
  {n:32,title:"The Watering Place at Marly in Winter",by:"A. Sisley, 1875",snow:.6,smoke:[[62.9,48.9],[65.3,48.3]],glow:[[61.4,64.1,1.0,1.9],[63.6,64.1,1.1,1.9]]},
  {n:33,title:"Evening Snow at Kambara",by:"Hiroshige, 1833-34",snow:.9},
- {n:34,title:"Clear Weather after Snow at Kameyama",by:"Hiroshige, 1833-34",snow:.3},
+ {n:34,title:"Clear Weather after Snow at Kameyama",by:"Hiroshige, 1833-34",snow:.3,shade:.3},
  {n:35,title:"Winter Landscape",by:"C. D. Friedrich, 1811",snow:.7},
  {n:36,title:"Winter Landscape with Snowfall near Antwerp",by:"L. van Valckenborch, 1575",wheel:{f:"wheel36.webp",b:[20.117,75.191,11.133,24.809],w:285,h:325,c:[140,160],k:.867,v:-24},snow:1,smoke:[[5.4,36.5,"g"],[11.0,36.2,"g"],[49.3,41.1,"g"]],fire:[[44.9,44.4,4.8,8.6,-.55]],glow:[[3.6,45.0,1.1,2.5],[1.2,58.1,1.5,2.1],[15.8,40.7,1.1,2.8],[48.7,58.0,1.1,1.6]]},
  {n:37,title:"Sleigh Ride",by:"W. Homer, c. 1890-95",snow:.7},
@@ -675,7 +675,11 @@ function draw(dt,t){
       if(f.g!==b)continue;
       var fr=Math.max(.7,f.r*W);cx.moveTo(f.x*W+fr,f.y*H);cx.arc(f.x*W,f.y*H,fr,0,6.2832);}
     cx.fill();}
-  for(var q=0;q<near.length;q++){var f=near[q],fr=Math.max(.8,f.r*W)*2.3;cx.globalAlpha=f.a;cx.drawImage(SP.l,f.x*W-fr,f.y*H-fr,fr*2,fr*2);}
+  /* shade (pale paintings, Dec 12): a faint grey rim behind each flake so white snow still shows against a cream or white sky */
+  if(fx.shade){cx.globalCompositeOperation="destination-over";cx.fillStyle="rgb(74,76,92)";cx.globalAlpha=fx.shade;cx.beginPath();
+    for(var j=0;j<flakes.length;j++){var f=flakes[j];if(f.g>2)continue;var fr=Math.max(.7,f.r*W)*1.8;cx.moveTo(f.x*W+fr,f.y*H);cx.arc(f.x*W,f.y*H,fr,0,6.2832);}
+    cx.fill();cx.globalCompositeOperation="source-over";cx.fillStyle="#fff";}
+  for(var q=0;q<near.length;q++){var f=near[q],fr=Math.max(.8,f.r*W)*2.3;if(fx.shade){cx.globalAlpha=f.a*fx.shade*1.4;cx.drawImage(SP.d,f.x*W-fr*1.25,f.y*H-fr*1.25,fr*2.5,fr*2.5);}cx.globalAlpha=f.a;cx.drawImage(SP.l,f.x*W-fr,f.y*H-fr,fr*2,fr*2);}
   for(var q=0;q<melt.length;q++){var f=melt[q],k=1-f.m,fr=Math.max(.7,f.r*W*(1-.45*f.m))*2.2;cx.globalAlpha=f.a*k*k;cx.drawImage(SP.l,f.x*W-fr,f.y*H-fr,fr*2,fr*2);}
   cx.globalAlpha=1;
 }
