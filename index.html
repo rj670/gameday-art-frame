@@ -138,7 +138,7 @@ var ART=[
  {n:10,title:"A Winter Sky",by:"G. Inness, 1866",sun:[44.5,55]},
  {n:4,title:"New England Farm in Winter",by:"American, after 1850",snow:.9,smoke:[[97,5]],glow:[[75.1,48.9,4.45,10.6]]},
  {n:12,title:"The Park, Winter",by:"L. Kroll, 1923",snow:1},
- {n:20,title:"The Nativity",by:"Duccio, c. 1310",star:[48.5,19],
+ {n:20,title:"The Nativity",by:"Duccio, c. 1310",set:"xmas",star:[48.5,19],
    /* Mary, the Child in the manger, Joseph, the Child in the bath, five angels, then the prophets Isaiah and Ezekiel (faint tooled halos) */
    halo:[[38.6,38.2,3.4],[45.4,48.7,1.6],[29.3,51.8,3.2],[45.3,81.9,1.2],[37.7,16.4,2.1],[32.4,19.5,2],[29.1,29.4,2.1],[63.1,23.7,1.95],[70.1,36.3,2.15],[10.6,18,4.2,.5],[88.8,18,4,.5]]},
  {n:13,title:"Santa Trinità dei Monti in the Snow",by:"A. Giroux, c. 1827",snow:.6},
@@ -148,9 +148,9 @@ var ART=[
  /* Added Dec 12 2026: 36 more famous winter and Christmas paintings, all public domain (Wikimedia Commons; sources in paintings.json).
     None of the religious ones (22, 24, 48, 49) has painted halos, so no halo spots. */
  {n:21,title:"Hunters in the Snow",by:"P. Bruegel the Elder, 1565",snow:.6},
- {n:22,title:"The Census at Bethlehem",by:"P. Bruegel the Elder, 1566",snow:.5},
+ {n:22,title:"The Census at Bethlehem",by:"P. Bruegel the Elder, 1566",set:"xmas",snow:.5},
  {n:23,title:"Winter Landscape with Skaters and a Bird Trap",by:"P. Bruegel the Elder, 1565",snow:.5},
- {n:24,title:"The Adoration of the Kings in the Snow",by:"P. Bruegel the Elder, 1563",snow:.8},
+ {n:24,title:"The Adoration of the Kings in the Snow",by:"P. Bruegel the Elder, 1563",set:"xmas",snow:.8},
  {n:25,title:"The Magpie",by:"C. Monet, 1868-69",snow:.4},
  {n:26,title:"Snow at Argenteuil",by:"C. Monet, 1875",snow:.8},
  {n:27,title:"Wheatstacks, Snow Effect, Morning",by:"C. Monet, 1891"},
@@ -172,17 +172,41 @@ var ART=[
  {n:43,title:"Fox in the Snow",by:"G. Courbet, 1860",snow:.6},
  {n:44,title:"Winter Landscape with Ice Skaters",by:"H. Avercamp, c. 1608",snow:.4},
  {n:45,title:"Central Park, Winter: The Skating Pond",by:"Currier & Ives, 1862",snow:.6},
- {n:46,title:"Silent Night (Merry Christmas)",by:"V. Johansen, 1891"},
- {n:47,title:"Christmas Eve",by:"C. Larsson, 1904-05"},
- {n:48,title:"Adoration of the Shepherds",by:"G. van Honthorst, 1622"},
- {n:49,title:"Adoration of the Shepherds",by:"B. E. Murillo, c. 1650"},
+ {n:46,title:"Silent Night (Merry Christmas)",by:"V. Johansen, 1891",set:"xmas"},
+ {n:47,title:"Christmas Eve",by:"C. Larsson, 1904-05",set:"xmas"},
+ {n:48,title:"Adoration of the Shepherds",by:"G. van Honthorst, 1622",set:"xmas"},
+ {n:49,title:"Adoration of the Shepherds",by:"B. E. Murillo, c. 1650",set:"xmas"},
  {n:50,title:"Winter Scene on the Ice",by:"J. van Goyen, 1641",snow:.4},
  {n:51,title:"Frozen Canal with a Horse and Cart",by:"I. van Ostade, c. 1640",snow:.4},
  {n:52,title:"A Morning Snow, Hudson River",by:"G. Bellows, 1910",snow:.6},
- {n:53,title:"Winter in Ukraine",by:"I. Aivazovsky, 1874",snow:.8},
- {n:54,title:"Frosty Morning",by:"J. M. W. Turner, 1813"},
+ {n:53,title:"Hoarfrost",by:"C. Pissarro, 1873"},
+ {n:54,title:"A Cart on the Snowy Road at Honfleur",by:"C. Monet, c. 1867",snow:.7},
  {n:55,title:"The Parsonage Garden at Nuenen in the Snow",by:"V. van Gogh, 1885",snow:.6},
- {n:56,title:"Snowy Landscape with Arles in the Background",by:"V. van Gogh, 1888",snow:.4}
+ {n:56,title:"Snowy Landscape with Arles in the Background",by:"V. van Gogh, 1888",snow:.4},
+ /* Holiday sets (Dec 12 2026). set:"xmas" = Christmas pictures, shown only in the Christmas season; set:"ny" = New Year's; set:"val" = Valentine's.
+    No set = plain winter, shown in every winter window. Dates are in "Seasonal sets" below. */
+ {n:57,title:"Hip, Hip, Hurrah! Artists' Party at Skagen",by:"P. S. Krøyer, 1888",set:"ny"},
+ {n:58,title:"A Bar at the Folies-Bergère",by:"É. Manet, 1882",set:"ny"},
+ {n:59,title:"Dance at the Moulin de la Galette",by:"P.-A. Renoir, 1876",set:"ny"},
+ {n:60,title:"Luncheon of the Boating Party",by:"P.-A. Renoir, 1880-81",set:"ny"},
+ {n:61,title:"Impression, Sunrise",by:"C. Monet, 1872",set:"ny"},
+ {n:62,title:"Fine Wind, Clear Morning (Red Fuji)",by:"Hokusai, c. 1830-32",set:"ny"},
+ {n:63,title:"A Twelfth Night Feast: The King Drinks",by:"J. Steen, c. 1661",set:"ny"},
+ {n:64,title:"The King Drinks",by:"J. Jordaens, c. 1638",set:"ny"},
+ {n:65,title:"At the Moulin Rouge",by:"H. de Toulouse-Lautrec, 1892-95",set:"ny"},
+ {n:66,title:"The Ball on Shipboard",by:"J. Tissot, c. 1874",set:"ny"},
+ {n:67,title:"The Birthday",by:"M. Chagall, 1915",set:"val"},
+ {n:68,title:"The Kiss",by:"G. Klimt, 1907-08",set:"val"},
+ {n:69,title:"The Stolen Kiss",by:"J.-H. Fragonard, 1780s",set:"val"},
+ {n:70,title:"The Jewish Bride",by:"Rembrandt, c. 1665",set:"val"},
+ {n:71,title:"The Embarkation for Cythera",by:"A. Watteau, 1717",set:"val"},
+ {n:72,title:"The Garden of Love",by:"P. P. Rubens, c. 1633",set:"val"},
+ {n:73,title:"Almond Blossom",by:"V. van Gogh, 1890",set:"val"},
+ {n:74,title:"Roses",by:"V. van Gogh, 1890",set:"val"},
+ {n:75,title:"Venus and Mars",by:"S. Botticelli, c. 1485",set:"val"},
+ {n:76,title:"The Love Lesson",by:"A. Watteau, c. 1716",set:"val"},
+ {n:77,title:"Bowl of Roses on a Marble Table",by:"H. Fantin-Latour, 1885",set:"val"},
+ {n:78,title:"Snow Hill",by:"A. Wyeth, 1989",snow:.4}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
@@ -360,6 +384,24 @@ function diag(){var on=diagOn();if(!on){if(diagBox){diagBox.remove();diagBox=nul
 setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();diag();});
 
 /* paintings */
+/* Seasonal sets (Dec 12 2026), by the TV's own date:
+   Christmas: the day after Thanksgiving to Dec 31 (winter + Christmas pictures)
+   New Year's: Jan 1 to Jan 7          Valentine's: Feb 1 to Feb 14
+   Any other day: winter pictures only (later holiday sets will add their own windows here).
+   Add #set=ny (or val, xmas, winter) to the address to preview a set. */
+var ALL=ART;
+function thanksgiving(y){var w=new Date(y,10,1).getDay();return 1+(4-w+7)%7+21;}
+function seasonOf(d){var m=d.getMonth()+1,day=d.getDate();
+  if(m===1&&day<=7)return "ny";
+  if(m===2&&day<=14)return "val";
+  if(m===12||(m===11&&day>thanksgiving(d.getFullYear())))return "xmas";
+  return "winter";}
+function setList(k){var l=ALL.filter(function(a){var s=a.set||"winter";return k==="xmas"?(s==="winter"||s==="xmas"):s===k;});
+  return l.length?l:ALL.filter(function(a){return !a.set;});}
+var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|winter)/i)||[])[1];
+var SEASON=SET_FORCED?SET_FORCED.toLowerCase():seasonOf(new Date(now()));
+ART=setList(SEASON);
+function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEASON){SEASON=s;ART=setList(s);artIx=-1;}}
 var ROT_MS=ROTATE_MIN*60000;
 function artAt(ms){return Math.floor((ms-EPOCH)/ROT_MS)%ART.length;}
 artIx=artAt(now());
@@ -394,7 +436,7 @@ function showArt(i,instant){
   el.alt=a.alt;el.src=a.src;
 }
 showArt(artIx,true);
-(function tick(){var t=now(),i=artAt(t);if(i!==artIx)showArt(i);setTimeout(tick,ROT_MS-((t-EPOCH)%ROT_MS)+250);})();
+(function tick(){var t=now();checkSeason(t);var i=artAt(t);if(i!==artIx)showArt(i);setTimeout(tick,ROT_MS-((t-EPOCH)%ROT_MS)+250);})();
 
 /* games */
 function fromSched(){return SCHED.map(function(g){return{t:Date.parse(g[0]),away:g[1],home:g[2],tbd:!!g[3],state:null};});}

@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -239,7 +239,8 @@
    "place": "",
    "museum": "",
    "source": "",
-   "license": "Public domain or open access"
+   "license": "Public domain or open access",
+   "set": "xmas"
   },
   {
    "n": 21,
@@ -263,7 +264,8 @@
    "place": "Flanders (present-day Belgium)",
    "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Numbering_at_Bethlehem_-_Google_Art_Project.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "set": "xmas"
   },
   {
    "n": 23,
@@ -287,7 +289,8 @@
    "place": "Flanders (present-day Belgium)",
    "museum": "Oskar Reinhart Collection, Winterthur",
    "source": "https://commons.wikimedia.org/wiki/File:Winterthur_The_Adoration_of_the_Magi_in_the_Snow_027_4f_ZS_Breugel_EKP_crop.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "set": "xmas"
   },
   {
    "n": 25,
@@ -514,8 +517,8 @@
    "year": "1860",
    "place": "Franche-Comté, France",
    "museum": "Dallas Museum of Art",
-   "source": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Fox_in_the_Snow_-_1979.7.FA_-_Dallas_Museum_of_Art.jpg",
-   "license": "Public domain"
+   "source": "https://commons.wikimedia.org/wiki/File:Fox_In_The_Snow_-_Courbet_(1860).JPG",
+   "license": "Public domain (photo on Wikimedia Commons)"
   },
   {
    "n": 44,
@@ -551,7 +554,8 @@
    "place": "Copenhagen, Denmark",
    "museum": "Hirschsprung Collection, Copenhagen",
    "source": "https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "set": "xmas"
   },
   {
    "n": 47,
@@ -563,7 +567,8 @@
    "place": "Sundborn, Sweden",
    "museum": "Bonnier Portrait Collection, Stockholm",
    "source": "https://commons.wikimedia.org/wiki/File:Julaftonen_av_Carl_Larsson_1904.jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "set": "xmas"
   },
   {
    "n": 48,
@@ -575,7 +580,8 @@
    "place": "Utrecht, Dutch Republic",
    "museum": "Pomeranian State Museum, Greifswald",
    "source": "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "set": "xmas"
   },
   {
    "n": 49,
@@ -587,7 +593,8 @@
    "place": "Seville, Spain",
    "museum": "Museo del Prado, Madrid",
    "source": "https://commons.wikimedia.org/wiki/File:Adoration_of_the_Shepherds,_Murillo_(Prado_Museum).jpg",
-   "license": "Public domain"
+   "license": "Public domain",
+   "set": "xmas"
   },
   {
    "n": 50,
@@ -622,31 +629,31 @@
    "year": "1910",
    "place": "New York City, United States",
    "museum": "Brooklyn Museum, New York",
-   "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_A_Morning_Snow--Hudson_River_-_George_Wesley_Bellows_-_overall.jpg",
-   "license": "Public domain"
+   "source": "https://commons.wikimedia.org/wiki/File:A_Morning_Snow-Hudson_River_at_the_Brooklyn_Museum_(80534)a.jpg",
+   "license": "Photo CC BY-SA 4.0 (Wikimedia Commons)"
   },
   {
    "n": 53,
    "file": "art53.jpg",
-   "title": "Winter in Ukraine",
-   "artist": "Ivan Aivazovsky",
-   "byline": "I. Aivazovsky, 1874",
-   "year": "1874",
-   "place": "Ukraine",
-   "museum": "Collection not listed",
-   "source": "https://commons.wikimedia.org/wiki/File:Ivan_Konstantinovich_Aivazovsky_-_Winter_in_Ukraine,_1874.jpg",
+   "title": "Hoarfrost",
+   "artist": "Camille Pissarro",
+   "byline": "C. Pissarro, 1873",
+   "year": "1873",
+   "place": "Pontoise, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Gelée_blanche,_ancienne_route_d´Ennery,_Pontoise_-_1873.jpg",
    "license": "Public domain"
   },
   {
    "n": 54,
    "file": "art54.jpg",
-   "title": "Frosty Morning",
-   "artist": "J. M. W. Turner",
-   "byline": "J. M. W. Turner, 1813",
-   "year": "1813",
-   "place": "England",
-   "museum": "Tate, London",
-   "source": "https://commons.wikimedia.org/wiki/File:Turner_-_Frosty_Morning,_exhibited_1813,_N00492.jpg",
+   "title": "A Cart on the Snowy Road at Honfleur",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, c. 1867",
+   "year": "c. 1865-1867",
+   "place": "Honfleur, Normandy, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Monet,_A_Cart_on_the_Snowy_Road_at_Honfleur_(1865_or_1867).jpg",
    "license": "Public domain"
   },
   {
@@ -672,6 +679,291 @@
    "museum": "Collection not listed",
    "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Landschaft_im_Schnee_mit_Arles_im_Hintergrund.jpeg",
    "license": "Public domain"
+  },
+  {
+   "n": 57,
+   "file": "art57.jpg",
+   "title": "Hip, Hip, Hurrah! Artists' Party at Skagen",
+   "artist": "Peder Severin Krøyer",
+   "byline": "P. S. Krøyer, 1888",
+   "year": "1887-1888",
+   "place": "Skagen, Denmark",
+   "museum": "Gothenburg Museum of Art",
+   "source": "https://commons.wikimedia.org/wiki/File:Hip,_Hip,_Hurrah!_Artists’_Party,_Skagen_(Peder_Severin_Krøyer)_-_Gothenburg_Museum_of_Art_-_F_62.jpg",
+   "license": "Public domain (CC BY 4.0 scan)",
+   "set": "ny"
+  },
+  {
+   "n": 58,
+   "file": "art58.jpg",
+   "title": "A Bar at the Folies-Bergère",
+   "artist": "Édouard Manet",
+   "byline": "É. Manet, 1882",
+   "year": "1882",
+   "place": "Paris, France",
+   "museum": "Courtauld Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:\"Un_Bar_aux_Folies-Bergère\"_by_Édouard_Manet_(1882).jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 59,
+   "file": "art59.jpg",
+   "title": "Dance at the Moulin de la Galette",
+   "artist": "Pierre-Auguste Renoir",
+   "byline": "P.-A. Renoir, 1876",
+   "year": "1876",
+   "place": "Montmartre, Paris, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Renoir,_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette,_1876.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 60,
+   "file": "art60.jpg",
+   "title": "Luncheon of the Boating Party",
+   "artist": "Pierre-Auguste Renoir",
+   "byline": "P.-A. Renoir, 1880-81",
+   "year": "1880-1881",
+   "place": "Chatou, on the Seine, France",
+   "museum": "Phillips Collection, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 61,
+   "file": "art61.jpg",
+   "title": "Impression, Sunrise",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1872",
+   "year": "1872",
+   "place": "Le Havre, France",
+   "museum": "Musée Marmottan Monet, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 62,
+   "file": "art62.jpg",
+   "title": "Fine Wind, Clear Morning (Red Fuji)",
+   "artist": "Katsushika Hokusai",
+   "byline": "Hokusai, c. 1830-32",
+   "year": "c. 1830-1832",
+   "place": "Mount Fuji, Japan",
+   "museum": "Woodblock print, many collections",
+   "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Fine_Wind,_Clear_Morning_(Gaifū_kaisei)_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 63,
+   "file": "art63.jpg",
+   "title": "A Twelfth Night Feast: The King Drinks",
+   "artist": "Jan Steen",
+   "byline": "J. Steen, c. 1661",
+   "year": "c. 1661",
+   "place": "Leiden, Dutch Republic",
+   "museum": "Royal Collection, United Kingdom",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Twelfth_Night_Feast_-_‘The_King_drinks’,_by_Jan_Steen.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 64,
+   "file": "art64.jpg",
+   "title": "The King Drinks",
+   "artist": "Jacob Jordaens",
+   "byline": "J. Jordaens, c. 1638",
+   "year": "c. 1638",
+   "place": "Antwerp, Flanders",
+   "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
+   "source": "https://commons.wikimedia.org/wiki/File:The_King_Drinks_(Jordaens,_Brussels,_c._1638).jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 65,
+   "file": "art65.jpg",
+   "title": "At the Moulin Rouge",
+   "artist": "Henri de Toulouse-Lautrec",
+   "byline": "H. de Toulouse-Lautrec, 1892-95",
+   "year": "1892-1895",
+   "place": "Paris, France",
+   "museum": "Art Institute of Chicago",
+   "source": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_1928.610_-_Art_Institute_of_Chicago.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 66,
+   "file": "art66.jpg",
+   "title": "The Ball on Shipboard",
+   "artist": "James Tissot",
+   "byline": "J. Tissot, c. 1874",
+   "year": "c. 1874",
+   "place": "London, England",
+   "museum": "Tate, London",
+   "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_Ball_on_Shipboard.jpg",
+   "license": "Public domain",
+   "set": "ny"
+  },
+  {
+   "n": 67,
+   "file": "art67.jpg",
+   "title": "The Birthday",
+   "artist": "Marc Chagall",
+   "byline": "M. Chagall, 1915",
+   "year": "1915",
+   "place": "Vitebsk, Russian Empire",
+   "museum": "Museum of Modern Art, New York",
+   "source": "https://uploads6.wikiart.org/00475/images/marc-chagall/l-anniversaire-birthday-1915.jpg",
+   "license": "In copyright; personal display only (image from WikiArt)",
+   "set": "val"
+  },
+  {
+   "n": 68,
+   "file": "art68.jpg",
+   "title": "The Kiss",
+   "artist": "Gustav Klimt",
+   "byline": "G. Klimt, 1907-08",
+   "year": "1907-1908",
+   "place": "Vienna, Austria",
+   "museum": "Belvedere, Vienna",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 69,
+   "file": "art69.jpg",
+   "title": "The Stolen Kiss",
+   "artist": "Jean-Honoré Fragonard",
+   "byline": "J.-H. Fragonard, 1780s",
+   "year": "late 1780s",
+   "place": "Paris, France",
+   "museum": "Hermitage Museum, St Petersburg",
+   "source": "https://commons.wikimedia.org/wiki/File:Jean-Honoré_Fragonard_-_The_Stolen_Kiss.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 70,
+   "file": "art70.jpg",
+   "title": "The Jewish Bride",
+   "artist": "Rembrandt van Rijn",
+   "byline": "Rembrandt, c. 1665",
+   "year": "c. 1665",
+   "place": "Amsterdam, Dutch Republic",
+   "museum": "Rijksmuseum, Amsterdam",
+   "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_Portret_van_een_paar_als_oudtestamentische_figuren,_genaamd_'Het_Joodse_bruidje'_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 71,
+   "file": "art71.jpg",
+   "title": "The Embarkation for Cythera",
+   "artist": "Antoine Watteau",
+   "byline": "A. Watteau, 1717",
+   "year": "1717",
+   "place": "Paris, France",
+   "museum": "Musée du Louvre, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:L'Embarquement_pour_Cythère,_by_Antoine_Watteau,_from_C2RMF_retouched.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 72,
+   "file": "art72.jpg",
+   "title": "The Garden of Love",
+   "artist": "Peter Paul Rubens",
+   "byline": "P. P. Rubens, c. 1633",
+   "year": "c. 1633",
+   "place": "Antwerp, Flanders",
+   "museum": "Museo del Prado, Madrid",
+   "source": "https://commons.wikimedia.org/wiki/File:El_Jardín_del_Amor_(Rubens).jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 73,
+   "file": "art73.jpg",
+   "title": "Almond Blossom",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1890",
+   "year": "1890",
+   "place": "Saint-Rémy-de-Provence, France",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "source": "https://commons.wikimedia.org/wiki/File:Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 74,
+   "file": "art74.jpg",
+   "title": "Roses",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1890",
+   "year": "1890",
+   "place": "Saint-Rémy-de-Provence, France",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Roses_-_Vincent_van_Gogh.JPG",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 75,
+   "file": "art75.jpg",
+   "title": "Venus and Mars",
+   "artist": "Sandro Botticelli",
+   "byline": "S. Botticelli, c. 1485",
+   "year": "c. 1485",
+   "place": "Florence, Italy",
+   "museum": "National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:Venus_and_Mars_National_Gallery.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 76,
+   "file": "art76.jpg",
+   "title": "The Love Lesson",
+   "artist": "Antoine Watteau",
+   "byline": "A. Watteau, c. 1716",
+   "year": "c. 1716",
+   "place": "Paris, France",
+   "museum": "Nationalmuseum, Stockholm",
+   "source": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Love_Lesson_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 77,
+   "file": "art77.jpg",
+   "title": "Bowl of Roses on a Marble Table",
+   "artist": "Henri Fantin-Latour",
+   "byline": "H. Fantin-Latour, 1885",
+   "year": "1885",
+   "place": "Paris, France",
+   "museum": "Clark Art Institute, Williamstown, Massachusetts",
+   "source": "https://commons.wikimedia.org/wiki/File:Henri_Fantin-Latour_-_Bowl_of_Roses_on_a_Marble_Table_-_1955.920_-_Clark_Art_Institute.tiff",
+   "license": "Public domain",
+   "set": "val"
+  },
+  {
+   "n": 78,
+   "file": "art78.jpg",
+   "title": "Snow Hill",
+   "artist": "Andrew Wyeth",
+   "byline": "A. Wyeth, 1989",
+   "year": "1989",
+   "place": "Chadds Ford, Pennsylvania, United States",
+   "museum": "Private collection",
+   "source": "https://uploads2.wikiart.org/images/andrew-wyeth/snow-hill.jpg",
+   "license": "In copyright; personal display only (image from WikiArt)"
   }
  ]
 }

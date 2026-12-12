@@ -6,7 +6,7 @@ A full-screen digital art frame for televisions and large displays. It shows rot
 
 ## Features
 
-- **56 public-domain / open-access winter and Christmas paintings**: the first 20 from the National Gallery of Art, Cleveland Museum of Art, Smithsonian and Met, plus 36 famous ones (Bruegel, Monet, Pissarro, Caillebotte, Hiroshige, Friedrich, Homer, Courbet, Turner, Van Gogh and more) from Wikimedia Commons. Titles, artists, museums and sources are in `paintings.json`. Each 2560×1310, cropped to the 16:9 frame window.
+- **78 paintings in holiday sets that switch by date**: winter (plus Christmas pictures from the day after Thanksgiving to Dec 31), New Year's (Jan 1-7: Krøyer, Manet, Renoir, Monet, Hokusai and more) and Valentine's (Feb 1-14: Klimt, Chagall, Fragonard, Rembrandt, Watteau, Van Gogh and more). Add `#set=ny` (or `val`, `xmas`, `winter`) to the address to preview a set. Titles, artists, museums and sources are in `paintings.json`. Each 2560×1310, cropped to the frame window.
 - **Code-drawn gilded frame** (rails, scrollwork, bead row, brass plaque) that scales to any 16:9 screen.
 - **Motion overlays** on the paintings:
   - Snow (up to 110 flakes) on 18 paintings
@@ -36,7 +36,7 @@ A full-screen digital art frame for televisions and large displays. It shows rot
 ## Files
 
 - `index.html` — the complete page (≈34 KB original, enhanced version larger)
-- `art1.jpg` … `art56.jpg` — the paintings (details in `paintings.json`)
+- `art1.jpg` … `art78.jpg` — the paintings (details in `paintings.json`)
 - `jazz1.mp3`, `jazz2.mp3`, `jazz3.mp3` — fallback music
 - `README.md` — this file
 
