@@ -1,0 +1,843 @@
+{
+"about": "Pop-up facts for the Gameday Art Frame (popfacts.js). spots[n] belongs to artN.jpg: x and y in percent of the picture (same units as the ART list in index.html), t is the bubble text, src is where the fact was checked (not shown on screen).",
+"spots": {
+"1": [
+{
+"x": 90.0,
+"y": 60.5,
+"t": "These haystacks are built around a central pole, which you can see poking out the top. It steadies the stack.",
+"src": "https://en.wikipedia.org/wiki/Haystack"
+},
+{
+"x": 9.0,
+"y": 84.5,
+"t": "New England's stone walls peaked in the mid-1800s at an estimated 240,000 miles, piled from stones cleared from fields.",
+"src": "https://www.atlasobscura.com/articles/new-england-stone-walls"
+}
+],
+"2": [
+{
+"x": 45.2,
+"y": 76.0,
+"t": "He's hauling an armload of dried cornstalks. Farmers cut and shocked corn in fall and saved the stalks as cattle feed.",
+"src": "https://www.farmcollector.com/farm-life/lets-talk-rusty-iron-aww-shucks/"
+},
+{
+"x": 63.3,
+"y": 67.0,
+"t": "Big doors on the long side mark an English barn: a center floor for threshing, hay on one side, livestock on the other.",
+"src": "https://en.wikipedia.org/wiki/English_barn"
+},
+{
+"x": 96.5,
+"y": 76.1,
+"t": "This tom is strutting: male turkeys puff their feathers, fan their tails and drag their wings to court the hens.",
+"src": "https://en.wikipedia.org/wiki/Wild_turkey"
+}
+],
+"3": [
+{
+"x": 58.0,
+"y": 84.0,
+"t": "Winter fuel. Colonial New England households are estimated to have burned 30 to 40 cords of firewood a year.",
+"src": "https://www.exeterhistory.org/historically-speaking/2022/1/13/wood-fire-days"
+}
+],
+"4": [
+{
+"x": 46.9,
+"y": 39.7,
+"t": "Haystacks got a rounded top so rain and dew rolled off. All winter, farmers cut slices off with a hay knife.",
+"src": "https://en.wikipedia.org/wiki/Haystack"
+},
+{
+"x": 64.8,
+"y": 84.7,
+"t": "Hens lay few eggs in short winter days. They start laying again in spring once daylight reaches about 14 hours.",
+"src": "https://www.canr.msu.edu/news/decreasing-daylight-and-its-effect-on-laying-hens"
+}
+],
+"5": [
+{
+"x": 51.0,
+"y": 84.0,
+"t": "This horse wears spiked shoes so it can pull the sleigh across the slippery ice without falling.",
+"src": "https://www.nga.gov/artworks/50721-scene-ice"
+},
+{
+"x": 90.5,
+"y": 86.0,
+"t": "These boys are playing colf, a Dutch game that is a cross between hockey and golf.",
+"src": "https://www.nga.gov/artworks/50721-scene-ice"
+},
+{
+"x": 19.5,
+"y": 86.5,
+"t": "This man kneels to tie on his skate, with a brown and black dog close by.",
+"src": "https://www.nga.gov/artworks/50721-scene-ice"
+},
+{
+"x": 86.7,
+"y": 66.4,
+"t": "Sleds like this one hauled goods as well as people along the frozen river.",
+"src": "https://www.nga.gov/artworks/50721-scene-ice"
+}
+],
+"6": [
+{
+"x": 50.0,
+"y": 86.0,
+"t": "These men are playing colf on the ice. Balls were usually elm or beech wood, and posts likely served as goals.",
+"src": "https://schaatshistorie.nl/english/on-and-around-the-ice/colf-on-ice"
+},
+{
+"x": 73.4,
+"y": 84.0,
+"t": "This little girl rides a sled, pushing herself along the ice with a pair of sticks.",
+"src": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene"
+},
+{
+"x": 59.0,
+"y": 73.0,
+"t": "This well-dressed couple is greeting friends. Fashionable men wore tall hats and hip-length capes over their jackets.",
+"src": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene"
+},
+{
+"x": 84.0,
+"y": 85.0,
+"t": "This skater balances on one skate and looks right out at you, the viewer.",
+"src": "https://www.nga.gov/artworks/195072-winter-holland-skating-scene"
+}
+],
+"12": [
+{
+"x": 51.6,
+"y": 71.0,
+"t": "This skating scene went to Mexico City in 1968 for the art exhibition of the Olympic Games.",
+"src": "https://openaccess-api.clevelandart.org/api/collectiononline/metadata/1923.1339"
+},
+{
+"x": 84.0,
+"y": 9.0,
+"t": "Kroll rearranged views like this one. \"I shift the buildings, and I shift the trees,\" he said.",
+"src": "https://hillstrom.blog.gustavus.edu/2014/07/21/leon-kroll-central-park-new-york"
+}
+],
+"13": [
+{
+"x": 53.1,
+"y": 34.7,
+"t": "On the horizon is the Quirinal Palace, then a papal residence. Cardinals met there to elect popes in 1823 and 1829.",
+"src": "https://en.wikipedia.org/wiki/Quirinal_Palace"
+},
+{
+"x": 54.7,
+"y": 67.2,
+"t": "Minim friars held this convent until 1828, right about when Giroux painted it. Then the Sacred Heart sisters moved in.",
+"src": "https://en.wikipedia.org/wiki/Trinit%C3%A0_dei_Monti"
+},
+{
+"x": 92.8,
+"y": 58.0,
+"t": "This obelisk is Roman-made. Its hieroglyphs were copied, badly, from the Piazza del Popolo obelisk; some run backward.",
+"src": "https://www.turismoroma.it/en/places/sallustian-obelisk"
+}
+],
+"14": [
+{
+"x": 71.9,
+"y": 76.3,
+"t": "His red-and-black shirt marks him as a boy from Amsterdam's city orphanage. He's carrying a kolf stick.",
+"src": "https://www.nga.gov/collection/art-object-page.150754"
+},
+{
+"x": 82.4,
+"y": 79.4,
+"t": "Her long black overgown is called a vlieger. Her partner's gold breeches are tied at the knee with ribbon.",
+"src": "https://www.nga.gov/collection/art-object-page.150754"
+},
+{
+"x": 70.5,
+"y": 43.5,
+"t": "That skyline is Amsterdam. Van Breen put in three of its churches: the Nieuwe Kerk, the Oude Kerk and the Zuiderkerk.",
+"src": "https://www.nga.gov/collection/art-object-page.150754"
+}
+],
+"15": [
+{
+"x": 57.3,
+"y": 77.0,
+"t": "This red jacket was colored by hand. Currier & Ives colorists worked assembly-line style, one color per worker.",
+"src": "https://en.wikipedia.org/wiki/Currier_and_Ives"
+},
+{
+"x": 62.0,
+"y": 42.0,
+"t": "Every color on this house was brushed on by hand. Colorists earned $6 for each 100 prints they finished.",
+"src": "https://en.wikipedia.org/wiki/Currier_and_Ives"
+}
+],
+"16": [
+{
+"x": 42.6,
+"y": 80.9,
+"t": "Hockey historians cite these four men with curved sticks as a rough early form of hockey, in Virginia around 1835.",
+"src": "https://globalnews.ca/news/246693/hockey-researchers-rag-the-puck-back-to-1796-for-earliest-known-portrait-of-a-player/"
+}
+],
+"17": [
+{
+"x": 14.6,
+"y": 65.5,
+"t": "This farmhand is carrying a big forkful of hay to the horse waiting in its stall.",
+"src": "https://metmuseum.org/art/collection/search/774393"
+},
+{
+"x": 51.5,
+"y": 66.0,
+"t": "Peek into the shed: a cow and a sheep are sheltering inside, out of the snow.",
+"src": "https://metmuseum.org/art/collection/search/774393"
+},
+{
+"x": 18.8,
+"y": 85.0,
+"t": "This cow is helping itself to the haystack while chickens perch on the fence beside it.",
+"src": "https://metmuseum.org/art/collection/search/774393"
+}
+],
+"18": [
+{
+"x": 55.0,
+"y": 64.0,
+"t": "Catlin's catalog calls these men La Salle and two companions, walking Lake Ontario's south shore in February 1679.",
+"src": "https://www.nga.gov/collection/art-object-page.50628.html"
+},
+{
+"x": 79.7,
+"y": 77.0,
+"t": "A dog dragged La Salle's baggage on a sledge, about 250 miles through snowy forest and over the ice of Lake Ontario.",
+"src": "https://historyweblog.com/2018/10/parkman-vol-3-chapter-11"
+},
+{
+"x": 90.6,
+"y": 81.0,
+"t": "Their only food was a bag of parched corn. It ran out two days before the fort, so they finished the trek fasting.",
+"src": "https://historyweblog.com/2018/10/parkman-vol-3-chapter-11"
+}
+],
+"19": [
+{
+"x": 68.1,
+"y": 77.9,
+"t": "Sleighs glide almost silently over packed snow, so strings of bells like these warned people on foot to step aside.",
+"src": "https://en.wikipedia.org/wiki/Sleigh_bell"
+},
+{
+"x": 82.2,
+"y": 73.3,
+"t": "His parents meet him at the door: the story is a city son coming home to the family farm.",
+"src": "https://springfieldmuseums.org/collections/item/home-to-thanksgiving-currier-ives/"
+}
+],
+"20": [
+{
+"x": 5.5,
+"y": 58.0,
+"t": "Isaiah's scroll reads Ecce virgo concipiet, \"Behold, a virgin shall conceive,\" from Isaiah 7:14.",
+"src": "https://nga.gov/collection/art-object-page.10.html"
+},
+{
+"x": 73.0,
+"y": 48.9,
+"t": "The angel's scroll says Annuntio vobis gaudium magnum, \"I bring you news of great joy,\" from Luke 2:10.",
+"src": "https://nga.gov/collection/art-object-page.10.html"
+},
+{
+"x": 94.9,
+"y": 64.0,
+"t": "Ezekiel's scroll: Vidi portam in domo Domini, \"I saw a gate in the house of the Lord,\" after Ezekiel 44:2's shut gate.",
+"src": "https://nga.gov/collection/art-object-page.10.html"
+}
+],
+"21": [
+{
+"x": 71.0,
+"y": 19.0,
+"t": "The bird gliding over the valley is a magpie, while crows sit in the bare trees around it.",
+"src": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow"
+},
+{
+"x": 84.0,
+"y": 9.0,
+"t": "Jagged peaks like these don't exist in the flat Low Countries, where Bruegel lived and worked.",
+"src": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow"
+},
+{
+"x": 78.4,
+"y": 73.3,
+"t": "These men are sliding stones on the ice in eisstock, a cousin of curling still played as a sport today.",
+"src": "https://en.wikipedia.org/wiki/Ice_stock_sport"
+}
+],
+"22": [
+{
+"x": 19.9,
+"y": 61.1,
+"t": "The sign here bears the Habsburg double-headed eagle, while a scribe below takes down each villager's details.",
+"src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
+},
+{
+"x": 50.5,
+"y": 56.5,
+"t": "This spoked wheel sits at the very center of the painting. Some read it as the wheel of fortune.",
+"src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
+},
+{
+"x": 76.0,
+"y": 59.2,
+"t": "The man in this hut holds a clapper, warning others to keep away from his leprosy. A begging bowl sits out front.",
+"src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
+},
+{
+"x": 87.5,
+"y": 16.8,
+"t": "Bruegel based this crumbling castle on the towers and gates of Amsterdam.",
+"src": "https://en.wikipedia.org/wiki/The_Census_at_Bethlehem"
+}
+],
+"23": [
+{
+"x": 77.5,
+"y": 87.0,
+"t": "The bird trap: an old door propped on a stick, with a rope to a house. One yank and it drops on the birds.",
+"src": "https://en.wikipedia.org/wiki/Winter_Landscape_with_a_Bird_Trap"
+},
+{
+"x": 47.0,
+"y": 56.0,
+"t": "This village is said to be based on Sint-Anna-Pede, a village near Brussels.",
+"src": "https://en.wikipedia.org/wiki/Winter_Landscape_with_a_Bird_Trap"
+}
+],
+"24": [
+{
+"x": 69.1,
+"y": 80.9,
+"t": "These men haul buckets of water up the steps from a hole someone has cut in the frozen water.",
+"src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
+},
+{
+"x": 52.0,
+"y": 48.9,
+"t": "Mules carry the Three Kings' baggage. They are the only animals in the kings' train.",
+"src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
+},
+{
+"x": 73.4,
+"y": 45.8,
+"t": "A huge beam props up this crumbling building, the ruin of an old Romanesque palace.",
+"src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
+},
+{
+"x": 10.0,
+"y": 78.0,
+"t": "The Adoration itself is tucked into this stable at bottom left, easy to miss amid the crowd and snow.",
+"src": "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_in_the_Snow"
+}
+],
+"25": [
+{
+"x": 20.2,
+"y": 43.0,
+"t": "This magpie is the only living creature in the whole scene, and the painting is named for it.",
+"src": "https://news.artnet.com/art-world/monet-the-magpie-three-facts-2399720"
+},
+{
+"x": 54.7,
+"y": 64.5,
+"t": "This low fence is wattle, woven from branches. Monet edged it with strong violet strokes.",
+"src": "https://en.wikipedia.org/wiki/The_Magpie_(Monet)"
+},
+{
+"x": 50.8,
+"y": 83.2,
+"t": "These blue shadows are among Monet's first colored shadows. Yellow sunlight on snow makes the shade look blue.",
+"src": "https://en.wikipedia.org/wiki/The_Magpie_(Monet)"
+}
+],
+"26": [
+{
+"x": 50.8,
+"y": 65.0,
+"t": "These walkers may be heading to or from Argenteuil's railway station, which was right behind Monet as he painted.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6607"
+},
+{
+"x": 59.4,
+"y": 82.4,
+"t": "Monet laid the paint thickest on the road, maybe to suggest deep snow. Brown cart tracks wind off toward the horizon.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6607"
+},
+{
+"x": 61.7,
+"y": 48.9,
+"t": "Monet repeated the blue of the walker in the middle of the road in this church's windows.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6607"
+}
+],
+"27": [
+{
+"x": 64.0,
+"y": 22.0,
+"t": "Not a haystack but a grain stack: bundled wheat sheaves, thatched on top to keep the rain out.",
+"src": "https://www.artic.edu/digital-publications/48/monet-paintings-and-drawings-at-the-art-institute-of-chicago-2/398/cats-27-33-stacks-of-wheat-189091"
+},
+{
+"x": 85.0,
+"y": 87.0,
+"t": "Monet painted this shadow blue, not gray. It picks up the colors of the cold winter light on the stacks.",
+"src": "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/ib_wheatstacks.html"
+},
+{
+"x": 30.0,
+"y": 85.0,
+"t": "There is no pure white anywhere in this snow, only light blues, pinks and yellows.",
+"src": "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/ib_wheatstacks.html"
+}
+],
+"28": [
+{
+"x": 16.4,
+"y": 83.2,
+"t": "The Seine froze in mid-January 1893 and began to break up on January 23, leaving floes like these.",
+"src": "https://www.metmuseum.org/art/collection/search/437123"
+},
+{
+"x": 34.4,
+"y": 68.0,
+"t": "Monet had painted Seine ice floes years before, near Vétheuil. These 1893 floes are much softer and less crisp.",
+"src": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Monets_in_the_Metropolitan_Museum_The_Metropolitan_Museum_Journal_v_3_1970.pdf"
+}
+],
+"29": [
+{
+"x": 48.4,
+"y": 63.0,
+"t": "Tall lampposts down the middle of this boulevard carried electric lights, a modern touch installed in 1878.",
+"src": "https://www.nationalgallery.org.uk/paintings/picture-of-the-month/picture-of-the-month-april-2023"
+},
+{
+"x": 33.6,
+"y": 72.0,
+"t": "From his window Pissarro had \"almost a bird's-eye view of carriages, omnibuses, people\" in the street.",
+"src": "https://www.metmuseum.org/art/collection/search/437310"
+},
+{
+"x": 84.0,
+"y": 22.0,
+"t": "Pissarro's view took in \"big trees, big houses that have to be set straight,\" as he wrote of this scene.",
+"src": "https://www.metmuseum.org/art/collection/search/437310"
+}
+],
+"31": [
+{
+"x": 41.6,
+"y": 46.5,
+"t": "Several pots on one chimney mean fireplaces on different floors share it. Each pot also improves the draft.",
+"src": "https://en.wikipedia.org/wiki/Chimney_pot"
+},
+{
+"x": 66.4,
+"y": 16.8,
+"t": "Caillebotte kept the view mostly gray, then picked out building features like these with added color.",
+"src": "https://en.wikipedia.org/wiki/Vue_de_toits_(Effet_de_neige)"
+}
+],
+"33": [
+{
+"x": 39.0,
+"y": 84.0,
+"t": "With his half-shut umbrella and cane, this man is probably a blind masseur.",
+"src": "https://artsandculture.google.com/asset/evening-snow-kambara-from-the-series-the-fifty-three-stations-of-the-tokaido-hoeido-edition/BQHjBJ3DpHLJqg"
+},
+{
+"x": 75.0,
+"y": 76.0,
+"t": "These two brave the snow in straw rain capes and wide umbrella hats.",
+"src": "https://artsandculture.google.com/asset/evening-snow-kambara-from-the-series-the-fifty-three-stations-of-the-tokaido-hoeido-edition/BQHjBJ3DpHLJqg"
+}
+],
+"34": [
+{
+"x": 82.0,
+"y": 18.3,
+"t": "The climb ends at the Kyoguchi Gate, finished in 1672. Thorny orange trees lined the slope to slow attackers.",
+"src": "https://en.wikipedia.org/wiki/Kameyama-juku"
+},
+{
+"x": 67.2,
+"y": 71.8,
+"t": "Lords' processions avoided staying at Kameyama: its castle was kept as a lodging for the shogun.",
+"src": "https://en.wikipedia.org/wiki/Kameyama-juku"
+},
+{
+"x": 7.8,
+"y": 85.5,
+"t": "Kameyama was the 46th of the 53 post stations on the Tokaido, the road linking Edo and Kyoto.",
+"src": "https://en.wikipedia.org/wiki/Kameyama-juku"
+}
+],
+"35": [
+{
+"x": 63.0,
+"y": 42.0,
+"t": "The fir trees sheltering the cross are meant to evoke the Holy Trinity. Evergreens also hint at renewal.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6517"
+},
+{
+"x": 37.2,
+"y": 33.0,
+"t": "Friedrich's Gothic churches were usually imaginary, though often based on real ones like Neubrandenburg's Marienkirche.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6517"
+},
+{
+"x": 13.3,
+"y": 86.2,
+"t": "Blades of grass poke through the melting snow here, a hint of spring and rebirth.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6517"
+},
+{
+"x": 88.0,
+"y": 38.0,
+"t": "Friedrich made this mist by dabbing smalt, a blue pigment, with the tip of his brush.",
+"src": "https://www.nationalgallery.org.uk/paintings/NG6517"
+}
+],
+"36": [
+{
+"x": 60.2,
+"y": 79.0,
+"t": "This man is pollarding a willow: chopping its shoots for firewood and basket wicker. They grow right back.",
+"src": "https://en.wikipedia.org/wiki/Pollarding"
+},
+{
+"x": 68.2,
+"y": 24.4,
+"t": "Antwerp Cathedral's spire, finished in 1521. At 123 meters it's still the tallest church tower in the Low Countries.",
+"src": "https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_(Antwerp)"
+},
+{
+"x": 44.5,
+"y": 42.0,
+"t": "A roof fire, fought with a ladder. The fire hose came a century later, invented in Amsterdam by Jan van der Heyden in 1672.",
+"src": "https://en.wikipedia.org/wiki/Jan_van_der_Heyden"
+}
+],
+"38": [
+{
+"x": 43.8,
+"y": 71.8,
+"t": "This is the Hemlock Pool. Its still water mirrors the trees, snow and sky around it.",
+"src": "https://www.jhtwachtman.org/catalogue/entry.php?id=75"
+},
+{
+"x": 49.5,
+"y": 45.0,
+"t": "The pool lies on Horseneck Brook, just west of Twachtman's home in Greenwich, Connecticut. It was a favorite subject.",
+"src": "https://greenwichhistory.org/the-greenwich-paintings-of-john-henry-twachtman/"
+}
+],
+"39": [
+{
+"x": 61.0,
+"y": 56.5,
+"t": "This painted arch is the shaft bow. In a troika the middle horse trots while the two side horses canter.",
+"src": "https://en.wikipedia.org/wiki/Troika_(driving)"
+},
+{
+"x": 15.6,
+"y": 58.5,
+"t": "A balagan: a temporary holiday theatre set up in a town square. Its shows were often comic, and some were freak shows.",
+"src": "https://en.wikipedia.org/wiki/Balagan"
+}
+],
+"40": [
+{
+"x": 36.0,
+"y": 44.0,
+"t": "The rider smashing through the wall was modeled on Dmitry, a stove-maker from Krasnoyarsk.",
+"src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
+},
+{
+"x": 62.0,
+"y": 40.0,
+"t": "The defenders swing whips and rattles to scare the attackers' horses away from their snow town.",
+"src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
+},
+{
+"x": 82.0,
+"y": 33.0,
+"t": "The girl in the blue hat, back to us, was painted from Surikov's great-niece, Tatiana Domozhilova.",
+"src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
+},
+{
+"x": 86.0,
+"y": 62.0,
+"t": "The bright rug draped over the back of this sleigh is a Tyumen carpet.",
+"src": "https://en.wikipedia.org/wiki/Taking_a_Snow_Town"
+}
+],
+"41": [
+{
+"x": 63.3,
+"y": 11.5,
+"t": "This tree is pollarded: cut back at the top so it sprouts straight shoots for firewood, fence poles and baskets.",
+"src": "https://en.wikipedia.org/wiki/Pollarding"
+}
+],
+"43": [
+{
+"x": 71.0,
+"y": 85.0,
+"t": "The fox is the hunter here, tearing into a rodent it caught. Its red blood stands out against the white snow.",
+"src": "https://en.wikipedia.org/wiki/Fox_in_the_Snow"
+},
+{
+"x": 47.0,
+"y": 53.0,
+"t": "Courbet painted this pelt without fussy detail, yet you can almost feel the depth and texture of the fur.",
+"src": "https://www.getdailyart.com/en/17757/gustave-courbet/fox-in-the-snow"
+},
+{
+"x": 88.0,
+"y": 40.0,
+"t": "Snowy landscapes were uncommon then. They became a Courbet specialty, and collectors often asked him for one.",
+"src": "https://www.getdailyart.com/en/17757/gustave-courbet/fox-in-the-snow"
+}
+],
+"44": [
+{
+"x": 21.3,
+"y": 65.3,
+"t": "The two lions here come from Antwerp's coat of arms. The building may be a brewery or inn called The Half Moon.",
+"src": "https://www.rijksmuseum.nl/en/collection/SK-A-1718"
+},
+{
+"x": 13.1,
+"y": 78.2,
+"t": "Look closely: this little lavatory over the ice has a bare bottom showing.",
+"src": "https://www.rijksmuseum.nl/en/collection/SK-A-1718"
+},
+{
+"x": 92.7,
+"y": 80.2,
+"t": "Avercamp signed the painting right here, scratched like graffiti on the fisherman's hut.",
+"src": "https://en.wikipedia.org/wiki/Winter_Landscape_with_Skaters"
+}
+],
+"45": [
+{
+"x": 50.0,
+"y": 21.0,
+"t": "Bow Bridge, cast iron with eight planting urns, was brand new: it was completed in 1862, the year of this print.",
+"src": "https://en.wikipedia.org/wiki/Bow_Bridge_(Central_Park)"
+},
+{
+"x": 57.4,
+"y": 71.8,
+"t": "Skating was one of the few places men and women could mingle up close in public. Chaperones watched from warming huts.",
+"src": "https://mcny.org/node/6459"
+},
+{
+"x": 25.8,
+"y": 85.5,
+"t": "On the ice women could wear shorter skirts than usual, showing their ankles, which was considered racy back then.",
+"src": "https://mcny.org/node/6459"
+}
+],
+"46": [
+{
+"x": 76.0,
+"y": 45.0,
+"t": "This is Martha Johansen, the painter's wife, holding hands with daughters Ellen, 9, and Nanna, 3.",
+"src": "https://pov.international/glade-jul-historien-om-et-af-hojtidens-mest-elskede-malerier/"
+},
+{
+"x": 34.0,
+"y": 72.0,
+"t": "Johansen meant to finish by Christmas 1890, but the children took turns with measles. It was done after Easter.",
+"src": "https://pov.international/glade-jul-historien-om-et-af-hojtidens-mest-elskede-malerier/"
+}
+],
+"47": [
+{
+"x": 50.8,
+"y": 56.5,
+"t": "The Christmas ham: boiled, coated with egg, breadcrumbs and mustard, then browned in the oven.",
+"src": "https://en.wikipedia.org/wiki/Christmas_ham"
+},
+{
+"x": 65.6,
+"y": 56.5,
+"t": "Larsson called this spread an \"agricultural exhibition\": home-churned butter, smoked mutton, meatballs, ham.",
+"src": "https://carllarsson.se/lilla-hyttnas/rummen/"
+}
+],
+"48": [
+{
+"x": 58.6,
+"y": 79.0,
+"t": "As in its Cologne twin, the baby is the only light source here, his glow falling on every face.",
+"src": "https://www.codart.nl/guide/agenda/wonderful-honthorsts-adoration-shepherds/"
+}
+],
+"49": [
+{
+"x": 7.8,
+"y": 47.0,
+"t": "Old legends of Jesus' infancy say this ox kept the newborn warm with its breath.",
+"src": "https://semcpt.es/publicaciones/pie-y-humanidades/adoracion-de-los-pastores-murillo/"
+},
+{
+"x": 33.6,
+"y": 59.5,
+"t": "The light seems to pour from the Child himself, with soft shadows that show Zurbarán's influence on Murillo.",
+"src": "https://lacamaradelarte.com/obra/adoracion-de-los-pastores/"
+},
+{
+"x": 75.2,
+"y": 45.5,
+"t": "This woman holds a basket of eggs, a humble gift for the newborn Child.",
+"src": "https://semcpt.es/publicaciones/pie-y-humanidades/adoracion-de-los-pastores-murillo/"
+},
+{
+"x": 86.7,
+"y": 52.0,
+"t": "This lamb catches its own light, a symbol of Christ as the Lamb of God (Agnus Dei).",
+"src": "https://semcpt.es/publicaciones/pie-y-humanidades/adoracion-de-los-pastores-murillo/"
+}
+],
+"50": [
+{
+"x": 18.2,
+"y": 86.0,
+"t": "These men haul a net up through a hole in the ice. Arctic peoples have netted fish under ice since the last ice age.",
+"src": "https://en.wikipedia.org/wiki/Ice_Fishing"
+}
+],
+"52": [
+{
+"x": 74.0,
+"y": 82.0,
+"t": "The museum reads this man and boy as just out for a stroll, not on their way to work.",
+"src": "https://brooklynmuseum.org/objects/1051"
+},
+{
+"x": 67.0,
+"y": 48.0,
+"t": "Behind the strollers stand train tracks and industrial machinery that would be busy on a workday.",
+"src": "https://brooklynmuseum.org/objects/1051"
+},
+{
+"x": 40.0,
+"y": 55.0,
+"t": "The museum notes how this fence and the tall trees form a quiet grid across the picture.",
+"src": "https://brooklynmuseum.org/opencollection/research/luce/object/62592"
+}
+],
+"53": [
+{
+"x": 22.9,
+"y": 58.0,
+"t": "This man with a bundle of wood is on the old road to Ennery, near Pontoise, named in the painting's full title.",
+"src": "https://www.thehistoryofart.org/camille-pissarro/hoarfrost/"
+},
+{
+"x": 72.3,
+"y": 67.2,
+"t": "Some of these long shadows fall from trees outside the picture. Critics in 1874 attacked them for it.",
+"src": "https://worldhistory.org/image/15668/hoar-frost-by-pissarro"
+},
+{
+"x": 84.0,
+"y": 77.0,
+"t": "Where shadows cross ploughed earth Pissarro made them dark brown; over frosty grass they turn blue-green.",
+"src": "https://eclecticlight.co/2022/11/08/sunrise-on-impressionism-16-camille-pissarro/"
+}
+],
+"54": [
+{
+"x": 25.0,
+"y": 61.0,
+"t": "The Saint-Siméon farm was an inn. Its hostess, Mother Toutain, fed visiting painters, and some paid her in pictures.",
+"src": "https://www.fermesaintsimeon.fr/en/our-history-saint-simeon-farm/"
+},
+{
+"x": 61.0,
+"y": 71.0,
+"t": "The road leads to a single vanishing point, a device thought to come from Hiroshige's Japanese snow scenes.",
+"src": "https://en.wikipedia.org/wiki/A_Cart_on_the_Snowy_Road_at_Honfleur"
+}
+],
+"55": [
+{
+"x": 55.7,
+"y": 33.6,
+"t": "This steeple sits right at the vanishing point, where the lines of the garden lead your eye.",
+"src": "https://collections.hammer.ucla.edu/artwork/AH.90.79"
+},
+{
+"x": 60.0,
+"y": 80.0,
+"t": "Van Gogh wrote in a letter: \"When there was snow, I also painted a few studies of our garden.\"",
+"src": "https://www.webexhibits.org/vangogh/letter/15/394.htm"
+}
+],
+"56": [
+{
+"x": 50.0,
+"y": 30.5,
+"t": "Van Gogh probably set up his easel several kilometres outside Arles, over the white fields south of town.",
+"src": "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background"
+},
+{
+"x": 48.4,
+"y": 73.0,
+"t": "Bright color hard against snowy white is a trick Van Gogh copied from his Japanese prints.",
+"src": "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background"
+},
+{
+"x": 83.6,
+"y": 68.7,
+"t": "The dark greens and browns in this growth follow 17th-century Dutch landscape painting.",
+"src": "https://nationalgallery.org.uk/paintings/vincent-van-gogh-snowy-landscape-with-arles-in-the-background"
+}
+],
+"78": [
+{
+"x": 21.2,
+"y": 58.5,
+"t": "Karl Kuerner, in the steel helmet, was a German Army machine gunner in World War I. He moved to Philadelphia in 1926.",
+"src": "https://en.wikipedia.org/wiki/Kuerner_Farm"
+},
+{
+"x": 35.5,
+"y": 71.8,
+"t": "Anna Kuerner, Karl's wife, wears the work pinafore and hat from Wyeth's 1971 painting The Kuerners.",
+"src": "https://www.curatormagazine.com/shemaiah-gonzalez/snow-hill/"
+},
+{
+"x": 58.6,
+"y": 69.1,
+"t": "Bill Loper had one arm. Helga is holding on to the curve of his prosthetic hook.",
+"src": "https://www.curatormagazine.com/shemaiah-gonzalez/snow-hill/"
+},
+{
+"x": 68.4,
+"y": 63.7,
+"t": "Helga Testorf posed for Wyeth for 15 years. When the pictures came out in 1986, she was on Time and Newsweek covers.",
+"src": "https://en.wikipedia.org/wiki/Helga_Testorf"
+}
+]
+}
+}

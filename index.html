@@ -1016,6 +1016,8 @@ function eveAt(t){var s=sunTimes(t),k=function(a,b,x){return Math.max(0,Math.min
 function eveTick(){EVE=eveAt(now());var ev=document.getElementById("eve");if(ev)ev.style.opacity=EVE.toFixed(2);}
 eveTick();setInterval(eveTick,60000);
 window.gafEve={at:eveAt,sun:sunTimes,set:function(v){EVE=v;var ev=document.getElementById("eve");if(ev)ev.style.opacity=v;}};   /* for checking the look on a computer */
+/* for popfacts.js (Dec 12 2026): the shared clock, the painting timing, and how loud the music is right now (0 when nothing plays), so the bubbles' bloop can sit under it */
+window.gafPop={now:now,epoch:EPOCH,rot:ROT_MS,music:function(){try{if(ytOn){return ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()===1&&!ytPlayer.isMuted()?(ytPlayer.getVolume()/100)*BASE_VOL/.66:0;}return !audio.paused&&!audio.muted?audio.volume:0;}catch(e){return 0;}}};
 order=CAROLS.slice();
 /* where a looping list of songs stands right now: which song and how many seconds in */
 function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(tot>0))return null;
@@ -1206,5 +1208,6 @@ try{stage.focus({preventScroll:true});}catch(e){}
 <script src="ticker.js?v=2"></script>
 <script src="fireworks.js"></script>
 <script src="paintinfo.js?v=3"></script>
+<script src="popfacts.js?v=1"></script>
 </body>
 </html>
