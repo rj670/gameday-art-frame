@@ -5539,6 +5539,40 @@
      "https://direzionemuseiroma.cultura.gov.it/wp-content/uploads/2024/12/la-girandola.pdf"
     ]
    }
+  },
+  {
+   "n": 1102,
+   "file": "art1102.jpg",
+   "title": "March",
+   "artist": "Isaac Levitan",
+   "byline": "I. Levitan, 1895",
+   "year": "1895",
+   "place": "Gorka estate, Tver Governorate, Russia",
+   "museum": "State Tretyakov Gallery, Moscow",
+   "source": "https://commons.wikimedia.org/wiki/File:Mart_levitan.jpg",
+   "license": "Public domain",
+   "set": "hk",
+   "card": {
+    "title": "March",
+    "artist": "Isaac Levitan (1860-1900)",
+    "date": "1895",
+    "medium": "Oil on canvas, 60 x 75 cm",
+    "museum": "State Tretyakov Gallery, Moscow",
+    "place": "Gorka estate, Tver Governorate, Russia",
+    "about": "Levitan painted this thawing country road, with a horse and sledge waiting by a sunlit porch, outdoors at the Gorka estate in March 1895. Pavel Tretyakov bought it from him the next year.",
+    "era": "Jewish Moscow, 1890s",
+    "facts": [
+     "On March 28, 1891, the eve of Passover, Russia ended Jewish craftsmen's right to live in Moscow. Police estimated about 30,000 people were expelled.",
+     "When the laws were enforced in 1892, Levitan, born to a Jewish family in 1860, could stay only through powerful friends. His closest relatives had to leave Moscow.",
+     "At the height of the expulsions, the authorities closed Moscow's new synagogue. Permission to reopen it came only in 1906."
+    ],
+    "sources": [
+     "https://commons.wikimedia.org/wiki/File:Mart_levitan.jpg",
+     "https://en.wikipedia.org/wiki/March_(painting)",
+     "https://www.jewishvirtuallibrary.org/moscow",
+     "https://www.jewishencyclopedia.com/articles/9865-levitan-isaac-isaac-ilyich.html"
+    ]
+   }
   }
  ]
 }
