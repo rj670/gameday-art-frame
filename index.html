@@ -29,6 +29,8 @@ body.idle{cursor:none}
 .art img.on{opacity:1}
 .art video.loop{position:absolute;object-fit:fill;opacity:0;transition:opacity 1.5s ease;pointer-events:none;display:block}   /* moving paintings: a short Grok loop laid exactly over the still */
 .art video.loop.on{opacity:1}
+/* evening warmth (Dec 12 2026): after local sunset a faint amber wash settles over the painting, fading in and out over two minutes */
+.art .eve{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 120s linear;background:linear-gradient(to bottom,rgba(255,150,70,.11),rgba(150,70,10,.15))}
 .art canvas{position:absolute;left:var(--cl,0);top:var(--ct,0);width:var(--cw,100%);height:var(--ch,100%);pointer-events:none;transition:opacity 1.4s ease;will-change:transform,opacity;transform:translateZ(0)}
 .art::after{content:"";position:absolute;inset:0;pointer-events:none;will-change:transform;transform:translateZ(0);
   box-shadow:inset 0 calc(var(--u)*.55) calc(var(--u)*.9) rgba(20,12,0,.55),inset calc(var(--u)*.35) 0 calc(var(--u)*.7) rgba(20,12,0,.38),inset calc(var(--u)*-.2) 0 calc(var(--u)*.5) rgba(20,12,0,.22),inset 0 calc(var(--u)*-.15) calc(var(--u)*.4) rgba(20,12,0,.2)}
@@ -102,6 +104,7 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
     <img id="imgA" class="on" src="art1.jpg" alt="Winter in the Country, oil painting by George Henry Durrie, about 1858: a snow-covered farm with a yellow house, a barn and cattle">
     <img id="imgB" src="" alt="">
     <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="eve" id="eve" aria-hidden="true"></div>
   </div>
   <div class="gilt" aria-hidden="true"></div>
   <div class="orn c tl" aria-hidden="true"></div><div class="orn c tr" aria-hidden="true"></div><div class="orn c bl" aria-hidden="true"></div><div class="orn c br" aria-hidden="true"></div>
@@ -121,7 +124,14 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
 /* Each painting: file, title, credit, and where the moving touches go (x,y in percent of the picture).
    smoke: chimney tops ("d" = dark smoke); glow: firelit windows [left, top, width, height]; sun and star: a slow pulse; snow: falling flakes.
    halo: saints' halos that glow softly, [x, y, r] or [x, y, r, strength]: centre in percent of the picture, radius in percent of the picture WIDTH,
-   strength 1 by default (use about .5 for faint tooled halos). Any painting with halos gets the glow, so add halo:[...] to a new religious painting. */
+   strength 1 by default (use about .5 for faint tooled halos). Any painting with halos gets the glow, so add halo:[...] to a new religious painting.
+   Added Dec 12 2026, all optional, same percent units (x,y = centre in percent of the picture, r and size = percent of the picture WIDTH):
+   candle: [[x, y, r], ...] a candle flame that flickers gently (r about .4 to 1);
+   lantern: [[x, y, r], ...] a lantern or lit doorway, a softer, slower flicker (r about 1 to 1.5); r 2 or more makes a soft firelight with no bright centre, for a hearth fire;
+   star: [x, y] or [x, y, size] one star that twinkles slowly with soft rays (size default 1.4), or a list of them [[x, y, size], ...];
+   gold: [[left, top, width, height], ...] areas of gold-leaf background; once a minute a slow sheen of light crosses the gold-coloured
+   pixels inside them (the page finds the gold itself, so a loose box is fine; leave figures out where they are gold-ish too).
+   Window glows, lanterns and candles burn brighter after local sunset and flare up for a moment when a sale comes in. */
 var ART=[
  {n:1,title:"Winter in the Country",by:"G. H. Durrie, c. 1858",loop:{vt:0.040865,vs:1.08616,m:[[48.3,96,5.5,7]]},snow:1,smoke:[[17.5,37],[30.7,51]],glow:[[9.7,53.9,1,3.8],[20.1,53.4,1,4]],figures:[{x:46.2,y:84.5,type:"dog"}]},
  {n:5,title:"A Scene on the Ice",by:"H. Avercamp, c. 1625",loop:{vt:0.044444,vs:1.09756,m:[[50.5,79,6.5,19]]},snow:.5},
@@ -140,11 +150,14 @@ var ART=[
  {n:12,title:"The Park, Winter",by:"L. Kroll, 1923",snow:1},
  {n:20,title:"The Nativity",by:"Duccio, c. 1310",set:"xmas",star:[48.5,19],
    /* Mary, the Child in the manger, Joseph, the Child in the bath, five angels, then the prophets Isaiah and Ezekiel (faint tooled halos) */
+   gold:[[2,2,19,96],[24,2,52,30],[79,2,19,96]],
    halo:[[38.6,38.2,3.4],[45.4,48.7,1.6],[29.3,51.8,3.2],[45.3,81.9,1.2],[37.7,16.4,2.1],[32.4,19.5,2],[29.1,29.4,2.1],[63.1,23.7,1.95],[70.1,36.3,2.15],[10.6,18,4.2,.5],[88.8,18,4,.5]]},
  {n:13,title:"Santa Trinità dei Monti in the Snow",by:"A. Giroux, c. 1827",snow:.6},
  {n:8,title:"Woods in Winter",by:"C. W. Eaton, 1886",snow:1},
  {n:18,title:"Returning to Fort Frontenac by Sled",by:"G. Catlin, 1847",loop:{vt:0.047222,vs:1.10260,m:[[78.8,77.5,8,11]]},snow:.8,figures:[{x:62,y:65,type:"sled"},{x:68,y:68,type:"dog"}]},
- {n:11,title:"Winter Landscape",by:"J. Griffier, c. 1700",snow:.7},
+ {n:11,title:"Winter Landscape",by:"J. Griffier, c. 1700",snow:.7,
+   /* dusk town: the gate tower window and the church tower windows, and the lit doorway of the little gatehouse */
+   glow:[[62.3,39.8,1.05,4],[80.9,46,1,3.05],[81.05,38.2,.8,1.9]],lantern:[[79.2,67.6,1.3]]},
  /* Added Dec 12 2026: 36 more famous winter and Christmas paintings, all public domain (Wikimedia Commons; sources in paintings.json).
     None of the religious ones (22, 24, 48, 49) has painted halos, so no halo spots. */
  {n:21,title:"Hunters in the Snow",by:"P. Bruegel the Elder, 1565",snow:.6},
@@ -172,8 +185,8 @@ var ART=[
  {n:43,title:"Fox in the Snow",by:"G. Courbet, 1860",snow:.6},
  {n:44,title:"Winter Landscape with Ice Skaters",by:"H. Avercamp, c. 1608",snow:.4},
  {n:45,title:"Central Park, Winter: The Skating Pond",by:"Currier & Ives, 1862",snow:.6},
- {n:46,title:"Silent Night (Merry Christmas)",by:"V. Johansen, 1891",set:"xmas"},
- {n:47,title:"Christmas Eve",by:"C. Larsson, 1904-05",set:"xmas"},
+ {n:46,title:"Silent Night (Merry Christmas)",by:"V. Johansen, 1891",set:"xmas",candle:[[66.5,1.3,.35],[70.7,4.2,.35],[68.8,6.3,.35],[53.8,11.2,.35],[73.3,12.6,.35],[58.4,19,.35],[63.6,27.2,.35],[49.9,24.7,.35],[55.1,29.3,.35],[51.3,32.3,.35],[64.8,45.9,.35],[57.3,48.4,.35],[45,52,.35],[51.8,51.5,.35],[51.9,59.3,.35],[56.6,64.6,.35],[44.7,67.3,.35],[64.7,80.4,.35]]},
+ {n:47,title:"Christmas Eve",by:"C. Larsson, 1904-05",set:"xmas",candle:[[49.5,6.5,.35],[51.7,4,.35],[53.3,6,.35],[55.2,3.5,.35],[56.6,2.5,.35],[59,6.5,.35],[60.3,6,.35],[36.3,12.5,.35],[37.2,11,.35],[39.1,13.5,.35],[40.1,10.5,.35],[40.9,14,.35],[71.8,14.5,.35],[73.5,10.5,.35],[75.7,14,.35]],lantern:[[53.5,33,2.5]]},
  {n:48,title:"Adoration of the Shepherds",by:"G. van Honthorst, 1622",set:"xmas"},
  {n:49,title:"Adoration of the Shepherds",by:"B. E. Murillo, c. 1650",set:"xmas"},
  {n:50,title:"Winter Scene on the Ice",by:"J. van Goyen, 1641",snow:.4},
@@ -291,7 +304,7 @@ var FX_W=640,FX_MS=45,FX_OFF=false,DG={raf:0,draws:0,ms:0,max:0,gaps:0,last:0};
 function readFx(){var m=String(location.hash||"").match(/fx=(off|on)/i);
   if(m){FX_OFF=/off/i.test(m[1]);try{localStorage.setItem("gaf-fx",FX_OFF?"off":"on");}catch(e){}}
   else{try{FX_OFF=localStorage.getItem("gaf-fx")==="off";}catch(e){FX_OFF=false;}}
-  cv.style.display=FX_OFF?"none":"";}
+  cv.style.display=FX_OFF?"none":"";var ev=document.getElementById("eve");if(ev)ev.style.display=FX_OFF?"none":"";}
 readFx();
 try{still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){}
 /* halo glow, drawn once: brightest along the gold rim, a faint warmth inside, soft spill outside (sprite radius = 1.4 x halo radius) */
@@ -300,9 +313,32 @@ function haloSprite(){var c=document.createElement("canvas");c.width=c.height=12
 function sprite(r,g,b){var c=document.createElement("canvas");c.width=c.height=64;var k=c.getContext("2d"),gr=k.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,"rgba("+r+","+g+","+b+",1)");gr.addColorStop(.45,"rgba("+r+","+g+","+b+",.45)");gr.addColorStop(1,"rgba("+r+","+g+","+b+",0)");k.fillStyle=gr;k.fillRect(0,0,64,64);return c;}
 var SP={l:sprite(246,246,250),g:sprite(150,150,160),d:sprite(96,90,86),w:sprite(255,186,92),s:sprite(255,120,70),t:sprite(255,244,200),h:haloSprite()};
+/* a star with four long and four short soft rays, drawn once */
+function starSprite(){var c=document.createElement("canvas");c.width=c.height=96;var k=c.getContext("2d"),i,gr;k.translate(48,48);
+  gr=k.createRadialGradient(0,0,0,0,0,15);gr.addColorStop(0,"rgba(255,250,228,1)");gr.addColorStop(.4,"rgba(255,236,170,.55)");gr.addColorStop(1,"rgba(255,220,140,0)");k.fillStyle=gr;k.fillRect(-15,-15,30,30);
+  for(i=0;i<8;i++){var L=i%2?24:46;k.save();k.rotate(i*Math.PI/4);gr=k.createLinearGradient(0,0,L,0);gr.addColorStop(0,"rgba(255,246,210,.85)");gr.addColorStop(1,"rgba(255,230,160,0)");
+    k.fillStyle=gr;k.beginPath();k.moveTo(0,-2.4);k.lineTo(L,0);k.lineTo(0,2.4);k.closePath();k.fill();k.restore();}
+  return c;}
+SP.st=starSprite();
+/* gold sheen: a small mask of the gold-leaf pixels (warm gold hue, fairly saturated and bright) inside the painting's gold boxes, made once per painting */
+var GM_W=256,GM_H=131,gsc=document.createElement("canvas");gsc.width=GM_W;gsc.height=GM_H;var gsx=gsc.getContext("2d");
+function goldMask(a){if(!a.gold||a._gm||a._gmTry)return;a._gmTry=1;var im=new Image();
+  im.onload=function(){try{var c=document.createElement("canvas");c.width=GM_W;c.height=GM_H;var k=c.getContext("2d");k.drawImage(im,0,0,GM_W,GM_H);
+    var d=k.getImageData(0,0,GM_W,GM_H),p=d.data,x,y,i,r,g,b,mx,mn,h,ok,j;
+    for(y=0;y<GM_H;y++)for(x=0;x<GM_W;x++){i=(y*GM_W+x)*4;ok=false;
+      for(j=0;j<a.gold.length;j++){var q=a.gold[j];if(x>=q[0]/100*GM_W&&x<(q[0]+q[2])/100*GM_W&&y>=q[1]/100*GM_H&&y<(q[1]+q[3])/100*GM_H){ok=true;break;}}
+      if(ok){r=p[i];g=p[i+1];b=p[i+2];mx=Math.max(r,g,b);mn=Math.min(r,g,b);ok=mx>=115&&mx-mn>=.38*mx&&r>=g&&g>b;
+        if(ok){h=60*(g-b)/(mx-mn);ok=h>=33&&h<=55;}}
+      p[i]=p[i+1]=p[i+2]=255;p[i+3]=ok?255:0;}
+    k.putImageData(d,0,0);a._gm=c;}catch(e){}};
+  im.src=a.src;}
+/* sacred carols (Silent Night, O Holy Night) make the halos glow brighter; a sale makes the lights flare; evening warms the lights */
+var SB=0,SB_T=0,OB=0,EVE=0;
+window.addEventListener("gaf-order",function(){OB=1;});
 function sizeFx(){var w=Math.min(cv.clientWidth*(window.devicePixelRatio||1),FX_W)|0,h=(w*cv.clientHeight/Math.max(1,cv.clientWidth))|0;if(w>0&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;}}
 function seed(){flakes=[];var n=Math.round(110*(fx.snow||0));for(var i=0;i<n;i++)flakes.push({x:Math.random(),y:Math.random(),r:.0009+Math.random()*.0017,v:.012+Math.random()*.03,p:Math.random()*6.28,a:.45+Math.random()*.45});}
-function setFx(a,now){if(now){fx=a;puffs=[];seed();return;}cv.style.opacity=0;setTimeout(function(){fx=a;puffs=[];seed();cv.style.opacity=1;},1500);}
+function prep(a){if(a._prep)return;a._prep=1;a._stars=a.star?(typeof a.star[0]==="number"?[a.star]:a.star):[];goldMask(a);}
+function setFx(a,now){prep(a);if(now){fx=a;puffs=[];seed();return;}cv.style.opacity=0;setTimeout(function(){fx=a;puffs=[];seed();cv.style.opacity=1;},1500);}
 function flick(t,k){return .5+.25*Math.sin(t*7.3+k*2.1)+.15*Math.sin(t*13.7+k*5.3)+.1*Math.sin(t*23.1+k);}
 function frame(ms){
   requestAnimationFrame(frame);
@@ -321,13 +357,33 @@ function draw(dt,t){
   /* firelight in windows, low sun, star */
   cx.globalCompositeOperation="lighter";
   /* each glow is one window pane: [left, top, width, height] in percent; the light stays inside the glass with a faint spill around it */
-  (fx.glow||[]).forEach(function(g,k){var gx=g[0]/100*W,gy=g[1]/100*H,gw=g[2]/100*W,gh=g[3]/100*H,a=.4+.5*flick(t,k),mx=gx+gw/2,my=gy+gh/2;
-    cx.globalAlpha=a*.18;cx.drawImage(SP.w,mx-gw*1.1,my-gh*.85,gw*2.2,gh*1.7);
-    cx.save();cx.beginPath();cx.rect(gx,gy,gw,gh);cx.clip();cx.globalAlpha=a;cx.drawImage(SP.w,mx-gw*.95,my-gh*.8,gw*1.9,gh*1.6);cx.restore();});
+  /* the lights: dimmer by day, full after sunset (EVE), and a short flare when a sale comes in (OB, fades in about 4 s) */
+  OB=OB>.01?OB*Math.exp(-dt/1.6):0;SB+=(SB_T-SB)*Math.min(1,dt*.25);
+  var lit=(.45+.55*EVE)*(1+1.4*OB),sp=1+.6*OB;
+  (fx.glow||[]).forEach(function(g,k){var gx=g[0]/100*W,gy=g[1]/100*H,gw=g[2]/100*W,gh=g[3]/100*H,a=(.4+.5*flick(t,k))*lit,mx=gx+gw/2,my=gy+gh/2;
+    cx.globalAlpha=Math.min(1,a*.18*sp);cx.drawImage(SP.w,mx-gw*1.1*sp,my-gh*.85*sp,gw*2.2*sp,gh*1.7*sp);
+    cx.save();cx.beginPath();cx.rect(gx,gy,gw,gh);cx.clip();cx.globalAlpha=Math.min(1,a);cx.drawImage(SP.w,mx-gw*.95,my-gh*.8,gw*1.9,gh*1.6);cx.restore();});
+  /* lanterns: a soft, slow flicker; candles: a small flame that wavers gently */
+  (fx.lantern||[]).forEach(function(l,k){var r=l[2]/100*W*sp,f=flick(t*.35,k+3),x=l[0]/100*W,y=l[1]/100*H;
+    cx.globalAlpha=Math.min(1,(.35+.3*f)*lit);cx.drawImage(SP.w,x-r*2,y-r*2,r*4,r*4);
+    if(l[2]<2){cx.globalAlpha=Math.min(1,(.3+.2*f)*lit);cx.drawImage(SP.t,x-r*.6,y-r*.6,r*1.2,r*1.2);}});
+  (fx.candle||[]).forEach(function(c,k){var r=c[2]/100*W,f=flick(t*.55,k+7),x=c[0]/100*W,y=c[1]/100*H,fh=r*1.6*(1+.08*f);
+    cx.globalAlpha=Math.min(1,(.25+.15*f)*lit);cx.drawImage(SP.w,x-r*3*sp,y-r*3*sp,r*6*sp,r*6*sp);
+    cx.globalAlpha=Math.min(1,(.6+.3*f)*lit);cx.drawImage(SP.t,x-r*.45,y-fh*.75,r*.9,fh);});
+  /* gold leaf: once a minute (all screens together) a slow band of light crosses the gold, about 7 s */
+  if(fx._gm){var ph=(now()%60000)/7000;if(ph<1){gsx.globalCompositeOperation="source-over";gsx.clearRect(0,0,GM_W,GM_H);
+    var bx=(-.3+1.6*ph)*GM_W,gg=gsx.createLinearGradient(bx-28,0,bx+28,GM_H*.3);
+    gg.addColorStop(0,"rgba(255,238,190,0)");gg.addColorStop(.5,"rgba(255,238,190,1)");gg.addColorStop(1,"rgba(255,238,190,0)");
+    gsx.fillStyle=gg;gsx.fillRect(0,0,GM_W,GM_H);gsx.globalCompositeOperation="destination-in";gsx.drawImage(fx._gm,0,0);
+    cx.globalAlpha=.34*Math.sin(ph*Math.PI);cx.drawImage(gsc,0,0,W,H);}}
   if(fx.sun){var rs=.075*W;cx.globalAlpha=.13+.07*Math.sin(t*.5);cx.drawImage(SP.s,fx.sun[0]/100*W-rs,fx.sun[1]/100*H-rs,rs*2,rs*2);}
   /* halos: a slow, warm breathing glow (about 7 s a breath), each one a little out of step with the next */
-  (fx.halo||[]).forEach(function(h,k){var rh=h[2]/100*W*1.4;cx.globalAlpha=(h[3]||1)*(.34+.2*Math.sin(t*.9+k*1.3));cx.drawImage(SP.h,h[0]/100*W-rh,h[1]/100*H-rh,rh*2,rh*2);});
-  if(fx.star){var rt=(.012+.006*Math.sin(t*1.7))*W;cx.globalAlpha=.35+.25*Math.sin(t*2.3);cx.drawImage(SP.t,fx.star[0]/100*W-rt,fx.star[1]/100*H-rt,rt*2,rt*2);}
+  /* while Silent Night or O Holy Night plays, the halos glow brighter and a little wider (SB eases in and out over a few seconds) */
+  (fx.halo||[]).forEach(function(h,k){var rh=h[2]/100*W*1.4*(1+.12*SB);cx.globalAlpha=Math.min(1,(h[3]||1)*(.34+.2*Math.sin(t*.9+k*1.3))*(1+.8*SB));cx.drawImage(SP.h,h[0]/100*W-rh,h[1]/100*H-rh,rh*2,rh*2);});
+  /* stars: a slow twinkle, rays turning a touch */
+  fx._stars.forEach(function(s,k){var sz=(s[2]||1.4)/100*W*(1+.12*Math.sin(t*.75+k)),x=s[0]/100*W,y=s[1]/100*H;
+    cx.globalAlpha=Math.max(0,.55+.28*Math.sin(t*1.05+k*2)+.07*Math.sin(t*3.1+k));
+    cx.save();cx.translate(x,y);cx.rotate(.12*Math.sin(t*.35+k));cx.drawImage(SP.st,-sz,-sz,sz*2,sz*2);cx.restore();});
   cx.globalCompositeOperation="source-over";
 
   /* animated figures: animals and sleds (people removed at Rj's request, Dec 10 2026) */
@@ -493,10 +549,22 @@ function line(g){
   if(g.mode==="in")return "<span>NFL</span>"+DOT+sc+DOT+"<span>"+esc(String(g.detail).toUpperCase())+"</span>";
   return "<span>NFL FINAL</span>"+DOT+sc;
 }
+/* holiday countdown (Dec 12 2026): days until Christmas from Nov 25, then days until New Year's; it takes a turn on the plaque every
+   15 seconds with the games or the painting's name, but never while a game is being played */
+function countdown(t){var d=new Date(t),y=d.getFullYear(),m=d.getMonth(),dd=d.getDate(),td=Date.UTC(y,m,dd)/864e5;
+  function left(Y,M,D){return Math.round(Date.UTC(Y,M,D)/864e5-td);}
+  if((m===10&&dd>=25)||(m===11&&dd<24))return "<span>"+left(y,11,25)+" DAYS UNTIL CHRISTMAS</span>";
+  if(m===11&&dd===24)return "<span>CHRISTMAS EVE</span>";
+  if(m===11&&dd===25)return "<span>MERRY CHRISTMAS</span>";
+  if(m===11&&dd<31)return "<span>"+left(y+1,0,1)+" DAYS UNTIL NEW YEAR\u2019S</span>";
+  if(m===11)return "<span>NEW YEAR\u2019S EVE</span>";
+  if(m===0&&dd===1)return "<span>HAPPY NEW YEAR</span>";
+  return "";}
 function render(force){
-  var q=pick(Date.now()),html;
-  if(q.length){queueIx=queueIx%q.length;html=line(q[queueIx]);}
-  else{var a=ART[artIx];html="<span>"+esc(a.title)+"</span>"+DOT+'<span class="small">'+esc(a.by)+"</span>";}
+  var q=pick(Date.now()),html,list=q.map(line),cd=countdown(now());
+  if(!list.length){var a=ART[artIx];list=["<span>"+esc(a.title)+"</span>"+DOT+'<span class="small">'+esc(a.by)+"</span>"];}
+  if(cd&&!q.some(function(g){return g.mode==="in"||g.mode==="now";}))list.push(cd);
+  queueIx=queueIx%list.length;html=list[queueIx];
   if(html===lastText)return;
   lastText=html;
   if(force||!plaque.innerHTML){plaque.innerHTML=html;return;}
@@ -565,6 +633,24 @@ var videoMode=false;try{videoMode=localStorage.getItem("gaf-mode")==="video";}ca
 var audio=new Audio(),order=[],trackIx=0,started=false,ytReady=false,ytPlayer=null,ytOn=false,ytIx=0,ytFails=0,ytOwn=null;
 var ytbox=document.getElementById("ytbox"),panel=document.getElementById("panel"),ytlink=document.getElementById("ytlink");
 audio.volume=.4;   /* music level: lowered a third (was .6) at Rj's request, Dec 10 2026 */audio.preload="none";
+/* sacred carols: every 2 s, note whether the jazz is playing Silent Night or O Holy Night (the halos ease brighter while it does) */
+setInterval(function(){var on=false;try{on=!audio.paused&&!ytOn&&/Silent Night|Holy Night/i.test(decodeURIComponent(audio.src||""));}catch(e){}SB_T=on?1:0;},2000);
+/* evening: sunset and sunrise worked out on the TV for the frame's place (North Carolina by default; #lat=..&lon=.. sets another,
+   and the TV keeps it). The lights come up from 15 min before sunset to 30 min after, and go down the same way around sunrise. */
+var LAT=35.99,LON=-78.9;
+(function(){var m=String(location.hash||"").match(/lat=(-?\d+(?:\.\d+)?)&lon=(-?\d+(?:\.\d+)?)/i),v;
+  if(m){try{localStorage.setItem("gaf-latlon",m[1]+","+m[2]);}catch(e){}}
+  try{v=(localStorage.getItem("gaf-latlon")||"").split(",");if(v.length===2&&isFinite(+v[0])&&isFinite(+v[1])){LAT=+v[0];LON=+v[1];}}catch(e){}})();
+function sunTimes(t){var R=Math.PI/180,d=new Date(t),J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5,n=Math.round(J-2451545+.0008),
+  Js=n-LON/360,M=(357.5291+.98560028*Js)%360,C=1.9148*Math.sin(M*R)+.02*Math.sin(2*M*R)+.0003*Math.sin(3*M*R),L=(M+C+282.9372)%360,
+  Jt=2451545+Js+.0053*Math.sin(M*R)-.0069*Math.sin(2*L*R),dec=Math.asin(Math.sin(L*R)*Math.sin(23.44*R)),
+  w=Math.acos((Math.sin(-.83*R)-Math.sin(LAT*R)*Math.sin(dec))/(Math.cos(LAT*R)*Math.cos(dec)))/(2*Math.PI);
+  return{rise:(Jt-w-2440587.5)*864e5,set:(Jt+w-2440587.5)*864e5};}
+function eveAt(t){var s=sunTimes(t),k=function(a,b,x){return Math.max(0,Math.min(1,(x-a)/(b-a)));};
+  return Math.max(k(s.set-15*6e4,s.set+30*6e4,t),1-k(s.rise-30*6e4,s.rise+15*6e4,t));}
+function eveTick(){EVE=eveAt(now());var ev=document.getElementById("eve");if(ev)ev.style.opacity=EVE.toFixed(2);}
+eveTick();setInterval(eveTick,60000);
+window.gafEve={at:eveAt,sun:sunTimes,set:function(v){EVE=v;var ev=document.getElementById("eve");if(ev)ev.style.opacity=v;}};   /* for checking the look on a computer */
 order=CAROLS.slice();
 /* where a looping list of songs stands right now: which song and how many seconds in */
 function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(tot>0))return null;

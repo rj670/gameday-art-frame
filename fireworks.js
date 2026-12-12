@@ -11,6 +11,11 @@
      #fireworks-off   no fireworks on this TV
      #fireworks       fireworks back on
      #fireworks-test  play one sample burst now (made-up amount, nothing stored)
+
+   Every sale (Dec 12 2026): every order, any size, also makes the painting's window lights and lanterns flare
+   for a moment. This file asks a second private function every 20 seconds how many new orders came in (a count
+   only, no amounts or names) and tells the painting with a "gaf-order" event. #fireworks-off does not stop it;
+   #fx=off (the moving touches) does.
 */
 (function () {
   "use strict";
@@ -172,6 +177,31 @@
     } catch (e) {}
   }
 
+  /* ---------- every order: lantern flare ---------- */
+  var PING_URL = "https://sbxogzducelntnseyfrp.supabase.co/rest/v1/rpc/gaf_order_pings", pingSeen = -1;
+  function flare(n) {
+    var e;
+    try { e = new CustomEvent("gaf-order", { detail: { n: n } }); }
+    catch (x) { try { e = document.createEvent("CustomEvent"); e.initCustomEvent("gaf-order", false, false, { n: n }); } catch (y) { return; } }
+    window.dispatchEvent(e);
+  }
+  function pings() {
+    var key = store(KEY_STORE);
+    if (!key || document.hidden) return;
+    try {
+      var r = new XMLHttpRequest(); r.open("POST", PING_URL, true); r.timeout = 15000;
+      r.setRequestHeader("Content-Type", "application/json"); r.setRequestHeader("apikey", DATA_ANON); r.setRequestHeader("Authorization", "Bearer " + DATA_ANON);
+      r.onload = function () {
+        if (r.status < 200 || r.status >= 300) return;
+        var d; try { d = JSON.parse(r.responseText); } catch (e) { return; }
+        if (!d || d.top == null) return;
+        if (pingSeen >= 0 && d.n > 0) flare(d.n);   // the first answer after the TV switches on only sets the starting point
+        pingSeen = +d.top || 0;
+      };
+      r.send(JSON.stringify({ k: key, after: Math.max(0, pingSeen) }));
+    } catch (e) {}
+  }
+
   /* ---------- address extras ---------- */
   function readHash() {
     var h = String(location.hash || "").replace(/^#/, ""), changed = false;
@@ -184,6 +214,8 @@
   readHash();
   load();
   setInterval(load, POLL);
+  pings();
+  setInterval(pings, POLL);
   /* for checking the look on a computer: gafFireworks.test(210, "Store") */
-  window.gafFireworks = { test: function (amount, channel) { enqueue({ amount: amount || 145, channel: channel || "Shopify" }); } };
+  window.gafFireworks = { test: function (amount, channel) { enqueue({ amount: amount || 145, channel: channel || "Shopify" }); }, flare: function () { flare(1); } };
 })();
