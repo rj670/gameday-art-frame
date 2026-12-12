@@ -2656,10 +2656,31 @@
    "byline": "E. Nicol, 1859",
    "year": "1859",
    "place": "Donnybrook, Dublin, Ireland",
-   "museum": "National Gallery of Ireland, Dublin",
+   "museum": "Tate, London",
    "source": "https://commons.wikimedia.org/wiki/File:Erskine_nicol,_fiera_di_donnybrook,_1859,_02.jpg",
    "license": "Public domain (photo on Wikimedia Commons)",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "Donnybrook Fair",
+    "artist": "Erskine Nicol (1825-1904)",
+    "date": "1859",
+    "medium": "Oil paint on canvas",
+    "museum": "Tate, London",
+    "place": "Donnybrook, Dublin, Ireland",
+    "about": "Dublin's rowdy Donnybrook Fair opened on 26 August and could run for two weeks. In 1855 a committee bought its charter for 3,000 pounds to shut it down, four years before Nicol dated this canvas.",
+    "era": "St Patrick's Day in Ireland, 1850s",
+    "facts": [
+     "In the first half of the 1800s the Temperance Movement held alcohol-free St Patrick's Day parades to curb heavy drinking. They were Ireland's first carnival-style parades.",
+     "Nicol also painted the feast itself. The 16th, 17th (St Patrick's Day) and 18th March, unveiled by the National Gallery of Ireland, shows dancing, music and hawkers at St Doulagh's Church, Malahide.",
+     "Many people spent 17 March visiting holy wells or other places linked to St Patrick, as well as going to Mass."
+    ],
+    "sources": [
+     "https://www.tate.org.uk/art/artworks/nicol-donnybrook-fair-n04652",
+     "https://historyireland.com/donnybrook-fair-carnival-versus-lent/",
+     "https://cms.museum.ie/en-IE/News/2023/From-shamrock-and-rosettes-to-Patricks-Pot",
+     "https://www.irishtimes.com/news/st-patrick-s-day-a-time-honoured-celebration-1.719535"
+    ]
+   }
   },
   {
    "n": 80,
@@ -2672,7 +2693,28 @@
    "museum": "National Gallery of Ireland, Dublin",
    "source": "https://commons.wikimedia.org/wiki/File:Walter_Osborne_In_a_Dublin_Park,_Light_and_Shade.jpg",
    "license": "Public domain",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "In a Dublin Park, Light and Shade",
+    "artist": "Walter Frederick Osborne (1859-1903)",
+    "date": "c. 1895",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Ireland, Dublin",
+    "place": "Dublin, Ireland",
+    "about": "Sunlight falls on a park bench, but the sitters are Dublin's poor: a careworn young mother, older people and a barefoot boy, ages that hint at poverty passing from one generation to the next.",
+    "era": "St Patrick's Day in Ireland, 1890s",
+    "facts": [
+     "In 1893 Dublin clerk and naturalist Nathaniel Colgan surveyed shamrock sent in from across Ireland. About 51% was lesser clover (Trifolium dubium) and 34% white clover.",
+     "In 1898 Frances Gerard described St Patrick's Day at Dublin Castle: ladies in green frocks or the green hats then in fashion, and the Viceroy wearing a green tie.",
+     "Lent was 40 days of strict austerity in which drinking, dancing and weddings were forbidden, so St Patrick's Day was the one day of relief in the middle of it."
+    ],
+    "sources": [
+     "https://onlinecollection.nationalgallery.ie/objects/details/1416",
+     "https://en.wikipedia.org/wiki/Shamrock",
+     "https://www.rte.ie/brainstorm/2025/0313/1501644-st-patricks-day-dublin-castle-history-events-ball/",
+     "https://cms.museum.ie/en-IE/News/2023/From-shamrock-and-rosettes-to-Patricks-Pot"
+    ]
+   }
   },
   {
    "n": 81,
@@ -2685,7 +2727,28 @@
    "museum": "National Gallery of Ireland, Dublin",
    "source": "https://commons.wikimedia.org/wiki/File:Jonathan_fisher,_veduta_del_lower_lake,_killarney,_1780-89_ca.jpg",
    "license": "Public domain (photo on Wikimedia Commons)",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "A View of the Lower Lake, Killarney",
+    "artist": "Jonathan Fisher (1735-1809)",
+    "date": "1780s",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Ireland, Dublin",
+    "place": "Killarney, County Kerry, Ireland",
+    "about": "Painted from the parkland of Kenmare House, looking over the Lower Lake, with the town of Killarney just visible. A tall slender tree makes the scale of the view hard to judge.",
+    "era": "St Patrick's Day in Ireland, 1780s",
+    "facts": [
+     "George III founded the Order of St Patrick, an Irish order of chivalry, in 1783. St Patrick's Cathedral in Dublin served as its chapel until 1869.",
+     "On St Patrick's Day 1783 the new Knights of St Patrick held their first banquet in St Patrick's Hall, Dublin Castle. The cellar held about 238 bottles of sherry and 150 of champagne.",
+     "The Volunteer militias raised in this era against French and Spanish invasion put the shamrock on their flags, among them the Limerick Volunteers and the Braid Volunteers."
+    ],
+    "sources": [
+     "https://onlinecollection.nationalgallery.ie/objects/details/3264",
+     "https://www.stpatrickscathedral.ie/the-knights-of-saint-patrick/",
+     "https://dublincastle.ie/st-patricks-day-1789-the-fancy-ball-at-dublin-castle/",
+     "https://en.wikipedia.org/wiki/Shamrock"
+    ]
+   }
   },
   {
    "n": 82,
@@ -2698,7 +2761,28 @@
    "museum": "Yale Center for British Art, New Haven",
    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Roberts_-_Knock_Ninney_and_Lough_Erne_from_Bellisle,_County_Fermanagh,_Ireland_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "Knock Ninney and Lough Erne from Bellisle, County Fermanagh, Ireland",
+    "artist": "Thomas Roberts (1748-1778)",
+    "date": "1771",
+    "medium": "Oil on canvas",
+    "museum": "Yale Center for British Art, New Haven",
+    "place": "Lough Erne, County Fermanagh, Ireland",
+    "about": "A view over Lough Erne in County Fermanagh with islands, boats, hills and grazing sheep, and a man and woman walking a path in the foreground.",
+    "era": "St Patrick's Day in Ireland, 1770s",
+    "facts": [
+     "Caleb Threlkeld's 1726 book of Irish plants first tied shamrock to the day: 'This plant is worn by the people in their hats on the 17th day of March yearly.'",
+     "Shamrock was eaten as well as worn. In 1681 English traveller Thomas Dinely called it 'a three-leaved grass which they likewise eat to cause a sweet breath.'",
+     "Lent ruled out meat, dairy and eggs, but on 17 March all of those Lenten restrictions were lifted for the day."
+    ],
+    "sources": [
+     "https://collections.britishart.yale.edu/catalog/tms:1020",
+     "https://artsandculture.google.com/asset/knock-ninney-and-lough-erne-from-bellisle-county-fermanagh-ireland-thomas-roberts-1748%E2%80%931778-irish/RwHYAK1Y5H51rA",
+     "https://www.irishtimes.com/news/science/why-this-plant-is-a-bit-of-a-sham-1.482086",
+     "https://cms.museum.ie/en-IE/News/2023/From-shamrock-and-rosettes-to-Patricks-Pot"
+    ]
+   }
   },
   {
    "n": 83,
@@ -2711,7 +2795,26 @@
    "museum": "National Gallery of Ireland, Dublin",
    "source": "https://commons.wikimedia.org/wiki/File:Richard_thomas_moynan,_manovre_militari,_1891,_01.jpg",
    "license": "Public domain (photo on Wikimedia Commons)",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "Military Manoeuvres",
+    "artist": "Richard Thomas Moynan (1856-1906)",
+    "date": "1891",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Ireland, Dublin",
+    "place": "Leixlip, County Kildare, Ireland",
+    "about": "On the main street of Leixlip, a dragoon guard strolls with a young woman while barefoot children march behind as a mock military band, playing tin whistles and banging tin cans.",
+    "era": "St Patrick's Day in Ireland, 1890s",
+    "facts": [
+     "On St Patrick's Day crowds filled Dublin Castle's Upper Yard to watch brass military bands and mounted troops, while the Viceroy waved from a balcony of the State Apartments.",
+     "The St Patrick's Ball closed the Dublin Castle Season, six to eight weeks of formal dinners, presentations, suppers and dances.",
+     "On the night of the St Patrick's Ball, the Castle Chamberlain, who controlled who could attend Castle events, relaxed his usual strict rules."
+    ],
+    "sources": [
+     "https://onlinecollection.nationalgallery.ie/objects/details/8520",
+     "https://www.rte.ie/brainstorm/2025/0313/1501644-st-patricks-day-dublin-castle-history-events-ball/"
+    ]
+   }
   },
   {
    "n": 84,
@@ -2724,7 +2827,27 @@
    "museum": "National Gallery of Ireland, Dublin",
    "source": "https://commons.wikimedia.org/wiki/File:Howard_helmick,_notizie_della_land_league,_1881.jpg",
    "license": "Public domain (photo on Wikimedia Commons)",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "News of the Land League",
+    "artist": "Howard Helmick (1840-1907)",
+    "date": "1881",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Ireland, Dublin",
+    "place": "Ireland",
+    "about": "Painted in 1881, the year Gladstone's second Land Act passed, it shows news of the Land League, founded in 1879 to win tenants' rights through boycotts and refusing rent.",
+    "era": "St Patrick's Day in Ireland, 1880s",
+    "facts": [
+     "The day's drink was called Pota Phadraig, St Patrick's Pot. To 'drown the shamrock', people dropped their shamrock in the glass, toasted the saint, then tossed it over a shoulder for luck.",
+     "A typical St Patrick's Day dinner, eaten after Mass, was boiled bacon with cabbage and potatoes.",
+     "In the 1880s St Patrick's Day was not yet a national holiday in Ireland. It became one only in 1903."
+    ],
+    "sources": [
+     "https://onlinecollection.nationalgallery.ie/objects/details/8679",
+     "https://cms.museum.ie/en-IE/News/2023/From-shamrock-and-rosettes-to-Patricks-Pot",
+     "https://www.rte.ie/brainstorm/2019/0314/1036394-a-day-off-from-lent-st-patricks-day-traditions-from-the-past"
+    ]
+   }
   },
   {
    "n": 85,
@@ -2737,7 +2860,27 @@
    "museum": "Yale Center for British Art, New Haven",
    "source": "https://commons.wikimedia.org/wiki/File:William_Ashford_-_Mount_Kennedy,_County_Wicklow,_Ireland_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "Mount Kennedy, County Wicklow, Ireland",
+    "artist": "William Ashford (1746-1824)",
+    "date": "1785",
+    "medium": "Oil on canvas",
+    "museum": "Yale Center for British Art, New Haven",
+    "place": "Mount Kennedy, County Wicklow, Ireland",
+    "about": "A Wicklow country house seen across its grounds, with horses, a dog, a running boy and men and women on the path in front.",
+    "era": "St Patrick's Day in Ireland, 1780s",
+    "facts": [
+     "Viceroy Lord Buckingham's St Patrick's Day ball at Dublin Castle in 1789 drew nearly 800 guests, with country dances in St Patrick's Hall and French dances in the Throne Room.",
+     "Dublin's 1789 St Patrick's Day included fireworks on St Stephen's Green. The Dublin Evening Post said the display was 'destitute of taste in the design'.",
+     "In September 1788 Buckingham ordered a painted ceiling for St Patrick's Hall and the Throne Room and paid for it himself. It is attributed to Vincenzo Waldre, 1788-1802."
+    ],
+    "sources": [
+     "https://collections.britishart.yale.edu/catalog/tms:317",
+     "https://artsandculture.google.com/asset/mount-kennedy-county-wicklow-ireland-william-ashford-1746%E2%80%931824-british/8AFpMaoEl3KJ3A",
+     "https://dublincastle.ie/st-patricks-day-1789-the-fancy-ball-at-dublin-castle/"
+    ]
+   }
   },
   {
    "n": 86,
@@ -2750,7 +2893,27 @@
    "museum": "National Gallery of Ireland, Dublin",
    "source": "https://uploads2.wikiart.org/00316/images/walter-osborne/walter-frederick-osborne-the-dublin-streets-a-vendor-of-books-1889-ngi-cr.jpg",
    "license": "Public domain (image from WikiArt)",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "Dublin Streets: a Vendor of Books",
+    "artist": "Walter Frederick Osborne (1859-1903)",
+    "date": "1889",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Ireland, Dublin",
+    "place": "Aston Quay, Dublin, Ireland",
+    "about": "Gentlemen browse a bookstall on Aston Quay while a barefoot girl tries to sell them daffodils. Behind, boats work the Liffey and the view runs east to the Custom House.",
+    "era": "St Patrick's Day in Ireland, 1880s",
+    "facts": [
+     "Children made their own St Patrick's Day badges with a cross at the centre: boys from coloured paper, girls from fabric and ribbon gathered into small rosettes.",
+     "Crosses were the older badge of the day. In 1681 Thomas Dinely saw people of every rank wearing them, and noted that only the 'vulgar' wore shamrock.",
+     "The children's crosses later went on sale: by 1908 Dublin street sellers offered bright silk rosettes with glued-on crosses, the ancestors of today's green rosettes."
+    ],
+    "sources": [
+     "https://onlinecollection.nationalgallery.ie/objects/details/12378",
+     "https://www.museum.ie/en-IE/Museums/Country-Life/Events/2025/Q1/St-Patricks-Crosses-on-display",
+     "https://cms.museum.ie/en-IE/Collections-Research/Folklife-Collections/Folklife-Collections-List-(1)/Religion-and-Calendar-Customs/St-Patrick"
+    ]
+   }
   },
   {
    "n": 87,
@@ -2763,7 +2926,28 @@
    "museum": "",
    "source": "https://uploads8.wikiart.org/00316/images/walter-osborne/walter-osborne-galway-market-scene.jpg",
    "license": "Public domain (image from WikiArt)",
-   "set": "sp"
+   "set": "sp",
+   "card": {
+    "title": "Galway Market Scene",
+    "artist": "Walter Frederick Osborne (1859-1903)",
+    "date": "",
+    "medium": "",
+    "museum": "",
+    "place": "Galway, Ireland",
+    "about": "Osborne made several trips to Galway in the 1890s to paint daily life there. Most of his Galway pictures show the local people at a distance.",
+    "era": "St Patrick's Day in Ireland, 1890s",
+    "facts": [
+     "In Colgan's shamrock survey, yellow clover was the usual 'shamrock' in the southeast of Ireland, while white clover was more common in the northwest.",
+     "Tradition held that Patrick himself fasted for 40 days on Croagh Patrick in County Mayo, matching the 40 days of Lent.",
+     "Folk legend let meat count as fish on the day: an angel turned Patrick's leftover meat into fish in water, so meat dipped in water could be eaten as 'St Patrick's Fish'."
+    ],
+    "sources": [
+     "https://onlinecollection.nationalgallery.ie/objects/details/20436",
+     "https://www.irishtimes.com/news/science/why-this-plant-is-a-bit-of-a-sham-1.482086",
+     "https://cms.museum.ie/en-IE/News/2023/From-shamrock-and-rosettes-to-Patricks-Pot",
+     "https://cms.museum.ie/en-IE/Collections-Research/Folklife-Collections/Folklife-Collections-List-(1)/Religion-and-Calendar-Customs/St-Patrick"
+    ]
+   }
   },
   {
    "n": 88,
@@ -2776,7 +2960,26 @@
    "museum": "Santa Maria delle Grazie, Milan",
    "source": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_Leonardo_Da_Vinci_-_High_Resolution.jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "The Last Supper",
+    "artist": "Leonardo da Vinci (1452-1519)",
+    "date": "1495-1498",
+    "medium": "Wall painting on dry plaster",
+    "museum": "Santa Maria delle Grazie, Milan",
+    "place": "Milan, Italy",
+    "about": "Leonardo painted on dry plaster, not wet fresco, so he could work slowly and make changes. The mural, 460 by 880 cm, has been a UNESCO World Heritage Site with its church since 1980.",
+    "era": "Easter in Milan, 1490s",
+    "facts": [
+     "Milan keeps its own Ambrosian rite, so it has no Ash Wednesday. Lent begins on the first Sunday, and the fast starts the next day, a Monday.",
+     "In Milan's rite, Holy Week has its own Latin name: Hebdomada Authentica, the Authentic Week.",
+     "Milan's three Rogation days of litanies fall on the Monday, Tuesday and Wednesday after Ascension Day, not before it as in the Roman rite."
+    ],
+    "sources": [
+     "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/.",
+     "https://www.catholic.com/encyclopedia/ambrosian-liturgy-and-rite"
+    ]
+   }
   },
   {
    "n": 89,
@@ -2789,7 +2992,26 @@
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "The Supper at Emmaus",
+    "artist": "Michelangelo Merisi da Caravaggio (1571-1610)",
+    "date": "1601",
+    "medium": "Oil on canvas",
+    "museum": "The National Gallery, London",
+    "place": "Rome, Italy",
+    "about": "Two disciples recognise the risen Christ at supper: one starts out of his chair, the other flings out his arms. Ciriaco Mattei commissioned it in Rome in 1601.",
+    "era": "Easter in Rome, 1600s",
+    "facts": [
+     "Every Maundy Thursday a papal bull of excommunications was read from the loggia of St Peter's, in Latin, then Italian. The pope then flung a lighted wax torch into the piazza below.",
+     "On 25 November 1592 Pope Clement VIII set up the Forty Hours prayer across Rome's churches in turn, day and night all year. Forty hours was likely the time Christ lay in the tomb."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/michelangelo-merisi-da-caravaggio-the-supper-at-emmaus",
+     "https://www.newadvent.org/cathen/07717c.htm",
+     "https://www.newadvent.org/cathen/06151a.htm"
+    ]
+   }
   },
   {
    "n": 90,
@@ -2802,7 +3024,26 @@
    "museum": "Städel Museum, Frankfurt",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Landscape_with_Christ_appearing_to_St._Mary_Magdalene_(\"Noli_me_tangere\")_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "Christ Appears in front of Mary Magdalene (Noli me tangere)",
+    "artist": "Claude Lorrain (c. 1600-1682)",
+    "date": "1681",
+    "medium": "Oil on canvas",
+    "museum": "Städel Museum, Frankfurt am Main",
+    "place": "Rome, Italy",
+    "about": "Painted in Rome in 1681 for Cardinal Fabrizio Spada. On Easter morning the risen Christ tells Mary Magdalene 'Touch me not', while two Marys and an angel stand by the empty tomb.",
+    "era": "Easter in Rome, 1680s",
+    "facts": [
+     "From 1471 the popes sponsored the Girandola, a huge fireworks show at Rome's Castel Sant'Angelo, every year at Easter and on the eve of Saints Peter and Paul, June 28.",
+     "Rome's Oratory of the Santissimo Crocifisso held concerts above all in Lent and is credited with the birth of the Latin oratorio, with masters such as Carissimi, Stradella and Scarlatti."
+    ],
+    "sources": [
+     "https://sammlung.staedelmuseum.de/en/work/christ-appears-in-front-of-mary-magdalene",
+     "https://metmuseum.org/toah/works-of-art/69.510",
+     "https://www.turismoroma.it/en/places/oratory-santissimo-crocifisso"
+    ]
+   }
   },
   {
    "n": 91,
@@ -2815,7 +3056,26 @@
    "museum": "Convent of San Marco, Florence",
    "source": "https://commons.wikimedia.org/wiki/File:Fra_Angelico,_Noli_Me_Tangere,_1440-41;_Convent_of_San_Marco,_Florence_(1).jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "Noli me Tangere",
+    "artist": "Fra Angelico (Guido di Pietro)",
+    "date": "c. 1440-1442",
+    "medium": "",
+    "museum": "Museo di San Marco, Florence",
+    "place": "Florence, Italy",
+    "about": "The risen Christ appears to Mary Magdalene in the garden on Easter morning and tells her 'Touch me not' to keep her from approaching him.",
+    "era": "Easter in Florence, 1440s",
+    "facts": [
+     "Florence's Easter fire was struck from three flints said to come from the Holy Sepulchre, a crusade prize of Pazzino de' Pazzi. Young men carried it through the city by torchlight.",
+     "Florence's Carmine church staged plays of Christ's Ascension with machines and lighting. A visiting Russian churchman, Abraham of Suzdal, described the city's plays in the 1400s."
+    ],
+    "sources": [
+     "https://sammlung.staedelmuseum.de/en/work/christ-appears-in-front-of-mary-magdalene",
+     "https://en.wikipedia.org/wiki/Scoppio_del_carro",
+     "https://brunelleschi.imss.fi.it/itineraries/place/ChurchOfSantaMariaCarmine.html"
+    ]
+   }
   },
   {
    "n": 92,
@@ -2828,7 +3088,27 @@
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Mantegna,_Andrea_-_Agony_in_the_Garden_-_National_Gallery,_London.jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "The Agony in the Garden",
+    "artist": "Andrea Mantegna (about 1431-1506)",
+    "date": "About 1455-6",
+    "medium": "Egg tempera on wood",
+    "museum": "The National Gallery, London",
+    "place": "Padua, Italy",
+    "about": "Christ prays in Gethsemane as cherubs show him the instruments of his death, Judas leads soldiers from Jerusalem and the disciples sleep. Painted early in Mantegna's career in Padua.",
+    "era": "Easter in the Venetian Republic, 1450s",
+    "facts": [
+     "Each Ascension Day the doge of Venice sailed out on the state barge, the Bucintoro, and dropped a ring into the sea: 'we wed thee, sea, as a sign of true and everlasting domination.'",
+     "On Easter Sunday the doge made a ritual visit to the convent of San Zaccaria, a custom said to date from 855.",
+     "On Holy Thursday, Venice carried its relic of the Blood of Christ in procession through Piazza San Marco."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/andrea-mantegna-the-agony-in-the-garden",
+     "https://www.marinersmuseum.org/2019/06/venices-marriage-to-the-sea/",
+     "https://historywalksvenice.com/?p=6152"
+    ]
+   }
   },
   {
    "n": 93,
@@ -2841,7 +3121,25 @@
    "museum": "Ognissanti refectory, Florence",
    "source": "https://commons.wikimedia.org/wiki/File:Ognissanti_Last_Supper.JPG",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "The Last Supper",
+    "artist": "Domenico Ghirlandaio",
+    "date": "1480",
+    "medium": "",
+    "museum": "Ognissanti, Florence",
+    "place": "Florence, Italy",
+    "about": "Christ shares the Last Supper with his apostles, painted on the wall of the dining hall of Florence's Ognissanti friary.",
+    "era": "Easter in Florence, 1480s",
+    "facts": [
+     "Each Holy Saturday, Florence's new fire was handed out to clergy and citizens, who took it home to relight their household fires.",
+     "After the Pazzi family's failed plot against the Medici in April 1478, Florence suppressed the family's customs, among them their Easter Saturday fire ritual."
+    ],
+    "sources": [
+     "https://www.througheternity.com/florence/florences-fiery-easter-tradition",
+     "https://en.wikipedia.org/wiki/Pazzi"
+    ]
+   }
   },
   {
    "n": 94,
@@ -2854,7 +3152,28 @@
    "museum": "Kunsthistorisches Museum, Vienna",
    "source": "https://commons.wikimedia.org/wiki/File:The_Procession_to_Calvary_(Bruegel).jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "The Procession to Calvary",
+    "artist": "Pieter Bruegel the Elder (c. 1525/30-1569)",
+    "date": "1564",
+    "medium": "Oak wood",
+    "museum": "Kunsthistorisches Museum, Vienna",
+    "place": "Brussels (then in the Habsburg Netherlands)",
+    "about": "Bruegel's most crowded picture turns Christ carrying the cross into a procession of his own day; only the three Marys and John wear old-fashioned dress. The man at far right may be the artist.",
+    "era": "Lent and Easter in the Low Countries, 1560s",
+    "facts": [
+     "Bruegel's Fight between Carnival and Lent (1559), also in Vienna, shows fat Carnival on a barrel, armed with a roast on a spit, jousting with skinny Lent, who wields a baker's shovel of fish.",
+     "In that painting's Lenten scene, the poor leave church by the side door and the well-off by the main door, while beggars jostle for the best spots to collect alms.",
+     "Church law banned not just meat in Lent but 'milk, cheese, and eggs'. Dispensations to eat dairy could be had for a gift to a pious cause; in Germany these were called Butterbriefe."
+    ],
+    "sources": [
+     "https://khm.at/en/object/324",
+     "https://khm.at/en/object/320",
+     "https://bruegel2018.at/en/carnival-vs-lent/",
+     "https://www.catholic.com/encyclopedia/lent"
+    ]
+   }
   },
   {
    "n": 95,
@@ -2867,7 +3186,28 @@
    "museum": "Galleria Sabauda, Turin",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Memling_Passione.jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "Scenes from the Passion of Christ",
+    "artist": "Hans Memling (1435-1494)",
+    "date": "c. 1470",
+    "medium": "Oil on a panel of Baltic oak",
+    "museum": "Galleria Sabauda, Turin",
+    "place": "Bruges (Burgundian Netherlands)",
+    "about": "Twenty-three episodes, from the Passion to the risen Christ's appearances, unfold across a walled Jerusalem. Bruges banker Tommaso Portinari and his wife kneel in the lower corners.",
+    "era": "Easter in Bruges, 1470s",
+    "facts": [
+     "On 19 February 1470, Bruges nobleman Anselm Adornes set out on pilgrimage to Jerusalem. The journey took more than a year.",
+     "His father and uncle founded Bruges's Jerusalem Chapel shortly before 1429 as a replica of the Church of the Holy Sepulchre, Christ's tomb in Jerusalem.",
+     "Adornes's route ran by Tunis, Cairo, Mount Sinai, Jerusalem and Damascus. In autumn 1471 he gave a Latin account of it, written by his son Jan, to King James III of Scotland."
+    ],
+    "sources": [
+     "https://smartify.org/artworks/hans-memling-scenes-from-the-passion-of-christ",
+     "https://www.the-low-countries.com/article/anselm-adornes-brought-the-holy-land-to-bruges/",
+     "https://hnanews.org/hnar/reviews/a-celestial-jerusalem-in-bruges-the-adornes-estate-and-the-jerusalem-chapel/",
+     "https://dlf.uzh.ch/sites/camposanto/?p=1373"
+    ]
+   }
   },
   {
    "n": 96,
@@ -2880,7 +3220,27 @@
    "museum": "Tretyakov Gallery, Moscow",
    "source": "https://commons.wikimedia.org/wiki/File:Wassilij_Grigorjewitsch_Perow_006.jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "Easter Procession in a Village",
+    "artist": "Vasily Perov (1834-1882)",
+    "date": "1861",
+    "medium": "",
+    "museum": "State Tretyakov Gallery, Moscow",
+    "place": "Russian village",
+    "about": "Perov showed a village Easter procession as a drunken one, with a tipsy priest crushing an Easter egg. It was withdrawn from exhibition, and Pavel Tretyakov bought it anyway.",
+    "era": "Easter in Russia, 1860s",
+    "facts": [
+     "At the Orthodox Easter service, held on Saturday night with a procession around the church at midnight, the priest calls 'Khristos voskres!' and the people answer 'Voistinu voskres!'",
+     "Easter tables held kulich, the Easter cake, and paskha, sweet cottage cheese with raisins, beside eggs boiled with onion skins to a maroon color. Eggs were knocked together; the uncracked one won.",
+     "During Easter week, children were let up into the bell towers to ring the church bells."
+    ],
+    "sources": [
+     "https://www.tretyakovgallerymagazine.com/node/5851",
+     "https://www.rbth.com/arts/334217-tretyakov-gallery-scandalous-paintings",
+     "https://hse.ru/recommends/news/266809579.html"
+    ]
+   }
   },
   {
    "n": 97,
@@ -2893,7 +3253,25 @@
    "museum": "Alte Pinakothek, Munich",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Memling_056.jpg",
    "license": "Public domain",
-   "set": "ea"
+   "set": "ea",
+   "card": {
+    "title": "The Seven Joys of the Virgin",
+    "artist": "Hans Memling (1435-1494)",
+    "date": "1480",
+    "medium": "Oak wood",
+    "museum": "Alte Pinakothek, Munich",
+    "place": "Bruges (Burgundian Netherlands)",
+    "about": "The Three Kings' story fills the panel, with scenes of Mary's life and of Christ after the Resurrection at the sides. Pieter Bultinc gave it in 1480 to the tanners' chapel in Bruges.",
+    "era": "Easter in Bruges, 1480s",
+    "facts": [
+     "Bruges has paraded its relic of the Holy Blood on Ascension Day, forty days after Easter, since the 1200s. Today more than 1,700 citizens take part.",
+     "Bruges tradition holds that a citizen brought the relic of Christ's Holy Blood home from the Second Crusade."
+    ],
+    "sources": [
+     "https://www.sammlung.pinakothek.de/en/artwork/k2xnBroxPd/hans-memling/die-sieben-freuden-mariens",
+     "https://ich.unesco.org/en/RL/procession-of-the-holy-blood-in-bruges-00263"
+    ]
+   }
   },
   {
    "n": 98,
@@ -2906,7 +3284,27 @@
    "museum": "Uffizi Gallery, Florence",
    "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Spring (Primavera)",
+    "artist": "Sandro Botticelli (1445-1510)",
+    "date": "c. 1480",
+    "medium": "Tempera grassa on wood (poplar)",
+    "museum": "Uffizi Gallery, Florence",
+    "place": "Florence, Italy",
+    "about": "Venus, the Graces, Flora and other figures of myth gather in an orange grove. The flowering meadow holds at least 42 plant species. By 1500 it hung in a Medici house on Via Larga.",
+    "era": "Spring in Florence, 1480s",
+    "facts": [
+     "In Botticelli's Florence the year began in spring, on 25 March, the Feast of the Annunciation. The city kept this count until a grand-ducal decree of 20 November 1749.",
+     "On that spring New Year's Day, crowds made a pilgrimage to the church of Santissima Annunziata to venerate its miraculous Annunciation fresco, and a fair grew up in the square outside.",
+     "The poet Angelo Poliziano wrote the May song \"Ben venga maggio\" (\"Welcome, May\"). An early heading says it was to be sung by women as jousters rode onto the field."
+    ],
+    "sources": [
+     "https://uffizi.it/en/artworks/botticelli-spring",
+     "https://en.comune.firenze.it:443/export/sites/comune_multilingue/materiali/tradizioni_popolari/3.Florentine_New_Year.pdf",
+     "https://itech.dickinson.edu/dh-archive/opm/node/3988.html"
+    ]
+   }
   },
   {
    "n": 99,
@@ -2919,7 +3317,28 @@
    "museum": "Art Institute of Chicago",
    "source": "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "A Sunday on La Grande Jatte",
+    "artist": "Georges Seurat (1859-1891)",
+    "date": "1884-86",
+    "medium": "Oil on canvas",
+    "museum": "The Art Institute of Chicago",
+    "place": "Île de la Grande Jatte, Paris",
+    "about": "Parisians of every age and class relax on the banks of the Seine. Up close the figures dissolve into dots and dashes of color; Seurat meant it as a modern version of a Greek frieze.",
+    "era": "Paris Sundays, mid-1880s",
+    "facts": [
+     "By the 1880s the island of La Grande Jatte, in the Seine just northwest of central Paris, was a popular place for fashionable city dwellers to spend their Sunday afternoons.",
+     "No law guaranteed a Sunday off: France dropped its old Sunday-rest rule in spring 1880, leaving employers free to choose the day. Sunday rest became law again only on 13 July 1906.",
+     "A law of 8 March 1886 made Easter Monday and Whit Monday public holidays in France, to give workers two days of rest in a row at those spring feasts."
+    ],
+    "sources": [
+     "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+     "https://www.metmuseum.org/art/collection/search/437658",
+     "https://fr.aleteia.org/2020/07/12/depuis-quand-et-pourquoi-le-repos-dominical-existe/",
+     "https://legrandcontinent.eu/fr/2025/07/16/le-lundi-de-paques-na-t-il-vraiment-aucune-signification-religieuse-comme-laffirme-francois-bayrou/"
+    ]
+   }
   },
   {
    "n": 100,
@@ -2932,7 +3351,27 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Poppy Field",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1873",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Near Argenteuil, France",
+    "about": "The figures are likely Monet's wife Camille and their son Jean. He showed the picture at the first Impressionist exhibition in 1874, held in photographer Nadar's former studio.",
+    "era": "Late spring at Argenteuil, 1870s",
+    "facts": [
+     "The Major Rogation, held each 25 April on St Mark's Day, took the place of Rome's pagan Robigalia, a procession held to protect the crops from rust.",
+     "After the parish's Rogation procession, many farmers led small processions of their own around the house, barns, stables and fields, asking a blessing on each."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/coquelicots-1010",
+     "https://artsandculture.google.com/asset/poppy-field/xQGTinA-MPxcVg",
+     "https://www.encyclopedia.com/philosophy-and-religion/christianity/christianity-general/rogation-days",
+     "https://www.catholicculture.org/culture/liturgicalyear/activities/view.cfm?id=1307"
+    ]
+   }
   },
   {
    "n": 101,
@@ -2945,7 +3384,26 @@
    "museum": "Van Gogh Museum, Amsterdam",
    "source": "https://commons.wikimedia.org/wiki/File:Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Almond Blossom",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1890",
+    "medium": "Oil paint",
+    "museum": "Van Gogh Museum, Amsterdam",
+    "place": "Saint-Rémy-de-Provence, France",
+    "about": "Van Gogh painted these blossoming branches for his brother Theo and sister-in-law Jo after the birth of their son Vincent Willem, who later founded the Van Gogh Museum.",
+    "era": "Spring in Provence, 1890",
+    "facts": [
+     "Almond trees are the first fruit trees to flower, signalling spring in Provence. Van Gogh saw the first blossoms from his bedroom window in the foothills of Les Alpilles.",
+     "On 21 May 1854, seven Provençal poets, Mistral and Roumanille among them, founded the Félibrige, a society of Provençal writers, at the château de Fontségugne near Avignon."
+    ],
+    "sources": [
+     "https://www.vangoghmuseum.nl/en/collection/s0176V1962",
+     "https://www.theartnewspaper.com/2023/03/03/van-gogh-painted-his-lyrical-almond-blossom-to-herald-the-coming-of-spring",
+     "https://www.larousse.fr/encyclopedie/divers/félibrige/51537"
+    ]
+   }
   },
   {
    "n": 102,
@@ -2958,7 +3416,27 @@
    "museum": "J. Paul Getty Museum, Los Angeles",
    "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Irises_(1889).jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Irises",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1889",
+    "medium": "Oil on canvas",
+    "museum": "J. Paul Getty Museum, Los Angeles",
+    "place": "Saint-Rémy-de-Provence, France",
+    "about": "Van Gogh painted it in 1889, early in his stay at the asylum at Saint-Rémy, working from its garden. He saw it as a study, but Theo entered it in the 1889 Salon des Indépendants.",
+    "era": "Spring in Provence, 1889",
+    "facts": [
+     "In nearby Tarascon, King René of Anjou started the festival of the Tarasque, the town's legendary dragon, in 1469. Its early festivities fell on the second Sunday after Pentecost.",
+     "Each year at Pentecost, the Félibrige, the movement of Provençal writers, holds its congress, the Sainte-Estelle, in a different town."
+    ],
+    "sources": [
+     "https://www.getty.edu/art/collection/objects/826/",
+     "https://artsandculture.google.com/asset/front/jgHaSIW_d-AStg",
+     "https://www.provence-alpes-cotedazur.com/en/things-to-do/culture-and-heritage/traditions/tarasque/",
+     "https://www.larousse.fr/encyclopedie/divers/félibrige/51537"
+    ]
+   }
   },
   {
    "n": 103,
@@ -2971,7 +3449,26 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_Le_verger_(The_Orchard),_1872.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Orchard in Bloom, Louveciennes",
+    "artist": "Camille Pissarro (1830-1903)",
+    "date": "1872",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Louveciennes, France",
+    "about": "A blossoming tree shades a tilled field where a woman in a white bonnet bends to the ground and a man walks toward her. It is signed and dated \"C. Pissarro 1872.\"",
+    "era": "Spring west of Paris, 1870s",
+    "facts": [
+     "On the three Rogation days before Ascension, church bells rang as the procession left the village, and the priest sprinkled the fields, gardens and orchards with holy water.",
+     "Sunday rest was still the law in 1872. Napoleon III had reaffirmed it in 1851, calling it necessary to the health and intellectual development of the working classes."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/52195-orchard-bloom-louveciennes",
+     "https://www.catholicculture.org/culture/liturgicalyear/activities/view.cfm?id=1307",
+     "https://fr.aleteia.org/2020/07/12/depuis-quand-et-pourquoi-le-repos-dominical-existe/"
+    ]
+   }
   },
   {
    "n": 104,
@@ -2984,7 +3481,26 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Spring_(Fruit_Trees_in_Bloom)_MET_DT1902.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Spring (Fruit Trees in Bloom)",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1873",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Argenteuil, France",
+    "about": "Painted near Monet's home in Argenteuil, a Seine village northwest of Paris. The kind of tree cannot be determined. It was the first Monet to enter the Met, by a 1926 bequest.",
+    "era": "Spring in the Seine villages, 1870s",
+    "facts": [
+     "Under France's 1802 church settlement, only four feasts were public holidays: Christmas, All Saints, the Assumption and Ascension. Ascension was the only one in spring.",
+     "Easter Monday and Whit Monday were not yet legal holidays, but shops and offices in Paris and the provinces commonly closed on them anyway, an 1886 Senate report noted."
+    ],
+    "sources": [
+     "https://metmuseum.org/art/collection/search/437106",
+     "https://legrandcontinent.eu/fr/2025/07/16/le-lundi-de-paques-na-t-il-vraiment-aucune-signification-religieuse-comme-laffirme-francois-bayrou/",
+     "https://icalendrier.fr/media/feries/lundis.pdf"
+    ]
+   }
   },
   {
    "n": 105,
@@ -2997,7 +3513,26 @@
    "museum": "Scottish National Gallery, Edinburgh",
    "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Orchard_in_Blossom_(Plum_Trees)_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Orchard with Apricot Trees in Blossom, Arles",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1888",
+    "medium": "Oil on canvas",
+    "museum": "Scottish National Gallery, Edinburgh",
+    "place": "Arles, France",
+    "about": "In his first spring in Arles, Van Gogh painted at least ten canvases of flowering trees, drawn to pale blossom against blue sky, and fretted when bad weather kept him out of the orchards.",
+    "era": "Spring in Arles, 1888",
+    "facts": [
+     "In Paris in late 1887, months before Arles, Van Gogh copied a print by Hiroshige of an ancient plum tree known by the poetic name \"the sleeping dragon plum tree.\"",
+     "Arles's mounted cattle herders, the gardians, keep 1 May as the feast of Saint George, patron of horsemen, with a Mass in Provençal and a blessing of the horses."
+    ],
+    "sources": [
+     "https://www.nationalgalleries.org/art-and-artists/4973/orchard-blossom-plum-trees",
+     "https://artsandculture.google.com/asset/flowering-plum-orchard-after-hiroshige/2wF6nM1fOWEp8Q",
+     "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/the-guardians-festival-arles-en-3455657/"
+    ]
+   }
   },
   {
    "n": 106,
@@ -3010,7 +3545,28 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Champs_de_tulipes_en_Hollande,_par_Claude_Monet,_Musée_d'Orsay,_Paris_(35514332373).jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Tulip Fields in Holland",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1886",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Near Leiden, Netherlands",
+    "about": "One of the canvases Monet painted in the Dutch bulb fields in spring 1886, signed and dated \"Claude Monet 86\".",
+    "era": "Tulip season in Holland, 1886",
+    "facts": [
+     "On 17 April 1886, a French diplomat at The Hague, Baron d'Estournelles de Constant, wrote urging Monet to paint the \"multi-coloured, sparkling\" bulb fields. \"Hurry up,\" he added.",
+     "Tulips were grown on a large scale west of Leiden in long, repetitive lines. Earlier painters mostly ignored the fields as unpicturesque; Van Gogh made one study of them in 1883.",
+     "At flower-harvest time, petals drifted on the little canals. Monet called them \"rafts of color, yellow splashes arriving in the blue reflection of the sky.\""
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/21125",
+     "https://www.pubhist.com/w35384",
+     "https://claudemonetgiverny.fr/?p=2133",
+     "https://media.clarkart.edu/1955.615_EuroCat.pdf"
+    ]
+   }
   },
   {
    "n": 107,
@@ -3023,7 +3579,25 @@
    "museum": "Van Gogh Museum, Amsterdam",
    "source": "https://commons.wikimedia.org/wiki/File:De_roze_boomgaard_-_s0026V1962_-_Van_Gogh_Museum.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "The Pink Orchard",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1888",
+    "medium": "Oil paint",
+    "museum": "Van Gogh Museum, Amsterdam",
+    "place": "Arles, France",
+    "about": "One of fourteen paintings of fruit trees in bloom Van Gogh made in about a month in spring 1888. He thought of hanging them in threes, like the triptychs he knew from Japanese prints.",
+    "era": "Spring in Arles, 1888",
+    "facts": [
+     "On 14 April 1474, King René founded the Order of the Knights of the Tarasque to preside over Tarascon's dragon festival, a role he meant them to keep.",
+     "Van Gogh hoped his blossom paintings would sell. \"You know these subjects are among the ones that cheer everyone up,\" he wrote to his brother Theo."
+    ],
+    "sources": [
+     "https://www.vangoghmuseum.nl/en/collection/s0026V1962",
+     "https://www.provence-alpes-cotedazur.com/en/things-to-do/culture-and-heritage/traditions/tarasque/"
+    ]
+   }
   },
   {
    "n": 108,
@@ -3036,7 +3610,26 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley,_Flood_at_Port-Marly,_1872,_NGA_66436.jpg",
    "license": "Public domain",
-   "set": "spring"
+   "set": "spring",
+   "card": {
+    "title": "Flood at Port-Marly",
+    "artist": "Alfred Sisley (1839-1899)",
+    "date": "1872",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Port-Marly, France",
+    "about": "Sisley painted this flooded street west of Paris in December 1872, when the Seine overflowed. The wet road looks like a canal as a man poles a boat past a building with a sign.",
+    "era": "The Seine villages, 1870s",
+    "facts": [
+     "The three Rogation days before Ascension began around 470, when Bishop Mamertus of Vienne in Gaul called for prayer processions in a time of storms, floods and earthquakes.",
+     "France's 1814 law banning Sunday work was still on the books, but after 1830 prosecutions grew rare and more and more shops opened on Sundays."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/66436-flood-port-marly",
+     "https://www.catholicculture.org/culture/liturgicalyear/activities/view.cfm?id=1307",
+     "https://fr.aleteia.org/2020/07/12/depuis-quand-et-pourquoi-le-repos-dominical-existe/"
+    ]
+   }
   },
   {
    "n": 109,
@@ -3049,7 +3642,28 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Washington Crossing the Delaware",
+    "artist": "Emanuel Leutze (1816-1868)",
+    "date": "1851",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Delaware River",
+    "about": "A tribute to a turning point in the colonists' war against Britain. It was a hit in Leutze's native Germany and in America, where it quickly became an icon that later artists often recast.",
+    "era": "The Fourth of July around 1850",
+    "facts": [
+     "On July 4, 1848, President James K. Polk, the Cabinet, fire companies and marching bands watched the Washington Monument's 24,500-pound marble cornerstone being laid.",
+     "President Zachary Taylor spent July 4, 1850, at Fourth of July speeches, then drank iced water and ate large amounts of cherries and other fruit. He died five days later, on July 9.",
+     "On July 5, 1852, Frederick Douglass asked 'What to the Slave Is the Fourth of July?' before about 500 to 600 people at Corinthian Hall in Rochester, then printed 700 copies as a pamphlet."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/11417",
+     "https://www.nps.gov/wamo/learn/historyculture/monumentconstruction.htm",
+     "https://millercenter.org/president/taylor/death-of-the-president",
+     "https://www.rochester.edu/newscenter/5th-of-july"
+    ]
+   }
   },
   {
    "n": 110,
@@ -3062,7 +3676,28 @@
    "museum": "Pennsylvania Academy of the Fine Arts, Philadelphia",
    "source": "https://commons.wikimedia.org/wiki/File:'Fourth_of_July_in_Center_Square'_by_John_Lewis_Krimmel.JPG",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Fourth of July in Centre Square",
+    "artist": "John Lewis Krimmel (1786-1821)",
+    "date": "by 1812",
+    "medium": "Oil on canvas",
+    "museum": "Pennsylvania Academy of the Fine Arts, Philadelphia",
+    "place": "Centre Square, Philadelphia, Pennsylvania",
+    "about": "A summer holiday at Centre Square, now the site of City Hall: fashionable townsfolk, plain-dressed Quakers and Black Philadelphians gather by the Water Works and America's first public fountain.",
+    "era": "The Fourth of July in the early 1800s",
+    "facts": [
+     "On July 4, 1803, the United States announced that it had bought Louisiana from France, a purchase that doubled the size of the country.",
+     "President Madison signed the declaration of war on Britain on June 18, 1812, after close votes of 79 to 49 in the House and 19 to 13 in the Senate. The Fourth came 16 days later.",
+     "The Library of Congress notes that observing Independence Day only became commonplace after the War of 1812, the war that began in the year this painting is dated."
+    ],
+    "sources": [
+     "https://www.pafa.org/museum/collection/item/fourth-july-centre-square",
+     "https://home.nps.gov/articles/7-4-seven-stories-for-the-ages.htm",
+     "https://www.nps.gov/articles/mr-madison-s-war.htm",
+     "https://www.loc.gov/item/today-in-history/july-04/"
+    ]
+   }
   },
   {
    "n": 111,
@@ -3075,7 +3710,28 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Grant_Wood,_The_Midnight_Ride_of_Paul_Revere,_1931_(34571304085).jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "The Midnight Ride of Paul Revere",
+    "artist": "Grant Wood (1892-1942)",
+    "date": "1931",
+    "medium": "Oil on Masonite",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Massachusetts",
+    "about": "Revere gallops through a moonlit Massachusetts town seen from above, after Longfellow's poem. Wood skipped accuracy: houses glow as if electric and the trees are neat geometric shapes.",
+    "era": "The Fourth of July around 1931",
+    "facts": [
+     "George Washington's face at Mount Rushmore was dedicated on July 4, 1930, the first of the four presidents to be finished. Jefferson's followed on August 30, 1936.",
+     "Hoover signed the law making 'The Star-Spangled Banner' the national anthem on March 3, 1931, after a petition of over five million signatures. July 4, 1931 was its first Fourth as anthem.",
+     "President Hoover spent the 1931 Fourth of July weekend at Camp Rapidan and sent a radio message for the unveiling of a Woodrow Wilson statue in Poznan, Poland."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/488577",
+     "https://www.nps.gov/moru/learn/historyculture/timeline.htm",
+     "https://hoover.blogs.archives.gov/2023/03/02/star-spangled-banner",
+     "https://hoover.blogs.archives.gov/2020/07/01/president-hoover-and-the-fourth-of-july/"
+    ]
+   }
   },
   {
    "n": 112,
@@ -3088,7 +3744,28 @@
    "museum": "United States Capitol Rotunda, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Declaration of Independence",
+    "artist": "John Trumbull (1756-1843)",
+    "date": "1817-1818",
+    "medium": "Oil on canvas",
+    "museum": "U.S. Capitol Rotunda, Washington",
+    "place": "Pennsylvania State House (Independence Hall), Philadelphia",
+    "about": "Jefferson and his committee present their draft of the Declaration to John Hancock and Congress on June 28, 1776. Trumbull painted 47 people, 42 of the 56 signers, from life or life portraits.",
+    "era": "The Fourth of July in the late 1810s",
+    "facts": [
+     "The Erie Canal began with a ceremonial first digging at Rome, New York, on July 4, 1817. Real work started six days later, and the whole canal opened in 1825.",
+     "The Flag Act of April 4, 1818, set the flag at 13 stripes and one star per state, with each new star added on the Fourth of July after a state joined the Union.",
+     "Krimmel painted Philadelphia's Fourth of July again in 1819. Its banners honored Andrew Jackson's victory at New Orleans and Captain James Lawrence's motto, 'Don't Give Up the Ship!'"
+    ],
+    "sources": [
+     "https://www.aoc.gov/explore-capitol-campus/art/declaration-independence",
+     "https://eriecanalway.org/learn/history-culture/bicentennial",
+     "https://music.si.edu/spotlight/flag-day/flag-facts",
+     "https://npg.si.edu/exhibit/1812/pop-ups/05-05.html"
+    ]
+   }
   },
   {
    "n": 113,
@@ -3101,7 +3778,28 @@
    "museum": "United States Capitol, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Signing of the Constitution",
+    "artist": "Howard Chandler Christy (1872-1952)",
+    "date": "1940",
+    "medium": "Oil on canvas",
+    "museum": "U.S. Capitol, Washington",
+    "place": "Independence Hall, Philadelphia, Pennsylvania",
+    "about": "Delegates sign the Constitution at Independence Hall on September 17, 1787, with Washington most prominent and Franklin, 81, at center. Christy found portraits of 37 of the 39 delegates.",
+    "era": "The Fourth of July around 1940",
+    "facts": [
+     "On June 28, 1938, a Federal Writers' Project interviewer in South Carolina recorded 96-year-old Dr. Samuel B. Lathan recalling the Independence Day celebrations of his childhood.",
+     "On July 4, 1939, Lou Gehrig, who had played 2,130 games in a row, told 61,808 fans at Yankee Stadium he was 'the luckiest man on the face of the earth.'",
+     "Speaking at Hyde Park on July 4, 1941, Franklin Roosevelt warned the US could not survive as 'a happy and fertile oasis of liberty surrounded by a cruel desert of dictatorship.'"
+    ],
+    "sources": [
+     "https://www.aoc.gov/explore-capitol-campus/art/signing-constitution",
+     "https://www.loc.gov/item/today-in-history/july-04/",
+     "https://baseballhall.org/discover/lou-gehrig-luckiest-man",
+     "https://www.presidency.ucsb.edu/documents/address-hyde-park-new-york"
+    ]
+   }
   },
   {
    "n": 114,
@@ -3114,7 +3812,27 @@
    "museum": "United States Capitol Rotunda, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Surrender_of_Lord_Cornwallis.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Surrender of Lord Cornwallis",
+    "artist": "John Trumbull (1756-1843)",
+    "date": "1819-1820",
+    "medium": "Oil on canvas",
+    "museum": "U.S. Capitol Rotunda, Washington",
+    "place": "Yorktown, Virginia",
+    "about": "The British army surrenders at Yorktown on October 19, 1781. General Benjamin Lincoln, on a white horse, reaches for the sword. Washington rides behind him, since Cornwallis did not attend.",
+    "era": "The Fourth of July in the 1820s",
+    "facts": [
+     "John Adams and Thomas Jefferson both died on July 4, 1826, the 50th anniversary of the Declaration. Jefferson died hours first; Adams's last words included 'Thomas Jefferson survives!'",
+     "Composer Stephen Foster was born on July 4, 1826.",
+     "On July 4, 1828, Charles Carroll, the only living signer of the Declaration, laid the B&O Railroad's cornerstone, as President John Quincy Adams dug the first spade for the C&O Canal."
+    ],
+    "sources": [
+     "https://www.aoc.gov/explore-capitol-campus/art/surrender-lord-cornwallis",
+     "https://home.nps.gov/articles/7-4-seven-stories-for-the-ages.htm",
+     "https://www.nps.gov/places/000/the-race-to-ohio.htm"
+    ]
+   }
   },
   {
    "n": 115,
@@ -3127,7 +3845,27 @@
    "museum": "Smithsonian American Art Museum, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Among_the_Sierra_Nevada,_California_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Among the Sierra Nevada, California",
+    "artist": "Albert Bierstadt (1830-1902)",
+    "date": "1868",
+    "medium": "Oil on canvas",
+    "museum": "Smithsonian American Art Museum, Washington",
+    "place": "Sierra Nevada, California",
+    "about": "Bierstadt painted it in Europe and showed it there before shipping it home, presenting America as a 'promised land' at a time when many Europeans were emigrating.",
+    "era": "The Fourth of July in the late 1860s",
+    "facts": [
+     "On July 4, 1868, President Andrew Johnson granted a full pardon to everyone who had taken part in the Confederate rebellion, except those under indictment for treason or another felony.",
+     "Congress passed a law making Independence Day a federal holiday on June 28, 1870. By the 1870s it was the most important secular holiday on the calendar.",
+     "Nettie Spencer, recalling farm life in 1870s Oregon, called the Fourth 'the big event of the year,' the only day of the year everyone in the countryside got together."
+    ],
+    "sources": [
+     "https://americanart.si.edu/ark:/vk7/498df0295f8545cd8d0be64e9067f772",
+     "https://www.govinfo.gov/link/statute/15/702",
+     "https://www.loc.gov/item/today-in-history/july-04/"
+    ]
+   }
   },
   {
    "n": 116,
@@ -3140,7 +3878,28 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church,_Niagara,_1857,_NGA_166436.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Niagara",
+    "artist": "Frederic Edwin Church (1826-1900)",
+    "date": "1857",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Horseshoe Falls, Niagara Falls",
+    "about": "Church places the viewer in the rushing water at the brink of Horseshoe Falls. An 1857 critic said of it, 'This is Niagara, with the roar left out!'",
+    "era": "The Fourth of July in the 1850s",
+    "facts": [
+     "Henry David Thoreau moved into his cabin at Walden Pond on July 4, 1845. He lived there about two years, and his book Walden came out in 1854.",
+     "On July 4, 1854, at Harmony Grove in Framingham, Mass., abolitionist William Lloyd Garrison burned a copy of the Constitution, crying 'So perish all compromises with tyranny!'",
+     "Philadelphia's Banneker Institute urged African Americans to celebrate the Fourth. At its July 4, 1859 event, Jacob C. White Jr. hoped 'our long lost rights will be restored to us.'"
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/166436-niagara",
+     "https://nps.gov/places/walden-pond-in-the-walden-pond-state-reservation.htm",
+     "https://www.masshist.org/object-of-the-month/objects/a-covenant-with-death-and-an-agreement-with-hell-2005-07-01",
+     "https://www.loc.gov/item/today-in-history/july-04/"
+    ]
+   }
   },
   {
    "n": 117,
@@ -3153,7 +3912,28 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Oxbow_(The_Connecticut_River_near_Northampton_1836).jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "The Oxbow",
+    "artist": "Thomas Cole (1801-1848)",
+    "date": "1836",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Connecticut River near Northampton, Massachusetts",
+    "about": "The Connecticut River's U-shaped bend, with a passing storm and blasted tree on one side and sunlit farms on the other. Cole painted himself at lower center, pausing from a sketch.",
+    "era": "The Fourth of July in the 1830s",
+    "facts": [
+     "'America' ('My Country, 'Tis of Thee'), written by Samuel Francis Smith, was first sung in public on July 4, 1831, at a children's concert at Park Street Church in Boston.",
+     "James Monroe, the fifth president, died on July 4, 1831.",
+     "Concord's battle monument was dedicated on July 4, 1837. Emerson's 'Concord Hymn' was sung there by 'all who could join,' and the crowd of two or three hundred got printed copies."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/10497",
+     "https://bensguide.gpo.gov/j-america-my-country",
+     "https://home.nps.gov/articles/7-4-seven-stories-for-the-ages.htm",
+     "https://www.nps.gov/places/1836-battle-monument.htm"
+    ]
+   }
   },
   {
    "n": 118,
@@ -3166,7 +3946,28 @@
    "museum": "United States Capitol, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
    "license": "Public domain",
-   "set": "jul4"
+   "set": "jul4",
+   "card": {
+    "title": "Westward the Course of Empire Takes Its Way",
+    "artist": "Emanuel Leutze (1816-1868)",
+    "date": "1861-1862",
+    "medium": "Stereochrome mural",
+    "museum": "U.S. Capitol, Washington",
+    "place": "Continental Divide, looking toward San Francisco Bay",
+    "about": "Pioneers with covered wagons reach the Continental Divide and look west toward the Golden Gate. The title comes from a verse by Bishop George Berkeley.",
+    "era": "The Fourth of July in the early 1860s",
+    "facts": [
+     "Lincoln's message to Congress, dated July 4, 1861, asked lawmakers to give the government at least 400,000 men and $400,000,000 to put down the rebellion.",
+     "At 10 a.m. on July 4, 1863, white flags flew over the Confederate works at Vicksburg, Mississippi, and Union troops took the city after General Grant offered its defenders parole.",
+     "That same July 4, 1863, after the Battle of Gettysburg, General Robert E. Lee's Army of Northern Virginia began its move back to Virginia."
+    ],
+    "sources": [
+     "https://aoc.gov/explore-capitol-campus/art/westward-course-empire-takes-its-way",
+     "https://www.presidency.ucsb.edu/documents/special-session-message-5",
+     "https://www.nps.gov/vick/learn/historyculture/vicksurrender.htm",
+     "https://home.nps.gov/articles/7-4-seven-stories-for-the-ages.htm"
+    ]
+   }
   },
   {
    "n": 119,
@@ -3179,7 +3980,27 @@
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "The Hay Wain",
+    "artist": "John Constable (1776-1837)",
+    "date": "1821",
+    "medium": "Oil on canvas",
+    "museum": "The National Gallery, London",
+    "place": "Flatford Mill pond on the River Stour, Suffolk, England",
+    "about": "Constable's own title was 'Landscape: Noon'. An empty hay cart crosses the millpond at Flatford on the River Stour while haymakers work in the meadow beyond.",
+    "era": "Summer in Suffolk, 1820s",
+    "facts": [
+     "On Lammas Day, 1 August, English villagers took bread baked from the first new corn of the year to the parish church to be blessed.",
+     "A Suffolk history of 1813 said strangers who wandered into a harvest field were pressed to give something to the labourers. Anyone who refused was thought 'churlish, and covetous.'",
+     "A Norfolk letter dated August 1826 described the harvest-end supper: roast beef and plum pudding for the workers, neighbours and friends, followed by singing and dancing."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/the-hay-wain",
+     "https://www.cpre.org.uk/discover/harvest-traditions-in-england/",
+     "https://mustrad.co.uk/articles/norglean.htm"
+    ]
+   }
   },
   {
    "n": 120,
@@ -3192,7 +4013,26 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "The Harvesters",
+    "artist": "Pieter Bruegel the Elder (ca. 1525-1569)",
+    "date": "1565",
+    "medium": "Oil on oak",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Flanders (Netherlandish countryside)",
+    "about": "One of six seasonal panels Bruegel painted for an Antwerp merchant's country house, it shows wheat being cut and harvesters resting in the heat of July or August.",
+    "era": "Harvest in Flanders, 1560s",
+    "facts": [
+     "Met curators point out children in the background playing 'cock throw', one of the summer games of Bruegel's day, while the harvest goes on around them.",
+     "On a hot day the harvest was not the only summer scene: in a pool in the distance, a group of monks have stripped down to bathe.",
+     "Wheat was so prized in 1560s Antwerp, a great trading city, that a Met curator calls it 'the gold of the earth'. Grain was shipped locally and abroad."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/435809",
+     "https://artsandculture.google.com/story/kQUxmAo9GNvEJA"
+    ]
+   }
   },
   {
    "n": 121,
@@ -3205,7 +4045,27 @@
    "museum": "The Phillips Collection, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Luncheon of the Boating Party",
+    "artist": "Pierre-Auguste Renoir (1841-1919)",
+    "date": "Between 1880 and 1881",
+    "medium": "Oil on canvas",
+    "museum": "The Phillips Collection, Washington, DC",
+    "place": "Maison Fournaise, Chatou, on the Seine near Paris",
+    "about": "Renoir's friends, among them Aline Charigot and the painter Gustave Caillebotte, share a long lunch by the river. Duncan Phillips bought it in 1923 and called it one of the world's greatest paintings.",
+    "era": "Boating on the Seine, 1880",
+    "facts": [
+     "Deputy Benjamin Raspail proposed July 14 as France's national holiday in May 1880. The law of 6 July 1880 made it a public holiday, like the old religious feast days.",
+     "The first official Bastille Day, 14 July 1880, centred on a military parade at Longchamp racecourse, with banquets, dances and fireworks that evening.",
+     "The Fournaise family settled on the island at Chatou in 1857, as boating boomed near Paris. Monsieur Fournaise built boats there while his wife ran the restaurant."
+    ],
+    "sources": [
+     "https://www.phillipscollection.org/collection/luncheon-boating-party",
+     "https://www.elysee.fr/en/french-presidency/bastille-day-14-july",
+     "https://www.iledefrance.fr/toutes-les-actualites/le-hameau-fournaise-chatou-labellise-patrimoine-dinteret-regional"
+    ]
+   }
   },
   {
    "n": 122,
@@ -3218,7 +4078,28 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Jardin_à_Sainte-Adresse.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Garden at Sainte-Adresse",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1867",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Sainte-Adresse, near Le Havre, Normandy",
+    "about": "Monet spent summer 1867 with his family at Sainte-Adresse, a seaside resort near Le Havre. Relatives posed for him, including his father in a panama hat.",
+    "era": "Seaside summer in Normandy, 1867",
+    "facts": [
+     "That same summer, in a letter of June 25, 1867, Monet wrote that he was painting 'the regattas of Le Havre with many figures on the beach'. That regatta picture is also at the Met.",
+     "Sea bathing caught on in France at Dieppe, where the Duchess of Berry made it fashionable on many stays in the 1820s. People bathed to calm their nerves or cure weakness.",
+     "On Normandy beaches, bathers wore heavy clothes for modesty and sun, and ladies were carried into the water on long sofas called divans. A rail line from Paris to Trouville-Deauville opened in 1863."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/437133",
+     "https://www.metmuseum.org/art/collection/search/437136",
+     "https://uk.dieppetourisme.com/discover/history/frances-oldest-seaside-resort/",
+     "https://www.nga.gov/learn/teachers/lessons-activities/sense-of-place-france/channel-coast.html"
+    ]
+   }
   },
   {
    "n": 123,
@@ -3231,7 +4112,28 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Breezing_Up_(A_Fair_Wind).jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Breezing Up (A Fair Wind)",
+    "artist": "Winslow Homer (1836-1910)",
+    "date": "1873-1876",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Probably off Gloucester, Massachusetts",
+    "about": "Homer showed this at the 1876 Centennial Exposition. Critics read the boy at the tiller, gazing ahead, as hope for the nation after the Civil War.",
+    "era": "Summer on the Massachusetts coast, 1870s",
+    "facts": [
+     "Homer spent summer 1873 in Gloucester, staying at the Atlantic House, a hotel popular with tourists. He painted boys having a clambake and children sailing model boats.",
+     "In the 1870s and 1880s, families with means escaped city heat by train to the Massachusetts coast, stayed in new resort hotels, and let the children dig for clams on the beach.",
+     "The Centennial Exhibition, America's 100th birthday fair in Philadelphia, ran May 10 to November 10, 1876. Admission was 50 cents, and it logged 9,789,392 admissions."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/30228-breezing-fair-wind",
+     "https://mfa.org/article/2025/when-homer-went-to-gloucester",
+     "https://www.historicnewengland.org/visit/exhibitions/clamming-on-massachusetts-north-shore/",
+     "https://libwww.freelibrary.org/collections/centennial/exhibition"
+    ]
+   }
   },
   {
    "n": 124,
@@ -3244,7 +4146,29 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Ground_swell_2014.79.23.jpg",
    "license": "CC0 (National Gallery of Art)",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Ground Swell",
+    "artist": "Edward Hopper (1882-1967)",
+    "date": "1939",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "Cape Cod, Massachusetts (painted in Hopper's South Truro studio)",
+    "about": "Hopper painted this catboat passing a bell buoy in his summer studio at South Truro on Cape Cod, finishing it on September 15, 1939, after about a month of work.",
+    "era": "Summer on Cape Cod, 1930s",
+    "facts": [
+     "Visitors drove onto Cape Cod over the new Bourne and Sagamore bridges, dedicated on June 22, 1935. They cross the Cape Cod Canal, which opened on July 29, 1914.",
+     "Provincetown, near Hopper's Truro studio, founded its art association in 1914, with juried shows in summer 1915. In 1916 the Boston Globe called it 'The Biggest Art Colony in the World.'",
+     "Labor Day falls on the first Monday in September. Congress made it a federal holiday on June 28, 1894; the first parade was in New York on September 5, 1882."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/131206-ground-swell",
+     "https://www.nga.gov/research/publications/online-editions/american-paintings-1900-1945-ground-swell-1939",
+     "https://www.mass.gov/info-details/history-of-the-canal-and-bridges",
+     "https://www.paam.org/about-paam/history/",
+     "https://www.dol.gov/general/LaborDay/history"
+    ]
+   }
   },
   {
    "n": 125,
@@ -3257,7 +4181,28 @@
    "museum": "Nationalmuseum, Stockholm",
    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_La_Grenouillère.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "La Grenouillère",
+    "artist": "Pierre-Auguste Renoir (1841-1919)",
+    "date": "1869",
+    "medium": "Oil on canvas",
+    "museum": "Nationalmuseum, Stockholm",
+    "place": "La Grenouillère, on the Seine near Bougival and Croissy, west of Paris",
+    "about": "Renoir and Monet painted this busy bathing spot side by side in September 1869, using quick strokes of pure colour that marked a new way of painting modern life.",
+    "era": "Summer on the Seine, 1869",
+    "facts": [
+     "In 1869 France's national holiday was not July 14 but August 15, the Saint-Napoleon, which was also Napoleon Bonaparte's birthday and the Catholic feast of the Assumption.",
+     "The group under the tree stands on a small artificial island in the river, known as the 'Camembert'.",
+     "Guy de Maupassant painted a far harsher picture of the same riverside cafe in his 1880s story 'La Femme de Paul'."
+    ],
+    "sources": [
+     "https://collection.nationalmuseum.se/en/collection/item/19486/",
+     "https://europeana.eu/sv/item/2064116/Museu_ProvidedCHO_Nationalmuseum__Sweden_19486",
+     "https://www.napoleon.org/en/magazine/publications/the-saint-napoleon-celebrations-of-sovereignty-in-nineteenth-century-france/",
+     "https://artsandculture.google.com/asset/la-grenouillère-auguste-renoir/HgHrOyFUfcFtLw"
+    ]
+   }
   },
   {
    "n": 126,
@@ -3270,7 +4215,26 @@
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Bathers_at_La_Grenouillère.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Bathers at La Grenouillère",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "1869",
+    "medium": "Oil on canvas",
+    "museum": "The National Gallery, London",
+    "place": "La Grenouillère, on the Seine about 12 km west of Paris",
+    "about": "Monet painted this quick study from the water in summer 1869 for a larger Salon picture. He called his sketches 'bad', yet they are now seen as key works that anticipate Impressionism.",
+    "era": "Bathing on the Seine, 1869",
+    "facts": [
+     "La Grenouillere, 'the Frog Pond', became a popular weekend escape in the 1860s, reached by train from Gare Saint-Lazare. It had a floating restaurant, a dance hall and riverside tables.",
+     "The resort drew all of Parisian society: Emperor Napoleon III visited with his wife and son in summer 1869, the same summer Monet and Renoir painted there.",
+     "In Paris itself, people swam in floating pools on the Seine. The Deligny pool opened in 1801 on a dozen barges, and by the late 1800s about twenty such pools lined the river."
+    ],
+    "sources": [
+     "https://www.nationalgallery.org.uk/paintings/claude-monet-bathers-at-la-grenouillere",
+     "https://www.paris.fr/en/pages/the-history-of-swimming-in-the-seine-27195"
+    ]
+   }
   },
   {
    "n": 127,
@@ -3283,7 +4247,26 @@
    "museum": "National Gallery, London",
    "source": "https://commons.wikimedia.org/wiki/File:Baigneurs_a_Asnieres.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Bathers at Asnières",
+    "artist": "Georges Seurat (1859-1891)",
+    "date": "1884",
+    "medium": "Oil on canvas",
+    "museum": "The National Gallery, London",
+    "place": "Banks of the Seine at Asnières, northwest of Paris",
+    "about": "Seurat's first major picture, begun before he turned 25, shows men and boys resting by the Seine with the factory chimneys of Clichy behind them. The Salon rejected it in 1884.",
+    "era": "Sunday by the Seine, 1880s",
+    "facts": [
+     "The painting's other title, 'Une baignade', named a working spot on the river where horses and dogs were washed, not a place for leisure bathing.",
+     "From 1880 Seurat rode the bateau mouche, a Seine pleasure boat, out to the island of La Grande Jatte, the setting of 'A Sunday on La Grande Jatte, 1884'."
+    ],
+    "sources": [
+     "https://nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres",
+     "https://blogs.loc.gov/law/2014/09/how-sunday-came-to-be-established-as-a-day-of-rest-in-france/",
+     "https://www.artic.edu/highlights/58/five-artists-along-the-seine"
+    ]
+   }
   },
   {
    "n": 128,
@@ -3296,7 +4279,27 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Regattas_at_Argenteuil_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "summer"
+   "set": "summer",
+   "card": {
+    "title": "Regatta at Argenteuil",
+    "artist": "Claude Monet (1840-1926)",
+    "date": "c. 1872",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Argenteuil, on the Seine near Paris",
+    "about": "Monet lived at Argenteuil from December 1871 to 1878, and about half of his 170 paintings there show its riverbanks. This one came to the nation in Caillebotte's 1894 bequest.",
+    "era": "Regattas near Paris, 1870s",
+    "facts": [
+     "Boating took off around Paris from 1830. Argenteuil drew racing crews because its stretch of the Seine was the largest expanse of water near the capital.",
+     "The Sailing Club of Paris (Cercle de la Voile de Paris) was founded in 1858 by sailors looking for somewhere to race together every Sunday.",
+     "The painter Gustave Caillebotte raced in regattas at Argenteuil in 1879 and became a vice president of the Sailing Club of Paris in 1880."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/regates-argenteuil-1089",
+     "https://www.boatnews.com/story/47109/le-cercle-de-voile-de-paris-one-of-frances-oldest-and-most-prestigious-sailing-clubs",
+     "https://www.phillipscollection.org/blog/2017-12-26-gustave-caillebotte-yachtsman"
+    ]
+   }
   },
   {
    "n": 129,
@@ -3309,7 +4312,28 @@
    "museum": "Kunstmuseum Basel",
    "source": "https://commons.wikimedia.org/wiki/File:Arnold_Böcklin_-_Die_Toteninsel_I_(Basel,_Kunstmuseum).jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "Island of the Dead (First Version)",
+    "artist": "Arnold Böcklin (1827-1901)",
+    "date": "1880",
+    "medium": "Oil on canvas",
+    "museum": "Kunstmuseum Basel, Basel",
+    "place": "Imaginary island",
+    "about": "Böcklin painted this first version in spring 1880 in his Florence studio for his patron Alexander Günther. He went on to paint five versions in all.",
+    "era": "All Souls' in Switzerland, 1880s",
+    "facts": [
+     "Böcklin's hometown, Basel, opens its autumn fair in late October with a bell rung from St. Martin's Church. The first fair was rung in on 27 October 1471.",
+     "Basel was Protestant. Reformed churches had rejected purgatory and prayers for the dead, which left little room for the All Souls' customs kept in Catholic areas.",
+     "Around 1850, by local account, women in Richterswil on Lake Zurich first lit their way to evening church with hollowed-out beets. It grew into a November lantern parade."
+    ],
+    "sources": [
+     "https://sammlung.kunstmuseumbasel.ch/en/collection/item/1118/",
+     "https://www.herbstmesse.ch/en/geschichte",
+     "https://hls-dhs-dss.ch/de/articles/011514/2011-03-23/",
+     "https://www.swissinfo.ch/eng/out---about-in-switzerland--a-parade-of-lights/1740832"
+    ]
+   }
   },
   {
    "n": 130,
@@ -3322,7 +4346,28 @@
    "museum": "Alte Nationalgalerie, Berlin",
    "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "Abbey among Oak Trees",
+    "artist": "Caspar David Friedrich (1774-1840)",
+    "date": "1809/1810",
+    "medium": "Oil on canvas",
+    "museum": "Alte Nationalgalerie, Berlin",
+    "place": "Germany",
+    "about": "Monks carry a coffin into a ruined Gothic church among bare oaks and leaning gravestones. It was shown with its pair, Monk by the Sea, at the 1810 Berlin Academy exhibition.",
+    "era": "Allerseelen in Germany, 1810s",
+    "facts": [
+     "Totensonntag, the Protestant answer to Catholic All Souls' Day, was made a 'holiday in memory of the departed' in the 19th century by Prussia's King Friedrich Wilhelm III.",
+     "On All Souls', Catholic Germans sprinkled graves with holy water. Folk belief said the water cooled the 'heated souls' of the dead.",
+     "On All Souls', children and 'poor souls' walkers' went begging at farms 'for the sake of the poor souls'. The more visitors came, the more blessing the farm was thought to get."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/abbey-among-oak-trees/UAEmmuxqtNUt-g",
+     "https://www.evangelisch.de/inhalte/128613/20-11-2015/der-ewigkeits-oder-totensonntag",
+     "https://www.bafid.fau.de/files/2021/12/ik_allerseelen_vj.pdf",
+     "https://www.sonntagsblatt.de/artikel/kultur/was-die-seele-mit-allerseelen-zu-tun-hat"
+    ]
+   }
   },
   {
    "n": 131,
@@ -3335,7 +4380,28 @@
    "museum": "Smithsonian American Art Museum, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:John_Quidor_-_The_Headless_Horseman_Pursuing_Ichabod_Crane_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "The Headless Horseman Pursuing Ichabod Crane",
+    "artist": "John Quidor (1801-1881)",
+    "date": "1858",
+    "medium": "Oil on canvas",
+    "museum": "Smithsonian American Art Museum, Washington, DC",
+    "place": "Sleepy Hollow, New York",
+    "about": "Quidor painted the climax of Washington Irving's 'The Legend of Sleepy Hollow': the pompous schoolmaster Ichabod Crane chased through a dark wood by the Headless Horseman.",
+    "era": "Halloween in New York, 1850s",
+    "facts": [
+     "From 1846, millions of Irish fled the potato famine, and they helped make Halloween an American tradition by the end of the 19th century.",
+     "When Quidor painted this, New York was full of Irish newcomers: by 1855, more than a quarter of the people in Manhattan and Brooklyn had been born in Ireland.",
+     "In November 1867, Harper's Weekly put a carved pumpkin on its front page, one of the earliest such pictures in a major American magazine."
+    ],
+    "sources": [
+     "https://americanart.si.edu/node/42705",
+     "https://driehausmuseum.org/blog/view/halloween-from-ancient-britain-to-gilded-age-america",
+     "https://virtualny.ashp.cuny.edu/EncyNYC/Irish.html",
+     "https://sites.nd.edu/rbsc/halloween-2024/"
+    ]
+   }
   },
   {
    "n": 132,
@@ -3348,7 +4414,28 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Friedrich_-_Two_Men_Contemplating_the_Moon.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "Two Men Contemplating the Moon",
+    "artist": "Caspar David Friedrich (1774-1840)",
+    "date": "ca. 1825-30",
+    "medium": "Oil on canvas",
+    "museum": "The Metropolitan Museum of Art, New York",
+    "place": "Germany",
+    "about": "Two figures seen from behind gaze at the moon, often identified as Friedrich and his pupil August Heinrich. This is the third version of one of his best-known compositions.",
+    "era": "Allerseelen in Germany, 1820s",
+    "facts": [
+     "In 1667 the Elector of Saxony, the state where Friedrich later lived, fixed 31 October as the one date for celebrating the Reformation, the same day as Halloween.",
+     "German folk belief held that on the night between All Saints' and All Souls', the dead rose from purgatory to spend one night on earth, and the living should make it pleasant.",
+     "In southern Germany, until the end of the 19th century, sending someone a large 'Seele', the bread baked for All Souls', counted as a marriage proposal."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/438417",
+     "https://www.bafid.fau.de/files/2021/12/ik_reformationstag_aoe_blatt.pdf",
+     "https://www.bafid.fau.de/files/2021/12/ik_allerseelen_vj.pdf",
+     "https://www.sonntagsblatt.de/artikel/kultur/was-die-seele-mit-allerseelen-zu-tun-hat"
+    ]
+   }
   },
   {
    "n": 133,
@@ -3361,7 +4448,28 @@
    "museum": "Leeds Art Gallery",
    "source": "https://commons.wikimedia.org/wiki/File:Reflections_on_the_Thames,_Westminster_-_Grimshaw,_John_Atkinson.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "Reflections on the Thames, Westminster, London",
+    "artist": "John Atkinson Grimshaw (1836-1893)",
+    "date": "1880",
+    "medium": "Oil on canvas",
+    "museum": "Leeds Art Gallery",
+    "place": "Westminster, London",
+    "about": "One of Grimshaw's London nocturnes of the Thames. He and Whistler were working at the same time from studios in Chelsea, and his town scenes are almost always wet ones.",
+    "era": "Guy Fawkes Night at Westminster, 1880s",
+    "facts": [
+     "Westminster is where the Gunpowder Plot failed: in 1605, 36 barrels of gunpowder were found in a cellar directly beneath the House of Lords, and Guy Fawkes was caught early on 5 November.",
+     "Before each new session of Parliament, Yeomen of the Guard searched its crypt for explosives, a ritual begun after the 1605 plot. Arthur Clay painted the search in 1894.",
+     "An Act of Parliament passed after the plot ordered a public thanksgiving every 5 November and made going to church that day compulsory."
+    ],
+    "sources": [
+     "https://artuk.org/discover/artworks/reflections-on-the-thames-westminster-london-37665",
+     "https://artuk.org/discover/stories/moonlight-and-northern-towns-the-enduring-appeal-of-john-atkinson-grimshaw",
+     "https://www.rmg.co.uk/stories/topics/gunpowder-plot-what-history-behind-bonfire-night",
+     "https://londonmuseum.org.uk/collections/v/object-102111/the-yeomen-of-the-guard-searching-the-crypt-of-the-houses-of-parliament"
+    ]
+   }
   },
   {
    "n": 134,
@@ -3374,7 +4482,27 @@
    "museum": "",
    "source": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_-_A_Wet_Moon,_Putney_Road_(1886).jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "A Wet Moon, Putney Road",
+    "artist": "John Atkinson Grimshaw (1836-1893)",
+    "date": "1886",
+    "medium": "",
+    "museum": "",
+    "place": "Putney, London",
+    "about": "A moonlit road in Putney. Grimshaw's town views are almost always wet ones, catching moonlight on rain-soaked streets and the orange glow of gas lamps and shop windows.",
+    "era": "Halloween in Victorian Britain, 1880s",
+    "facts": [
+     "Royal Halloween: Queen Victoria's daughter Princess Louise painted 'Hallowe'en at Balmoral, 1868', showing men in Highland dress dancing around a bonfire.",
+     "An 1889 children's magazine called hazelnuts 'arbiters of fate': you named nuts after sweethearts and set them on the fire to see how the romance would burn.",
+     "In 1896 a boys' magazine said nut-roasting and apple-bobbing had 'died out in England' but were kept up 'in full vigour' in Ireland and Scotland."
+    ],
+    "sources": [
+     "https://artuk.org/discover/stories/moonlight-and-northern-towns-the-enduring-appeal-of-john-atkinson-grimshaw",
+     "https://www.rct.uk/collection/980616",
+     "https://theconversation.com/halloween-foods-from-history-reveal-the-holidays-surprising-romantic-side-and-you-can-try-them-yourself-216122"
+    ]
+   }
   },
   {
    "n": 135,
@@ -3387,7 +4515,27 @@
    "museum": "",
    "source": "https://commons.wikimedia.org/wiki/File:Grimshaw_-_Whitby.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "Whitby from Scotch Head, Moonlight on the Esk",
+    "artist": "John Atkinson Grimshaw (1836-1893)",
+    "date": "1879",
+    "medium": "Oil on card",
+    "museum": "Private collection",
+    "place": "Whitby, Yorkshire",
+    "about": "Grimshaw loved Whitby in the evening and at night, when the harbour was quiet: moored boats, lit windows and moonlight on calm water.",
+    "era": "Halloween in Yorkshire, 1870s",
+    "facts": [
+     "In 1879, the year of this painting, a writer described pulling kale stalks at Halloween: the stalk showed a future spouse's height and build, and the soil on the root their wealth.",
+     "Around All Souls' Day on 2 November, English 'soulers' went door to door begging for soul cakes, often spiced or full of fruit, much like later trick-or-treating.",
+     "Northern England had a Mischief Night of pranks. In 1885 a Lancashire report said youths took residents' garden gates off 'through custom'."
+    ],
+    "sources": [
+     "https://www.sothebys.com/en/auctions/ecatalogue/2014/british-irish-art-l14132/lot.217.html",
+     "https://theconversation.com/halloween-foods-from-history-reveal-the-holidays-surprising-romantic-side-and-you-can-try-them-yourself-216122",
+     "https://time.com/4093505/mischief-night-history/"
+    ]
+   }
   },
   {
    "n": 136,
@@ -3400,7 +4548,28 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "Starry Night over the Rhône",
+    "artist": "Vincent van Gogh (1853-1890)",
+    "date": "1888",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "Arles, France",
+    "about": "Van Gogh painted the Rhône at Arles by night in September 1888, in Prussian blue, ultramarine and cobalt, with gas lights glowing orange in the water and a couple below.",
+    "era": "Toussaint in Arles, 1888",
+    "facts": [
+     "Gauguin reached Arles in October 1888. One of his first canvases there was the Alyscamps, the town's Roman burial ground, where by then only a few empty sarcophagi remained.",
+     "Harvest time: in early October 1888 Van Gogh painted grape pickers at work in a vineyard near Montmajour, outside Arles, finishing The Green Vineyard in a single day.",
+     "All Saints' Day on canvas: at the 1889 Paris Universal Exhibition, Émile Friant won a gold medal for his painting 'La Toussaint' (All Saints' Day)."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/en/artworks/la-nuit-etoilee-78696",
+     "https://www.musee-orsay.fr/fr/oeuvres/les-alyscamps-276",
+     "https://artsandculture.google.com/asset/VwEL2B6EWoMCng",
+     "https://musee-ecole-de-nancy.nancy.fr/en/art-nouveau/the-protagonists-of-the-ecole-de-nancy/emile-friant"
+    ]
+   }
   },
   {
    "n": 137,
@@ -3413,7 +4582,27 @@
    "museum": "Cleveland Museum of Art",
    "source": "https://commons.wikimedia.org/wiki/File:Albert_Pinkham_Ryder_-_The_Race_Track_(Death_on_a_Pale_Horse)_c._1896–1908.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "The Race Track (Death on a Pale Horse)",
+    "artist": "Albert Pinkham Ryder (1847-1917)",
+    "date": "c. 1896-1908",
+    "medium": "Oil on canvas",
+    "museum": "The Cleveland Museum of Art, Cleveland",
+    "place": "",
+    "about": "Ryder took the subject from an 1888 New York horse race on which a friend lost a $500 bet. Death rides the track with a scythe as a snake slithers below.",
+    "era": "Halloween in America, 1890s-1900s",
+    "facts": [
+     "In 1895 the Hawaiian Gazette said Halloween was rarely celebrated in the United States, and that young boys knew it as 'Cabbage night'.",
+     "A 1902 St. Louis Republic party idea was a Halloween 'candy pull', where guests tried to grab hanging apples or candy with their teeth.",
+     "On Halloween 1905, young women at New York's East Side Settlement House blew out candles; the flames left burning showed how many years until they married, the New-York Tribune said."
+    ],
+    "sources": [
+     "https://www.clevelandart.org/art/1928.8",
+     "https://openaccess-api.clevelandart.org/api/artworks/1928.8",
+     "https://www.neh.gov/divisions/preservation/featured-project/superstitions-and-celebrations-halloween-history-in-chronicl"
+    ]
+   }
   },
   {
    "n": 138,
@@ -3426,7 +4615,27 @@
    "museum": "New-York Historical Society",
    "source": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
    "license": "Public domain",
-   "set": "hw"
+   "set": "hw",
+   "card": {
+    "title": "The Course of Empire: Desolation",
+    "artist": "Thomas Cole (1801-1848)",
+    "date": "1836",
+    "medium": "Oil on canvas",
+    "museum": "New-York Historical Society, New York",
+    "place": "Imaginary landscape",
+    "about": "The last of Cole's series on the rise and fall of an imaginary empire: sunset light on ruins that nature is reclaiming, with vines, a climbing lizard and herons nesting on a column.",
+    "era": "Halloween lore, 1836",
+    "facts": [
+     "On 16 January 1836, the year of this painting, the Dublin Penny Journal printed 'Jack o' the Lantern', a tale that blamed eerie bog lights on Jack, a 'misguided traveler'.",
+     "Robert Burns wrote his poem 'Halloween', about young people's courtship rites, in 1785. His fame in America grew after a Philadelphia edition of his poems in 1788.",
+     "One old Halloween test used three dishes: clean water foretold marriage, foul water a spouse's death, and an empty dish a single life. Blindfolded young men chose."
+    ],
+    "sources": [
+     "https://artsandculture.google.com/asset/the-course-of-empire-desolation/DwHUujEKaFs0BA",
+     "https://sites.nd.edu/rbsc/halloween-2024/",
+     "https://clements.umich.edu/halloween-divination/"
+    ]
+   }
   },
   {
    "n": 139,
@@ -3621,7 +4830,7 @@
     "medium": "Oil on canvas",
     "museum": "Van Gogh Museum, Amsterdam",
     "place": "Nuenen, North Brabant, the Netherlands",
-    "about": "Van Gogh meant this as a showpiece to prove he was becoming a good figure painter. He gave the peasants coarse faces and bony hands to show they had honestly earned their food, and painted them in colors he likened to a dusty potato.",
+    "about": "Van Gogh meant this as a showpiece to prove he was becoming a good figure painter. He gave the peasants coarse faces and bony hands to show they had earned their food with their own hands, and painted them in colors he likened to a dusty potato.",
     "era": "Harvest in Dutch Brabant, 1880s",
     "facts": [
      "In the second half of August 1885 Van Gogh wrote from Nuenen that he had painted three more studies of women in the potato fields, plus a small harvest picture of \"a reaper, a woman binding sheaves, and the mill.\"",
