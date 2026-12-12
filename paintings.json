@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -1211,6 +1211,149 @@
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Memling_056.jpg",
    "license": "Public domain",
    "set": "ea"
+  },
+  {
+   "n": 98,
+   "file": "art98.jpg",
+   "title": "Primavera",
+   "artist": "Sandro Botticelli",
+   "byline": "S. Botticelli, c. 1480",
+   "year": "c. 1480",
+   "place": "",
+   "museum": "Uffizi Gallery, Florence",
+   "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 99,
+   "file": "art99.jpg",
+   "title": "A Sunday on La Grande Jatte",
+   "artist": "Georges Seurat",
+   "byline": "G. Seurat, 1884-86",
+   "year": "1884-86",
+   "place": "Île de la Grande Jatte, Paris",
+   "museum": "Art Institute of Chicago",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 100,
+   "file": "art100.jpg",
+   "title": "Poppy Field",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1873",
+   "year": "1873",
+   "place": "Argenteuil, France",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 101,
+   "file": "art101.jpg",
+   "title": "Almond Blossom",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1890",
+   "year": "1890",
+   "place": "Saint-Rémy-de-Provence, France",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "source": "https://commons.wikimedia.org/wiki/File:Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 102,
+   "file": "art102.jpg",
+   "title": "Irises",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1889",
+   "year": "1889",
+   "place": "Saint-Rémy-de-Provence, France",
+   "museum": "J. Paul Getty Museum, Los Angeles",
+   "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Irises_(1889).jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 103,
+   "file": "art103.jpg",
+   "title": "Orchard in Bloom, Louveciennes",
+   "artist": "Camille Pissarro",
+   "byline": "C. Pissarro, 1872",
+   "year": "1872",
+   "place": "Louveciennes, France",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_Le_verger_(The_Orchard),_1872.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 104,
+   "file": "art104.jpg",
+   "title": "Spring (Fruit Trees in Bloom)",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1873",
+   "year": "1873",
+   "place": "Argenteuil, France",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Spring_(Fruit_Trees_in_Bloom)_MET_DT1902.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 105,
+   "file": "art105.jpg",
+   "title": "Orchard in Blossom (Plum Trees)",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1888",
+   "year": "1888",
+   "place": "Arles, France",
+   "museum": "Scottish National Gallery, Edinburgh",
+   "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Orchard_in_Blossom_(Plum_Trees)_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 106,
+   "file": "art106.jpg",
+   "title": "Tulip Fields in Holland",
+   "artist": "Claude Monet",
+   "byline": "C. Monet, 1886",
+   "year": "1886",
+   "place": "Sassenheim, Netherlands",
+   "museum": "Musée d'Orsay, Paris",
+   "source": "https://commons.wikimedia.org/wiki/File:Champs_de_tulipes_en_Hollande,_par_Claude_Monet,_Musée_d'Orsay,_Paris_(35514332373).jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 107,
+   "file": "art107.jpg",
+   "title": "The Pink Orchard",
+   "artist": "Vincent van Gogh",
+   "byline": "V. van Gogh, 1888",
+   "year": "1888",
+   "place": "Arles, France",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "source": "https://commons.wikimedia.org/wiki/File:De_roze_boomgaard_-_s0026V1962_-_Van_Gogh_Museum.jpg",
+   "license": "Public domain",
+   "set": "spring"
+  },
+  {
+   "n": 108,
+   "file": "art108.jpg",
+   "title": "Flood at Port-Marly",
+   "artist": "Alfred Sisley",
+   "byline": "A. Sisley, 1872",
+   "year": "1872",
+   "place": "Port-Marly, France",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley,_Flood_at_Port-Marly,_1872,_NGA_66436.jpg",
+   "license": "Public domain",
+   "set": "spring"
   }
  ]
 }

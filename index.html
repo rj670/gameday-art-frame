@@ -272,6 +272,18 @@ var ART=[
  ,{n:95,title:"Scenes from the Passion of Christ",by:"H. Memling, c. 1470",set:"ea",candle:[[16.7,57.5,.8],[16,71.4,.8],[22.7,71.1,.8]]}
  ,{n:96,title:"Easter Procession in a Village",by:"V. Perov, 1861",set:"ea",lantern:[[21.8,40.9,1.2]],gold:[[47.6,63.3,8.8,14]]}
  ,{n:97,title:"Advent and Triumph of Christ",by:"H. Memling, 1480",set:"ea",halo:[[86.8,68.5,1.4,.6],[79,56,1.2,.5]]}
+  /* Spring set (Mar 18 to May 31, Easter week excepted), added Dec 12 2026: blossoms, poppies, irises; smoke on the chimneys they show (daylight scenes, so no lit windows) */
+ ,{n:98,title:"Primavera",by:"S. Botticelli, c. 1480",set:"spring"}
+ ,{n:99,title:"A Sunday on La Grande Jatte",by:"G. Seurat, 1884-86",set:"spring"}
+ ,{n:100,title:"Poppy Field",by:"C. Monet, 1873",set:"spring"}
+ ,{n:101,title:"Almond Blossom",by:"V. van Gogh, 1890",set:"spring"}
+ ,{n:102,title:"Irises",by:"V. van Gogh, 1889",set:"spring"}
+ ,{n:103,title:"Orchard in Bloom, Louveciennes",by:"C. Pissarro, 1872",set:"spring"}
+ ,{n:104,title:"Spring (Fruit Trees in Bloom)",by:"C. Monet, 1873",set:"spring"}
+ ,{n:105,title:"Orchard in Blossom (Plum Trees)",by:"V. van Gogh, 1888",set:"spring",smoke:[[72.5,31.6,"g"]]}
+ ,{n:106,title:"Tulip Fields in Holland",by:"C. Monet, 1886",set:"spring",smoke:[[80.3,41.8],[88.7,36.8],[91.5,36.8]]}
+ ,{n:107,title:"The Pink Orchard",by:"V. van Gogh, 1888",set:"spring"}
+ ,{n:108,title:"Flood at Port-Marly",by:"A. Sisley, 1872",set:"spring",smoke:[[22.1,5],[25.4,5.6],[9.1,2]]}
 ];
 ART.forEach(function(a){a.src="art"+a.n+".jpg";a.alt=a.title+", "+a.by;if(a.loop)a.loop.f="loop"+a.n+".mp4";});
 /* Music, all free to use on a public page. Slow and mellow only (Rj, Dec 11 2026: "this jazz gets a little crazy - I like slower versions").
@@ -594,8 +606,9 @@ setInterval(diag,2000);window.addEventListener("hashchange",function(){readFx();
    Christmas: the day after Thanksgiving to Dec 31 (winter + Christmas pictures)
    New Year's: Jan 1 to Jan 7          Valentine's: Feb 1 to Feb 14
    St. Patrick's: Mar 1 to Mar 17      Easter: Palm Sunday to Easter Monday (Mar 17 itself stays St. Patrick's)
+   Spring: Mar 18 to May 31 (Easter week shows the Easter set)
    Any other day: winter pictures only (later holiday sets will add their own windows here).
-   Add #set=ny (or val, sp, ea, xmas, winter) to the address to preview a set. */
+   Add #set=ny (or val, sp, ea, spring, xmas, winter) to the address to preview a set. */
 var ALL=ART;
 function thanksgiving(y){var w=new Date(y,10,1).getDay();return 1+(4-w+7)%7+21;}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
@@ -607,11 +620,12 @@ function seasonOf(d){var m=d.getMonth()+1,day=d.getDate();
   if(m===3&&day<=17)return "sp";
   var e=easter(d.getFullYear()),t=new Date(d.getFullYear(),m-1,day).getTime(),es=e.getTime();
   if(t>=es-7*864e5&&t<=es+1*864e5+36e5)return "ea";
+  if((m===3&&day>=18)||m===4||m===5)return "spring";
   if(m===12||(m===11&&day>thanksgiving(d.getFullYear())))return "xmas";
   return "winter";}
 function setList(k){var l=ALL.filter(function(a){var s=a.set||"winter";return k==="xmas"?(s==="winter"||s==="xmas"):s===k;});
   return l.length?l:ALL.filter(function(a){return !a.set;});}
-var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|sp|ea|winter)/i)||[])[1];
+var SET_FORCED=(String(location.hash||"").match(/set=(xmas|ny|val|spring|sp|ea|winter)/i)||[])[1];
 var SEASON=SET_FORCED?SET_FORCED.toLowerCase():seasonOf(new Date(now()));
 ART=setList(SEASON);
 function checkSeason(t){var s=SET_FORCED?SEASON:seasonOf(new Date(t));if(s!==SEASON){SEASON=s;ART=setList(s);artIx=-1;}}
