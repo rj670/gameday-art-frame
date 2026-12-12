@@ -1,5 +1,5 @@
 {
- "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week); no set = winter. Empty place/museum/source = not recorded yet.",
+ "about": "Paintings in the Gameday Art Frame. n matches artN.jpg and the n in index.html's ART list. set: xmas = Christmas season only, ny = New Year's (Jan 1-7), val = Valentine's (Feb 1-14), sp = St. Patrick's (Mar 1-17), ea = Easter (Palm Sunday to Easter Monday), spring = spring (Mar 18 to May 31, outside Easter week), jul4 = July 4th (Jul 1-7); no set = winter. Empty place/museum/source = not recorded yet.",
  "paintings": [
   {
    "n": 1,
@@ -1354,6 +1354,136 @@
    "source": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley,_Flood_at_Port-Marly,_1872,_NGA_66436.jpg",
    "license": "Public domain",
    "set": "spring"
+  },
+  {
+   "n": 109,
+   "file": "art109.jpg",
+   "title": "Washington Crossing the Delaware",
+   "artist": "Emanuel Leutze",
+   "byline": "E. Leutze, 1851",
+   "year": "1851",
+   "place": "Delaware River",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 110,
+   "file": "art110.jpg",
+   "title": "Fourth of July in Centre Square",
+   "artist": "John Lewis Krimmel",
+   "byline": "J. L. Krimmel, 1812",
+   "year": "c. 1812",
+   "place": "Philadelphia, Pennsylvania",
+   "museum": "Pennsylvania Academy of the Fine Arts, Philadelphia",
+   "source": "https://commons.wikimedia.org/wiki/File:'Fourth_of_July_in_Center_Square'_by_John_Lewis_Krimmel.JPG",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 111,
+   "file": "art111.jpg",
+   "title": "The Midnight Ride of Paul Revere",
+   "artist": "Grant Wood",
+   "byline": "G. Wood, 1931",
+   "year": "1931",
+   "place": "Massachusetts",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Grant_Wood,_The_Midnight_Ride_of_Paul_Revere,_1931_(34571304085).jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 112,
+   "file": "art112.jpg",
+   "title": "Declaration of Independence",
+   "artist": "John Trumbull",
+   "byline": "J. Trumbull, 1819",
+   "year": "1819",
+   "place": "Philadelphia, Pennsylvania",
+   "museum": "United States Capitol Rotunda, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 113,
+   "file": "art113.jpg",
+   "title": "Scene at the Signing of the Constitution of the United States",
+   "artist": "Howard Chandler Christy",
+   "byline": "H. C. Christy, 1940",
+   "year": "1940",
+   "place": "Philadelphia, Pennsylvania",
+   "museum": "United States Capitol, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 114,
+   "file": "art114.jpg",
+   "title": "Surrender of Lord Cornwallis",
+   "artist": "John Trumbull",
+   "byline": "J. Trumbull, 1820",
+   "year": "1820",
+   "place": "Yorktown, Virginia",
+   "museum": "United States Capitol Rotunda, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Surrender_of_Lord_Cornwallis.jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 115,
+   "file": "art115.jpg",
+   "title": "Among the Sierra Nevada, California",
+   "artist": "Albert Bierstadt",
+   "byline": "A. Bierstadt, 1868",
+   "year": "1868",
+   "place": "Sierra Nevada, California",
+   "museum": "Smithsonian American Art Museum, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Among_the_Sierra_Nevada,_California_-_Google_Art_Project.jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 116,
+   "file": "art116.jpg",
+   "title": "Niagara",
+   "artist": "Frederic Edwin Church",
+   "byline": "F. E. Church, 1857",
+   "year": "1857",
+   "place": "Niagara Falls",
+   "museum": "National Gallery of Art, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church,_Niagara,_1857,_NGA_166436.jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 117,
+   "file": "art117.jpg",
+   "title": "The Oxbow",
+   "artist": "Thomas Cole",
+   "byline": "T. Cole, 1836",
+   "year": "1836",
+   "place": "Connecticut River near Northampton, Massachusetts",
+   "museum": "Metropolitan Museum of Art, New York",
+   "source": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Oxbow_(The_Connecticut_River_near_Northampton_1836).jpg",
+   "license": "Public domain",
+   "set": "jul4"
+  },
+  {
+   "n": 118,
+   "file": "art118.jpg",
+   "title": "Westward the Course of Empire Takes Its Way",
+   "artist": "Emanuel Leutze",
+   "byline": "E. Leutze, 1861",
+   "year": "1861",
+   "place": "American West",
+   "museum": "United States Capitol, Washington",
+   "source": "https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
+   "license": "Public domain",
+   "set": "jul4"
   }
  ]
 }
