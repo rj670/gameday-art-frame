@@ -4,7 +4,7 @@
      one more candle is added and lit: the candles stand from the right, the newest is lit first, and the shamash (the helper candle,
      raised in the middle) is always lit with them. A new night begins at local sunset, as the Jewish day does; on Friday it is lit a
      little before sunset (before Shabbat begins) and on Saturday after nightfall (after Shabbat ends). It stays lit until the holiday
-     ends at nightfall after the eighth day. On the silver frame it turns to brass so it still stands out.
+     ends at nightfall after the eighth day, then stays up with all eight lit through New Year's Day. On the silver frame it turns to brass so it still stands out.
    - the plaque takes turns with "HAPPY HANUKKAH" and the night, alongside the Christmas countdown (never over a live game)
    - paintings by Jewish painters join the rotation: Levitan's March (art1102) and Camille Pissarro's three winter scenes already in the set
    Dates (first candle, evening), from hebcal.com: 2026 Dec 4, 2027 Dec 24, 2028 Dec 12, 2029 Dec 1, 2030 Dec 20, 2031 Dec 9, 2032 Nov 27.
@@ -38,6 +38,15 @@ function state(t){if(FORCE)return {n:FORCE,night:true,on:true};if(OFF)return {n:
     for(var k=7;k>=0;k--){if(t>=lightAt(F[0],F[1],F[2]+k)){var s=sunTimes(t);v={n:k+1,on:true,night:t>=s.set-20*MIN||t<s.rise};break;}}
     break;}
   cache={at:t,v:v};return v;}
+/* the hanukkiah alone stays up after Hanukkah through the end of New Year's Day (New York time), all eight and the shamash lit,
+   burning down and relighting (Dec 12 2026, Rj: "leave the menorah on through the holiday season. So we'll just have all eight lit
+   and have it go down and relight"). The plaque line and the Hanukkah paintings still end with the holiday. */
+var mcache={at:-1e15,v:null};
+function menState(t){var s=state(t);if(s.on||FORCE||OFF)return s;
+  if(Math.abs(t-mcache.at)<MIN&&mcache.v)return mcache.v;var v={n:0,on:false};
+  for(var i=0;i<FIRST.length;i++){var F=FIRST[i],hEnd=sunTimes(noon(F[0],F[1],F[2]+8)).set+42*MIN,sEnd=Date.UTC(F[0]+1,0,2,5);   /* Jan 2, 00:00 EST */
+    if(t>=hEnd&&t<sEnd){v={n:8,on:true,night:true,season:true};break;}}
+  mcache={at:t,v:v};return v;}
 
 /* season: the Hanukkah paintings join whatever set is up (Christmas, New Year's), one after every four paintings */
 var S1=seasonOf;seasonOf=function(d){var s=S1(d);if(s!=="nye"&&s.indexOf("hk-")!==0&&state(d.getTime()).on)return "hk-"+s;return s;};
@@ -176,7 +185,7 @@ var lastMetal="",still=null,lastKey="";
 function paintStill(cs){var w=GEO.w,h=GEO.h;if(!still)still=document.createElement("canvas");still.width=w;still.height=h;var k=still.getContext("2d");
   k.clearRect(0,0,w,h);k.drawImage(body(lastMetal),0,0);cs.forEach(function(c){candle(k,c);});}
 function calm(){return (typeof FX_OFF!=="undefined"&&FX_OFF)||(typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion:reduce)").matches);}
-function drawMen(t){var s=state(now());
+function drawMen(t){var s=menState(now());
   if(!s.on){if(shown){shown=false;mc.classList.remove("on");}return;}
   build();place();if(!GEO)return;
   if(!shown){shown=true;mc.classList.add("on");}
@@ -205,11 +214,11 @@ function drawMen(t){var s=state(now());
 /* drawn with the other effects (about 20 times a second); with effects off, every 2 s with the flames held still */
 var RO1=room;room=function(dt,tt){RO1(dt,tt);try{drawMen(tt);}catch(e){}};
 setInterval(function(){if(calm()){try{drawMen(performance.now()/1000);}catch(e){}}},2000);
-window.addEventListener("hashchange",function(){var f=FORCE,o=OFF;readHash();if(f!==FORCE||o!==OFF){cache.at=-1e15;lastKey="";try{checkSeason(now());if(artIx<0)showArt(artAt(now()),true);render(true);}catch(e){}}});
+window.addEventListener("hashchange",function(){var f=FORCE,o=OFF;readHash();if(f!==FORCE||o!==OFF){cache.at=-1e15;mcache.at=-1e15;lastKey="";try{checkSeason(now());if(artIx<0)showArt(artAt(now()),true);render(true);}catch(e){}}});
 
 /* start */
 try{if(!SET_FORCED||SET_FORCED.indexOf("hk-")===0){checkSeason(now());if(artIx<0)showArt(artAt(now()),true);}}catch(e){}
-window.gafHk={state:state,light:lightAt};   /* for checking on a computer */
+window.gafHk={state:state,men:menState,light:lightAt};   /* for checking on a computer */
 }
 if(typeof window.gafScope==="function")window.gafScope("("+hk+")()");
 })();
