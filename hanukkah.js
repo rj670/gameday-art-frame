@@ -70,8 +70,8 @@ function build(){if(mc)return;mc=document.createElement("canvas");mc.id="hkMen";
 function place(){if(!mc)return;var W=stageEl.clientWidth,H=stageEl.clientHeight;if(!(W>0))return;
   var u=Math.min(W,H*16/9)/100,f=u*7.6,w=u*11,h=f,key=W+"x"+H;if(GEO&&GEO.key===key)return;
   var d=Math.min(2,window.devicePixelRatio||1),pw=Math.round(w*d),ph=Math.round(h*d);
-  GEO={key:key,w:pw,h:ph};BODY={};still=null;
-  mc.width=pw;mc.height=ph;var s=mc.style;s.width=w+"px";s.height=h+"px";s.left=(W/2-u*30-w/2)+"px";s.top=(H-f*.05-h)+"px";}
+  var pad=Math.round(ph*.2);GEO={key:key,w:pw,h:ph,pad:pad};BODY={};still=null;   /* pad: room above for the shamash flame */
+  mc.width=pw;mc.height=ph+pad;var s=mc.style;s.width=w+"px";s.height=(h*(ph+pad)/ph)+"px";s.left=(W/2-u*30-w/2)+"px";s.top=(H-f*.05-h*(ph+pad)/ph)+"px";}
 window.addEventListener("resize",function(){GEO=null;setTimeout(place,60);});
 
 /* layout in the canvas, as fractions of its width (x) and height (y) */
@@ -183,7 +183,7 @@ function drawMen(t){var s=state(now());
   var cs=burn(s.n),m=metal(),w=GEO.w,h=GEO.h,key=m+w+"|"+cs.map(function(c){return Math.round(c.rem*h*CH*2);}).join(",");
   if(key!==lastKey||!still){lastKey=key;lastMetal=m;paintStill(cs);}
   if(!FL)FL=flameSprite();
-  var k=mx,lit=.55+.45*(typeof EVE==="number"?EVE:1),amp=calm()?0:1;k.clearRect(0,0,w,h);k.drawImage(still,0,0);
+  var k=mx,lit=.55+.45*(typeof EVE==="number"?EVE:1),amp=calm()?0:1;k.clearRect(0,0,w,h+GEO.pad);k.save();k.translate(0,GEO.pad);k.drawImage(still,0,0);
   /* a draught now and then bends every flame the same way */
   var gust=amp*Math.max(0,vn(991,t*.11)-.45)*1.8,gdir=vn(992,t*.05)>0?1:-1,glow=0,nl=0;
   k.globalCompositeOperation="lighter";
@@ -195,13 +195,13 @@ function drawMen(t){var s=state(now());
     var sd=j*7.13+3,n1=vn(sd,t*2.3),n2=vn(sd+17,t*5.7),n3=vn(sd+31,t*.9),n4=vn(sd+47,t*12.5),g=c.gutter,fa=amp*(1+gust*1.4+g*1.5);
     var hs=c.lit*(1+fa*(.09*n1+.05*n2+.03*n4))*(1-.35*g*(.5+.5*n2)),ws=1+fa*(-.05*n1+.03*n2),lean=fa*(.09*n3+.035*n2)+gust*gdir*.32,bri=c.lit*(1+fa*.12*n2);
     glow+=bri;nl++;
-    var fh=h*.10*hs,fw=cw*1.45*ws,hr=w*(.05+.008*fa*n1);
-    k.globalAlpha=Math.min(1,(.24+.06*fa*n2)*lit*bri);k.drawImage(SPG,x+lean*fh*.5-hr,wy-fh*.42-hr,hr*2,hr*2);   /* halo */
+    var fh=h*.16*hs,fw=cw*1.75*ws,hr=w*(.065+.01*fa*n1);
+    k.globalAlpha=Math.min(1,(.3+.08*fa*n2)*lit*bri);k.drawImage(SPG,x+lean*fh*.5-hr,wy-fh*.42-hr,hr*2,hr*2);   /* halo */
     k.globalAlpha=Math.min(1,.55*bri);var tr=cw*1.1;k.drawImage(SPG,x-tr,top-tr*.55,tr*2,tr*1.1);              /* the wax lit from above */
-    k.globalAlpha=Math.min(1,.92+.08*fa*n2);k.save();k.setTransform(1,0,-lean,1,wx,wy+h*.006);k.drawImage(FL,-fw/2,-fh,fw,fh);k.restore();});
+    k.globalAlpha=Math.min(1,.92+.08*fa*n2);k.save();k.setTransform(1,0,-lean,1,wx,wy+h*.006+GEO.pad);k.drawImage(FL,-fw/2,-fh,fw,fh);k.restore();});
   /* the flames' light on the metal */
   if(nl){k.globalAlpha=Math.min(1,.10*lit*glow/Math.max(1,nl)*(1+.15*amp*vn(5,t*3.1)));var gw=w*.95,gh=h*.75;k.drawImage(SPG,w*.5-gw/2,h*.36-gh/2,gw,gh);}
-  k.globalAlpha=1;k.globalCompositeOperation="source-over";}
+  k.globalAlpha=1;k.globalCompositeOperation="source-over";k.restore();}
 /* drawn with the other effects (about 20 times a second); with effects off, every 2 s with the flames held still */
 var RO1=room;room=function(dt,tt){RO1(dt,tt);try{drawMen(tt);}catch(e){}};
 setInterval(function(){if(calm()){try{drawMen(performance.now()/1000);}catch(e){}}},2000);
