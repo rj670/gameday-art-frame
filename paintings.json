@@ -3439,7 +3439,29 @@
    "museum": "National Museum of Women in the Arts, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Thanksgiving_at_Plymouth,_1925,_Brownscombe.jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "Thanksgiving at Plymouth",
+    "artist": "Jennie Augusta Brownscombe (American, 1850-1936)",
+    "date": "1925",
+    "medium": "Oil on canvas",
+    "museum": "National Museum of Women in the Arts, Washington",
+    "place": "Plymouth, Massachusetts, in 1621, as imagined in 1925",
+    "about": "Brownscombe researched portraits and documents so her details would be accurate, and her contemporaries thought this first Thanksgiving true to life. It still contains anachronisms, such as log cabins and Sioux headdresses.",
+    "era": "Thanksgiving in America, 1920s",
+    "facts": [
+     "Plymouth marked the 300th anniversary of the Pilgrims' landing in 1920-21. Its 1921 pageant, \"The Spirit of the Pilgrims,\" had a cast of more than 1,300 residents of Plymouth and nearby towns and began its story with the Vikings.",
+     "On August 1, 1921, President Warren G. Harding arrived at Plymouth on the presidential yacht Mayflower, the first sitting president the town had hosted. The tercentenary parade that day had five divisions and 30 bands and drum corps.",
+     "The first Macy's Thanksgiving Day Parade marched on November 27, 1924, six miles from 145th Street to Herald Square, with animals borrowed from the Central Park Zoo. About 10,000 people gathered to see Santa arrive at the store."
+    ],
+    "sources": [
+     "https://nmwa.org/art/collection/thanksgiving-plymouth/",
+     "https://en.wikipedia.org/wiki/Jennie_Augusta_Brownscombe",
+     "https://www.pilgrimhall.org/tercentenary/",
+     "https://pplma.omeka.net/exhibits/show/president-day---august-21--192",
+     "https://www.smithsonianmag.com/arts-culture/macys-thanksgiving-day-parade-modest-start-american-tradition-rivaling-stuffing-pumpkin-pie-180985216/"
+    ]
+   }
   },
   {
    "n": 140,
@@ -3452,7 +3474,29 @@
    "museum": "",
    "source": "https://commons.wikimedia.org/wiki/File:The_First_Thanksgiving_cph.3g04961FXD.jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "The First Thanksgiving 1621",
+    "artist": "Jean Leon Gerome Ferris (American, 1863-1930)",
+    "date": "c. 1912-1915",
+    "medium": "",
+    "museum": "",
+    "place": "Plymouth, Massachusetts, in 1621, as imagined about three centuries later",
+    "about": "Ferris painted this for \"The Pageant of a Nation,\" his series of 78 scenes from American history shown at Congress Hall in Philadelphia from 1913 to 1930. No eyewitness picture of the 1621 feast exists, so it is drawn from imagination and tradition.",
+    "era": "The Plymouth harvest feast, 1621",
+    "facts": [
+     "Edward Winslow's eyewitness letter, dated December 11, 1621, was printed in London in 1622 in \"Mourt's Relation.\" It says that with \"our harvest being gotten in,\" the governor sent four men fowling, and they brought back enough birds to serve the colony almost a week.",
+     "Winslow wrote that some ninety men came with the Wampanoag leader Massasoit, and the English \"entertained and feasted\" them for three days. The Wampanoag killed five deer and gave them to the governor, Captain Standish and others.",
+     "Winslow's letter never mentions turkey; wild turkeys appear only in William Bradford's general description of that fall. Plymouth's first recorded religious Day of Thanksgiving came later, in 1623, after rain ended a drought."
+    ],
+    "sources": [
+     "https://en.wikipedia.org/wiki/J.L.G._Ferris",
+     "https://www.historytoday.com/history-matters/savagery-and-civility-thanksgiving-feast",
+     "https://www.loc.gov/classroom-materials/thanksgiving/",
+     "https://www.pilgrimhall.org/thanksgiving-national-day-of-mourning/the-first-thanksgiving/",
+     "https://www.pilgrimhall.org/?p=1051"
+    ]
+   }
   },
   {
    "n": 141,
@@ -3465,7 +3509,29 @@
    "museum": "",
    "source": "https://uploads4.wikiart.org/images/grandma-moses/not_detected_251645.jpg",
    "license": "In copyright; personal display only (image from WikiArt)",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "Catching the Turkey",
+    "artist": "Anna Mary Robertson \"Grandma\" Moses (American, 1860-1961)",
+    "date": "",
+    "medium": "",
+    "museum": "",
+    "place": "",
+    "about": "Catching the holiday bird was a yearly Thanksgiving chore, and Moses painted the turkey-catching scene more than a dozen times. She began painting in her sixties, looking back on rural life of the late 1800s and early 1900s.",
+    "era": "Thanksgiving in America, 1940s",
+    "facts": [
+     "On August 14, 1939, President Franklin Roosevelt announced that Thanksgiving would move from November 30 to November 23, giving merchants a longer Christmas shopping season. Over half the governors kept a different date.",
+     "In May 1941 Roosevelt admitted the experiment \"did not work.\" On December 26, 1941, he signed a resolution fixing Thanksgiving on the fourth Thursday of November.",
+     "Children in New York still dressed as ragamuffins on Thanksgiving and asked passersby \"Anything for Thanksgiving?\" In 1940 the Madison Square Club for Boys and Young Men held a ragamuffin parade of more than 400 children."
+    ],
+    "sources": [
+     "https://americanart.si.edu/node/56816",
+     "https://bennington.pastperfectonline.com/webobject/B01CEC1E-11EE-45B4-B352-553174419014",
+     "https://www.metmuseum.org/art/collection/search/19301",
+     "https://www.archives.gov/publications/prologue/fdr-thanksgiving-experiment",
+     "https://www.npr.org/sections/theprotojournalist/2014/11/19/365195079/when-thanksgiving-was-weird"
+    ]
+   }
   },
   {
    "n": 142,
@@ -3478,7 +3544,29 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_Gleaners_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "The Gleaners",
+    "artist": "Jean-François Millet (French, 1814-1875)",
+    "date": "1857",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "The plain around Barbizon and Chailly, near the forest of Fontainebleau",
+    "about": "Three gleaners show the stages of their repetitive work: bending, picking up and straightening. Behind them lies the abundant harvest, and a man on horseback, probably the estate's steward, makes sure they follow the rules.",
+    "era": "Harvest in rural France, 1850s",
+    "facts": [
+     "The French right to glean dates from a royal edict of November 2, 1554. It could be exercised on another person's land only after the crop had been taken in.",
+     "The old French penal code punished gleaning in fields not yet fully harvested, and gleaning before sunrise or after sunset.",
+     "In Jules Breton's \"The Recall of the Gleaners\" (1859), also at the Musée d'Orsay, the field warden of Courrières in Artois cups his hands to call the gleaners out of the fields at the end of the day."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342?no_cache=1",
+     "https://www.musee-orsay.fr/fr/oeuvres/des-glaneuses-342",
+     "https://en.wikipedia.org/wiki/The_Gleaners",
+     "https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE99384.pdf",
+     "https://www.musee-orsay.fr/fr/oeuvres/le-rappel-des-glaneuses-888"
+    ]
+   }
   },
   {
    "n": 143,
@@ -3491,7 +3579,28 @@
    "museum": "Musée d'Orsay, Paris",
    "source": "https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "The Angelus",
+    "artist": "Jean-François Millet (French, 1814-1875)",
+    "date": "1857-1859",
+    "medium": "Oil on canvas",
+    "museum": "Musée d'Orsay, Paris",
+    "place": "A potato field near Barbizon, with the steeple of Chailly-en-Bière on the horizon",
+    "about": "A couple pause their potato harvest to recite the Angelus. Millet drew on a childhood memory of his grandmother stopping the family's work when the bell rang, so they could pray for the dead.",
+    "era": "Harvest in rural France, 1850s",
+    "facts": [
+     "The Angelus bell rang three times a day, at morning, noon and evening, and each time the faithful said three Hail Marys. The evening ringing had become general across Europe by the early 1300s.",
+     "Potatoes were still a newcomer to French fields. On January 13, 1794, after poor wheat requisitions and riots, the revolutionary Convention passed a law calling for potatoes to be grown across the country.",
+     "France grew potatoes on about 45 square kilometers in the late 1700s; by 1892 the area had reached about 14,500 square kilometers."
+    ],
+    "sources": [
+     "https://www.musee-orsay.fr/fr/oeuvres/langelus-345",
+     "https://en.wikipedia.org/wiki/The_Angelus_(painting)",
+     "https://www.newadvent.org/cathen/01486b.htm",
+     "https://en.wikipedia.org/wiki/Potato_production_in_France"
+    ]
+   }
   },
   {
    "n": 144,
@@ -3504,7 +3613,31 @@
    "museum": "Van Gogh Museum, Amsterdam",
    "source": "https://commons.wikimedia.org/wiki/File:The_Potato_Eaters_-_Vincent_Van_Gogh.jpg",
    "license": "Public domain (photo on Wikimedia Commons)",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "The Potato Eaters",
+    "artist": "Vincent van Gogh (Dutch, 1853-1890)",
+    "date": "1885",
+    "medium": "Oil on canvas",
+    "museum": "Van Gogh Museum, Amsterdam",
+    "place": "Nuenen, North Brabant, the Netherlands",
+    "about": "Van Gogh meant this as a showpiece to prove he was becoming a good figure painter. He gave the peasants coarse faces and bony hands to show they had honestly earned their food, and painted them in colors he likened to a dusty potato.",
+    "era": "Harvest in Dutch Brabant, 1880s",
+    "facts": [
+     "In the second half of August 1885 Van Gogh wrote from Nuenen that he had painted three more studies of women in the potato fields, plus a small harvest picture of \"a reaper, a woman binding sheaves, and the mill.\"",
+     "Sint-Maarten, on November 11, began as a begging festival for the poor, who were given extras such as sugar beets or bread to get through the winter. Other social groups took it up only in the early 1900s.",
+     "On Sint-Maarten evening, Dutch children went door to door with lanterns made from hollowed-out sugar beets, singing songs in return for sweets or fruit."
+    ],
+    "sources": [
+     "https://www.vangoghmuseum.nl/en/collection/s0005V1962",
+     "https://en.wikipedia.org/wiki/Potato_Eaters",
+     "https://artsandculture.google.com/asset/the-potato-eaters-vincent-van-gogh/rQE6qmf9oVuKPA?hl=en",
+     "https://tate.org.uk/art/artists/vincent-van-gogh-1182",
+     "https://www.webexhibits.org/vangogh/letter/15/421.htm",
+     "https://www.leideninternationalcentre.nl/get-advice/blogs/the-story-of-sint-maarten",
+     "https://en.wikipedia.org/wiki/St._Martin%27s_Day"
+    ]
+   }
   },
   {
    "n": 145,
@@ -3517,7 +3650,28 @@
    "museum": "National Gallery of Art, Washington",
    "source": "https://commons.wikimedia.org/wiki/File:Autumn--On_the_Hudson_River-1860-Jasper_Francis_Cropsey.jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "Autumn on the Hudson River",
+    "artist": "Jasper Francis Cropsey (American, 1823-1900)",
+    "date": "1860",
+    "medium": "Oil on canvas",
+    "museum": "National Gallery of Art, Washington",
+    "place": "The Hudson River Valley, looking southeast toward Storm King Mountain",
+    "about": "Cropsey painted this view from memory in his London studio. British viewers had rarely seen such vivid fall color, so he displayed real North American leaves beside it to prove his colors were accurate.",
+    "era": "Thanksgiving in America, 1860s",
+    "facts": [
+     "Sarah Josepha Hale began writing essays for a national Thanksgiving in 1827 as editor of Boston's Ladies' Magazine. In 1846, as editor of Godey's Lady's Book, she launched a letter-writing campaign for the holiday.",
+     "Before the Civil War, Thanksgiving was set by each governor's proclamation, and dates varied widely. Annual observance had spread from New England to New York in 1817, Michigan in 1824 and Ohio in 1839.",
+     "No president had proclaimed a national day of thanksgiving since James Madison on April 13, 1815; the next would not come until the Civil War."
+    ],
+    "sources": [
+     "https://www.nga.gov/artworks/46474-autumn-hudson-river",
+     "https://www.nps.gov/liho/learn/historyculture/lincoln-and-thanksgiving.htm",
+     "https://www.pilgrimhall.org/?p=1051",
+     "https://blogs.loc.gov/families/2024/11/the-real-history-of-thanksgiving/"
+    ]
+   }
   },
   {
    "n": 146,
@@ -3530,7 +3684,29 @@
    "museum": "Toledo Museum of Art",
    "source": "https://commons.wikimedia.org/wiki/File:Jasper_Francis_Cropsey_-_Starrucca_Viaduct,_Pennsylvania_-_Google_Art_Project.jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "Starrucca Viaduct, Pennsylvania",
+    "artist": "Jasper Francis Cropsey (American, 1823-1900)",
+    "date": "1865",
+    "medium": "Oil on canvas",
+    "museum": "Toledo Museum of Art",
+    "place": "Starrucca Viaduct on the Erie Railroad, near Lanesboro, Pennsylvania",
+    "about": "Railroads were often seen as both progress and the destruction of nature, but here the train and trestle blend into the autumn scenery and the train's white smoke echoes the clouds. Cropsey's larger version is believed lost in the 1871 Chicago fire.",
+    "era": "Thanksgiving in America, 1860s",
+    "facts": [
+     "On September 28, 1863, Sarah Josepha Hale wrote directly to President Lincoln asking for a national holiday. On October 3, 1863, Lincoln issued a proclamation, written by Secretary of State William Seward, setting aside the last Thursday of November.",
+     "On October 28, 1865, President Andrew Johnson named the first Thursday of December as Thanksgiving, giving thanks that the country had been relieved \"from the fearful scourge of civil war.\"",
+     "In 1865 Hale tied the holiday to Plymouth in Godey's Lady's Book, writing that the Pilgrim Fathers' early thanksgiving \"blessed and beautified the homes it reached.\""
+    ],
+    "sources": [
+     "https://emuseum.toledomuseum.org/objects/55250",
+     "https://exhibitions.psu.edu/s/from-your-town-to-ours/item/9504",
+     "https://www.nps.gov/liho/learn/historyculture/lincoln-and-thanksgiving.htm",
+     "https://www.presidency.ucsb.edu/documents/proclamation-147-thanksgiving-day-1865",
+     "https://www.pilgrimhall.org/?p=1051"
+    ]
+   }
   },
   {
    "n": 147,
@@ -3543,7 +3719,29 @@
    "museum": "Kunsthistorisches Museum, Vienna",
    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_(I)_-_The_Return_of_the_Herd_(1565).jpg",
    "license": "Public domain",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "The Return of the Herd",
+    "artist": "Pieter Bruegel the Elder (Netherlandish, c. 1525/30-1569)",
+    "date": "1565",
+    "medium": "Oil on oak panel",
+    "museum": "Kunsthistorisches Museum, Vienna",
+    "place": "An imagined valley drawn from Bruegel's travels through the Alps",
+    "about": "Bruegel brought the autumn motif of the returning herd into painting, drawing on his travels through Switzerland. Cattle driven down from the high pastures marked a key moment in the peasant year, but the real subject is the landscape.",
+    "era": "Autumn in the Low Countries, 1560s",
+    "facts": [
+     "Saint Martin's Day, November 11, was celebrated by eating Saint Martin's goose, and it coincided with the autumn pig-killing. Bruegel painted the feast himself in \"The Wine of Saint Martin's Day\" (1566-67), now in the Prado.",
+     "Because the feast fell at the end of grape picking, it brought a free distribution of the new wine to country people outside city gates. In Bruegel's painting, crowds scramble around a giant wine barrel.",
+     "This panel belongs to a six-part cycle of the seasons commissioned by an Antwerp merchant for the dining room of his country home. In its summer companion, \"The Harvesters\" (1565, Metropolitan Museum), field hands break from the wheat harvest for bread, cheese and porridge."
+    ],
+    "sources": [
+     "https://khm.at/en/object/326",
+     "https://en.wikipedia.org/wiki/The_Return_of_the_Herd",
+     "https://www.museodelprado.es/en/the-collection/art-work/el-vino-de-la-fiesta-de-san-martin/e6d44e39-77fb-4deb-a5ed-0a99fbe76847",
+     "https://www.museodelprado.es/en/the-collection/art-work/wd/e6d44e39-77fb-4deb-a5ed-0a99fbe76847",
+     "https://www.metmuseum.org/art/collection/search/435809"
+    ]
+   }
   },
   {
    "n": 148,
@@ -3556,7 +3754,28 @@
    "museum": "Metropolitan Museum of Art, New York",
    "source": "https://commons.wikimedia.org/wiki/File:Autumn_Oaks_MET_ap87.8.8.jpg",
    "license": "CC0",
-   "set": "tg"
+   "set": "tg",
+   "card": {
+    "title": "Autumn Oaks",
+    "artist": "George Inness (American, 1825-1894)",
+    "date": "c. 1878",
+    "medium": "Oil on canvas",
+    "museum": "Metropolitan Museum of Art, New York",
+    "place": "",
+    "about": "Autumn Oaks shows Inness moving away from his early, sharply detailed style toward a more expressive one. Later in the 1870s he wrote more about the spiritual aims of his painting, influenced by the philosopher Emanuel Swedenborg.",
+    "era": "Thanksgiving in America, 1870s",
+    "facts": [
+     "On October 30, 1878, President Rutherford B. Hayes proclaimed Thursday, November 28, 1878, as Thanksgiving, citing \"Exuberant harvests, productive mines, ample crops\" among the year's blessings.",
+     "In 1876 Yale and Princeton played a Thanksgiving Day football game in Hoboken, New Jersey, described by the Library of Congress as the first American collegiate Thanksgiving game.",
+     "Every president since Lincoln has issued an annual Thanksgiving proclamation, while governors still issue their own."
+    ],
+    "sources": [
+     "https://www.metmuseum.org/art/collection/search/11227",
+     "https://www.presidency.ucsb.edu/documents/proclamation-241-thanksgiving-day-1878",
+     "https://blogs.loc.gov/families/2024/11/the-real-history-of-thanksgiving/",
+     "https://www.pilgrimhall.org/?p=1051"
+    ]
+   }
   }
  ]
 }
