@@ -169,12 +169,17 @@ function hsh(s,i){var x=Math.sin(i*127.1+s*311.7)*43758.5453;return (x-Math.floo
 function vn(s,t){var i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return hsh(s,i)+(hsh(s,i+1)-hsh(s,i))*u;}
 function rnd4(seed){var r=[],s=seed;for(var i=0;i<4;i++){s=(s*9301+49297)%233280;r.push(s/233280);}return r;}
 
-/* the burn: a 15-minute cycle on the shared clock. Lit at 1 s (shamash) and from 3 s (one candle every 1.3 s); each burns for 11 to 14
-   minutes down to a stub, gutters out, and they all wait for the cycle to turn. Returns each candle's remaining height and flame. */
-var BURN=900;
-function burn(n){var T=(typeof fsNow==="function"?fsNow():now())-EPOCH,cyc=Math.floor(T/(BURN*1000)),tc=(T%(BURN*1000))/1000,out=[];
+/* the burn: a 15-minute cycle on the shared clock. Lit at 1 s (shamash) and from 3 s (one candle every 1.3 s); each burns almost the
+   whole cycle down to a stub and gutters out in the last half minute or so, then all relight within 15 s (Dec 12: Rj saw "the menorah
+   went out"; the first version let candles go out from about 11 minutes on, so a quarter of the time some stood dark).
+   A page that opens in the dark stretch (or while relighting) starts its cycle just after the relight instead, so a fresh load always
+   shows the candles lit. Returns each candle's remaining height and flame. */
+var BURN=900,PH=null;
+function burn(n){var T=(typeof fsNow==="function"?fsNow():now())-EPOCH;
+  if(PH===null){var t0=(T%(BURN*1000))/1000;PH=(t0>BURN-45||t0<15)?((20-t0)+BURN)%BURN:0;}
+  T+=PH*1000;var cyc=Math.floor(T/(BURN*1000)),tc=(T%(BURN*1000))/1000,out=[];
   var list=[{x:.5,y:SH_Y,col:"s",sh:true,at:1,pos:9}];for(var j=0;j<n;j++){var i=8-n+j;list.push({x:cupX(i),y:CUP_Y,col:i%2?"w":"b",sh:false,at:3+1.3*j,pos:i});}
-  list.forEach(function(c){var r=rnd4(cyc*97+c.pos*13+7),dur=(BURN-40)*(c.sh?.93:(.78+.2*r[0]));c.rnd=r;
+  list.forEach(function(c){var r=rnd4(cyc*97+c.pos*13+7),dur=(BURN-c.at-8)*(c.sh?.995:(.975+.02*r[0]));c.rnd=r;
     var b=Math.max(0,Math.min(1,(tc-c.at)/dur));c.rem=1-.86*b;
     var on=tc>=c.at&&tc<c.at+dur,since=tc-c.at,left=c.at+dur-tc;
     c.lit=on?Math.min(1,since/.9)*Math.min(1,left/2.5):0;c.gutter=on&&left<6?1-left/6:0;c.outFor=on||tc<c.at?-1:tc-(c.at+dur);out.push(c);});
