@@ -108,7 +108,7 @@
   stage.appendChild(el);
 
   /* ---------- the bloop ---------- */
-  /* bloop.wav (a bright two-step "bl-oop", 0.24 s) played through ordinary audio players, the same kind the jazz plays through, so the
+  /* bloop.wav (Dec 13 2026, Rj picked "First one" of two softer sounds: a round, low water-drop bloop, 0.26 s; was a bright two-step "bl-oop") played through ordinary audio players, the same kind the jazz plays through, so the
      TV browser lets it sound without a key press, just as it lets the music start. Each pop gets its own short-lived player.
      Loudness follows the music's own volume (window.gafPop.music(), 0 when nothing plays): BLOOP x music volume, which puts the
      pop a little above the jazz, clearly heard on a TV speaker or soundbar; silent when the music is off.
@@ -139,7 +139,7 @@
     /* a player exists only for the pop itself: made when the bubble appears, emptied once the pop has played (the browser keeps
        bloop.wav in its cache, so the next pop needs no new download) */
     var p = null;
-    try { p = new Audio("bloop.wav?v=1"); } catch (e) {}
+    try { p = new Audio("bloop.wav?v=2"); } catch (e) {}
     if (!p) { synth(lv); return; }
     function done() { try { p.onended = p.onerror = null; p.removeAttribute("src"); p.load(); } catch (e) {} }
     try {
