@@ -1449,9 +1449,9 @@
   var still = false; try { still = window.matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) {}
   if (G("FX_OFF") === true) still = true;
 
-  /* layout: the street fills the bottom rail between the carved corners and rises to 1.55 rails; the plaque, clock and menorah stand
+  /* layout: the street fills the bottom rail edge to edge and rises to 2.09 rails; the plaque, clock and menorah stand
      just above it (a little higher again while the sales ticker shows, which then runs along the rooftops) */
-  var LIFT = "(var(--f)*1.55 + var(--u)*1.45)", LIFT_T = "(var(--f)*1.55 + var(--u)*4.25)";
+  var LIFT = "(var(--f)*2.09 + var(--u)*1.45)", LIFT_T = "(var(--f)*2.09 + var(--u)*4.25)";
   var css = document.createElement("style");
   css.textContent =
     "#gstS,#gstD{position:absolute;bottom:0;pointer-events:none;z-index:4;opacity:0;transition:opacity 3s ease}" +
@@ -1459,10 +1459,10 @@
     "body.gst #gstS,body.gst #gstD{opacity:1}body.video #gstS,body.video #gstD{display:none}" +
     "body.gst .plaque{bottom:calc" + LIFT + "}body.gst .gclock{bottom:calc" + LIFT + "}" +
     "body.gst #hkMen{z-index:5;transform-origin:50% 100%;transform:translate(var(--gmx,0px),var(--gmy,0px)) scale(var(--gms,1))}" +
-    "body.gst .ticker{bottom:calc(var(--f)*1.55 + var(--u)*.25)}" +
+    "body.gst .ticker{bottom:calc(var(--f)*2.09 + var(--u)*.25)}" +
     "body.gst.gtk .plaque,body.gst.gtk .gclock{bottom:calc" + LIFT_T + "}" +
     "body.video.gst .plaque{bottom:auto}body.video.gst .gclock{bottom:calc(var(--f)*.27)}" +
-    "body.gst:not(.video) .hint{bottom:calc(var(--f)*1.55 + var(--u)*5)}";   /* on-screen notes sit above the clock, clear of the rooftops */
+    "body.gst:not(.video) .hint{bottom:calc(var(--f)*2.09 + var(--u)*5)}";   /* on-screen notes sit above the clock, clear of the rooftops */
   document.head.appendChild(css);
   var cS = document.createElement("canvas"), cD = document.createElement("canvas");
   cS.id = "gstS"; cD.id = "gstD"; cS.setAttribute("aria-hidden", "true"); cD.setAttribute("aria-hidden", "true");
@@ -1474,7 +1474,7 @@
   if (curD < 0) curD = decadeNow();
 
   /* the hanukkiah (hanukkah.js) stands on the stand on Pin HQ's roof: move and shrink it from wherever hanukkah.js put it */
-  var GEOM = null, MEN_S = .64;
+  var GEOM = null, MEN_S = .863;
   function menOnRoof() {
     var mc = document.getElementById("hkMen"); if (!mc || !scene || !GEOM) return;
     var b = null; scene.B.forEach(function (o) { if (!b && o.k === "pin") b = o; }); if (!b) return;
@@ -1488,13 +1488,13 @@
   function night() { if (pinN >= 0) return pinN; var e = G("EVE"); return typeof e === "number" ? e : 0; }
   function setup() {
     var W = stage.clientWidth, H = stage.clientHeight; if (!(W > 0 && H > 0)) return false;
-    var u = Math.min(W, H * 16 / 9) / 100, f = u * 7.6, x0 = f * 1.7, w = W - 2 * x0, h = f * 1.55, kk = f / 146, Wd = w / kk;
+    var u = Math.min(W, H * 16 / 9) / 100, f = u * 7.6, x0 = 0, w = W, h = f * 2.09, kk = h / BH, Wd = w / kk;
     var k2 = W + "x" + H + "@" + (window.devicePixelRatio || 1); if (k2 === key && scene) return true;
     key = k2; GEOM = { x0: x0, kk: kk, H: H }; dpr = Math.min(2, window.devicePixelRatio || 1);
     var s = kk * dpr;
     var cap = /(?:#|&)streetLite=1(?:&|$)/.test(hs) ? 1120 : 1600;
     if (w*dpr > cap) s=kk*cap/w;   /* keep the backing small on big screens */
-    [cS, cD].forEach(function (c) { c.style.left = x0 + "px"; c.style.width = w + "px"; c.style.height = h + "px"; c.width = Math.round(Wd * s); c.height = Math.round(BH * s); });
+    [cS, cD].forEach(function (c) { c.style.left = x0 + "px"; c.style.width = "100%"; c.style.height = h + "px"; c.width = Math.round(Wd * s); c.height = Math.round(BH * s); });
     scene = new Scene(Wd, curD); scene.s = s; nUsed = -1; return true;
   }
   // Load only during the 1900s. Drop references on decade changes.
