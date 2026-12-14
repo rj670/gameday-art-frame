@@ -1021,8 +1021,17 @@
         S.team[0].push(team);S.team[1].push(flip(team));
         var blade=sprite(106,42,s*1.35,function(c){
           c.drawImage(team,0,0,106,42);
-          c.fillStyle="#673823";c.strokeStyle="#d4a267";
-          c.beginPath();c.moveTo(27,27);c.lineTo(44,31);c.lineTo(40,41);c.lineTo(23,37);c.closePath();c.fill();c.stroke();
+          // A low runner-mounted share. Its toe meets the cleared edge at x=42.
+          var steel=c.createLinearGradient(0,35,0,40);
+          steel.addColorStop(0,"#252024");steel.addColorStop(.42,"#8f979b");steel.addColorStop(1,"#363c45");
+          c.fillStyle=steel;
+          c.beginPath();c.moveTo(27,37.8);c.quadraticCurveTo(36,37,39,34.6);
+          c.quadraticCurveTo(38.4,38,42,39.6);c.lineTo(29,39.5);c.closePath();c.fill();
+          c.strokeStyle="#372820";c.lineWidth=.85;
+          c.beginPath();c.moveTo(31,34);c.lineTo(35,38);c.lineTo(38,33);c.stroke();
+          c.fillStyle="#f0f5fc";
+          c.beginPath();c.moveTo(38.6,36.2);c.quadraticCurveTo(41,35.5,42,37.3);
+          c.quadraticCurveTo(44,36.7,46,39.7);c.lineTo(41,39.9);c.closePath();c.fill();
         });
         S.blade[0].push(blade); S.blade[1].push(flip(blade));
       }
