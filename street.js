@@ -18,6 +18,7 @@
   "use strict";
   /* ---------------- the drawing (no page needed; also used by the preview renderer) ---------------- */
   var BH = 226, CYC = 360;          /* scene height in design pixels (1080p), plow cycle in seconds */
+  var MEN_PL = 9;   /* height of the menorah stand on Pin HQ's roof, design px */
   var Y_SW = 86, Y_BASE = 100, Y_NEAR = 37, Y_FAR = 59, Y_ROAD0 = 34, Y_ROAD1 = 80, Y_MID = 57;
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function hash(a, b) { var h = Math.imul(a + 1, 2654435761) ^ Math.imul(b + 7, 1597334677); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
@@ -226,9 +227,18 @@
       k.fillStyle = shade(b.c, -.35); k.fillRect(x - 2, Y(top), w + 4, 5);
       k.fillStyle = shade(b.c, .25); k.fillRect(x - 2, Y(top - 5), w + 4, 1.2);
       for (var dx = x + 3; dx < x + w - 2; dx += 6) { k.fillStyle = shade(b.c, -.45); k.fillRect(dx, Y(top - 5), 2, 2.4); }
-      if (b.k === "dept" || b.k === "pin" && b.pinLook === "gold") { k.fillStyle = shade(b.c, -.3); k.beginPath(); k.moveTo(x + w * .3, Y(top)); k.lineTo(x + w * .5, Y(top + 9)); k.lineTo(x + w * .7, Y(top)); k.fill(); this.snowCap(k, x + w * .32, Y(top + 6), w * .36, 3); }
+      if (b.k === "dept") { k.fillStyle = shade(b.c, -.3); k.beginPath(); k.moveTo(x + w * .3, Y(top)); k.lineTo(x + w * .5, Y(top + 9)); k.lineTo(x + w * .7, Y(top)); k.fill(); this.snowCap(k, x + w * .32, Y(top + 6), w * .36, 3); }
     }
     this.snowCap(k, x - 2, Y(top + 1), w + 4, 3.2);
+    /* Pin HQ's roof carries a stepped stand built for the hanukkiah (the menorah from hanukkah.js stands on it while it is up) */
+    if (b.k === "pin") {
+      var pw = 58, px = x + w / 2 - pw / 2, pc = shade(b.c, -.3);
+      k.fillStyle = pc; k.fillRect(px, Y(top + MEN_PL - 3), pw, MEN_PL - 3);
+      k.fillStyle = shade(b.c, -.15); k.fillRect(px + 6, Y(top + MEN_PL), pw - 12, 3);
+      k.fillStyle = b.pinLook === "gold" ? "#d4b25a" : shade(b.c, .3); k.fillRect(px, Y(top + MEN_PL - 3), pw, 1.2); k.fillRect(px + 6, Y(top + MEN_PL), pw - 12, 1);
+      for (var pi = 0; pi < 5; pi++) { k.fillStyle = shade(b.c, -.5); k.fillRect(px + 5 + pi * 11.5, Y(top + MEN_PL - 5), 4, 3); }
+      this.snowCap(k, px, Y(top + MEN_PL - 2), pw, 2);
+    }
     /* upper floor windows */
     var up0 = Y_BASE + 72, up1 = top - 10;
     b.win = [];
@@ -1062,10 +1072,9 @@
     "body.gst.gstx #gstS,body.gst.gstx #gstD{opacity:0;transition:opacity 1.5s ease}" +
     "body.gst #gstS,body.gst #gstD{opacity:1}body.video #gstS,body.video #gstD{display:none}" +
     "body.gst .plaque{bottom:calc" + LIFT + "}body.gst .gclock{bottom:calc" + LIFT + "}" +
-    "body.gst #hkMen{transform:translateY(calc(-1*(" + LIFT + " - var(--f)*.27)))}" +
+    "body.gst #hkMen{z-index:5;transform-origin:50% 100%;transform:translate(var(--gmx,0px),var(--gmy,0px)) scale(var(--gms,1))}" +
     "body.gst .ticker{bottom:calc(var(--f)*1.55 + var(--u)*.25)}" +
     "body.gst.gtk .plaque,body.gst.gtk .gclock{bottom:calc" + LIFT_T + "}" +
-    "body.gst.gtk #hkMen{transform:translateY(calc(-1*(" + LIFT_T + " - var(--f)*.27)))}" +
     "body.video.gst .plaque{bottom:auto}body.video.gst .gclock{bottom:calc(var(--f)*.27)}" +
     "body.gst:not(.video) .hint{bottom:calc(var(--f)*1.55 + var(--u)*5)}";   /* on-screen notes sit above the clock, clear of the rooftops */
   document.head.appendChild(css);
@@ -1078,12 +1087,23 @@
   function decadeNow() { return pinD >= 0 ? pinD : Math.floor(nowMs() / 3600000) % ERAS.length; }
   if (curD < 0) curD = decadeNow();
 
+  /* the hanukkiah (hanukkah.js) stands on the stand on Pin HQ's roof: move and shrink it from wherever hanukkah.js put it */
+  var GEOM = null, MEN_S = .55;
+  function menOnRoof() {
+    var mc = document.getElementById("hkMen"); if (!mc || !scene || !GEOM) return;
+    var b = null; scene.B.forEach(function (o) { if (!b && o.k === "pin") b = o; }); if (!b) return;
+    var L = parseFloat(mc.style.left), T = parseFloat(mc.style.top), w = parseFloat(mc.style.width), h = parseFloat(mc.style.height);
+    if (!(w > 0 && h > 0)) return;
+    var tx = GEOM.x0 + (b.x + b.w / 2) * GEOM.kk, ty = GEOM.H - (Y_BASE + b.h + MEN_PL) * GEOM.kk;
+    mc.style.setProperty("--gmx", (tx - (L + w / 2)).toFixed(1) + "px"); mc.style.setProperty("--gmy", (ty - (T + h)).toFixed(1) + "px");
+    mc.style.setProperty("--gms", MEN_S);
+  }
   function night() { if (pinN >= 0) return pinN; var e = G("EVE"); return typeof e === "number" ? e : 0; }
   function setup() {
     var W = stage.clientWidth, H = stage.clientHeight; if (!(W > 0 && H > 0)) return false;
     var u = Math.min(W, H * 16 / 9) / 100, f = u * 7.6, x0 = f * 1.7, w = W - 2 * x0, h = f * 1.55, kk = f / 146, Wd = w / kk;
     var k2 = W + "x" + H + "@" + (window.devicePixelRatio || 1); if (k2 === key && scene) return true;
-    key = k2; dpr = Math.min(2, window.devicePixelRatio || 1);
+    key = k2; GEOM = { x0: x0, kk: kk, H: H }; dpr = Math.min(2, window.devicePixelRatio || 1);
     var s = kk * dpr; if (w * dpr > 1600) s = kk * 1600 / w;   /* keep the backing small on big screens */
     [cS, cD].forEach(function (c) { c.style.left = x0 + "px"; c.style.width = w + "px"; c.style.height = h + "px"; c.width = Math.round(Wd * s); c.height = Math.round(BH * s); });
     scene = new Scene(Wd, curD); scene.s = s; nUsed = -1; return true;
@@ -1102,10 +1122,10 @@
     var dn = decadeNow();
     if (dn !== curD && !swapping) {                     /* a new decade: fade the street out, build the new one, fade it back in */
       swapping = true; document.body.classList.add("gstx");
-      setTimeout(function () { curD = dn; key = ""; setup(); still2(); frame(); document.body.classList.remove("gstx"); swapping = false; tellEra(); }, 1600);
+      setTimeout(function () { curD = dn; key = ""; setup(); still2(); menOnRoof(); frame(); document.body.classList.remove("gstx"); swapping = false; tellEra(); }, 1600);
       return;
     }
-    still2();
+    still2(); menOnRoof();
   }
   function frame() {
     if (on && scene && scene.S && !document.hidden) { var t = pinT != null ? pinT : nowMs() / 1000; scene.paintMove(kD, still && pinT == null ? 200 : t, nUsed, still); }
@@ -1113,7 +1133,7 @@
   tick(); frame();
   setInterval(tick, 5000);
   if (!still) setInterval(frame, 100); else setInterval(frame, 60000);
-  window.addEventListener("resize", function () { key = ""; setTimeout(function () { tick(); frame(); }, 80); });
+  window.addEventListener("resize", function () { key = ""; setTimeout(function () { tick(); frame(); }, 80); setTimeout(menOnRoof, 300); });
   function eraInfo() { var E = ERAS[curD], M = MUSIC[E.nm] || {}; return { nm: E.nm, files: M.files || null, lens: M.lens || null, yt: M.yt || null }; }
   function tellEra() { try { window.dispatchEvent(new CustomEvent("gaf-decade", { detail: eraInfo() })); } catch (e) {} }
   window.gafStreet = { scene: function () { return scene; }, era: function () { return on ? eraInfo() : null; },
