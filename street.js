@@ -949,6 +949,38 @@
   function tint(c, n) { if (n <= 0) return c; var k = c.getContext("2d"); k.globalCompositeOperation = "source-atop"; k.fillStyle = "rgba(14,20,48," + (.42 * n) + ")"; k.fillRect(0, 0, c.width, c.height); k.globalCompositeOperation = "source-over"; return c; }
   function flip(c) { var o = mk(c.width, c.height), k = o.getContext("2d"); k.translate(c.width, 0); k.scale(-1, 1); k.drawImage(c, 0, 0); return o; }
 
+  // Cache one snow surface at street resolution, independent of lighting.
+  // The darker runner grooves and raised shoulders are part of the texture.
+  function roadSnow(width) {
+    var c=mk(width,56), k=c.getContext("2d"), im=k.createImageData(width,56), p=im.data;
+    var R=rng(19001225), i=0, ridge=new Float32Array(width), drift=new Float32Array(width);
+    for(var x=0;x<width;x++){
+      var u=x*1424/width;
+      ridge[x]=Math.sin(u*.036)*.7+Math.sin(u*.095)*.35+Math.sin(u*.29)*.24;
+      drift[x]=2.5+ridge[x]+R()*1.4;
+    }
+    for(var y=0;y<56;y++){
+      var v=(y-5+23)%23;
+      for(var x=0;x<width;x++){
+        var u=x*1424/width,r=ridge[x], edge=Math.min(y-5,50-y);
+        var track=Math.min(Math.abs(v-11-r*.7),Math.abs(v-17-r*.65));
+        var grain=(R()-.5)*17+(R()-.5)*8;
+        var level=grain+7*Math.sin(u*.041+y*.46)+4*Math.sin(u*.23+y*.95);
+        var alpha=255;
+        if(track<1.35){level-=33+R()*19;alpha=216+35*R();}
+        else if(track<2.25)level+=16;
+        if(edge<drift[x]+1){
+          level+=edge<drift[x]-1?15:-19;
+          if(edge < -drift[x])alpha=0;
+        }
+        if(v<1.2+r*.44)level+=12;
+        p[i++]=224+level;p[i++]=232+level;p[i++]=243+level*.78;p[i++]=alpha;
+      }
+    }
+    k.putImageData(im,0,0);
+    return c;
+  }
+
   Scene.prototype.makeSprites = function (s, n) {
     var S = { s: s };
     var E = this.E, P = PLOWS[E.plow], dr = E.dress, cl = COATS[dr];
@@ -961,15 +993,9 @@
     S.ppl = PEOPLE.map(function (p0, j) { var p = p0; if (cl) { p = {}; for (var q in p0) p[q] = p0[q]; p.coat = cl[j % cl.length]; }
       var a = tint(sprite(24, 32, s, function (k) { k.translate(6, 0); drawPerson(k, p, 0, dr); }), n), b = tint(sprite(24, 32, s, function (k) { k.translate(6, 0); drawPerson(k, p, 1, dr); }), n); return [a, b, flip(a), flip(b)]; });
     S.ring = [tint(sprite(24, 32, s, function (k) { drawRinger(k, 0); }), n), tint(sprite(24, 32, s, function (k) { drawRinger(k, 1); }), n)];
-    S.snow = mk(180, 1); S.snowK = S.snow.getContext("2d"); S.snowI = S.snowK.createImageData(180, 1);
-    S.trk = mk(180, 1); S.trkK = S.trk.getContext("2d"); S.trkI = S.trkK.createImageData(180, 1);
-    // Geometry and RGB are invariant across both lanes. Only alpha changes per tick.
-    S.pass = new Float64Array(180);
-    for (var j = 0; j < 180; j++) {
-      S.pass[j] = ((j + .5) / 180 * this.Wd + 130) / ((this.Wd + 260) / 46);
-      S.snowI.data.set([238,242,248], j*4);
-      S.trkI.data.set([90,96,108], j*4);
-    }
+    var roadWidth=Math.max(1,Math.round(this.Wd*s));
+    if(!this.snowSurface || this.snowSurface.width!==roadWidth)this.snowSurface=roadSnow(roadWidth);
+    S.surface=this.snowSurface;
     // Bound the two light clusters once, including their glow and edge antialiasing.
     S.boxes = [];
     [this.marq, this.treeLit ? this.tree : []].forEach(function (arr) {
@@ -1030,21 +1056,26 @@
     }
     k.setTransform(s, 0, 0, s, 0, 0);
     var i;
-    /* the snow on the road, as two stretched one-pixel rows (soft edges come for free) */
-    function laneRow(phase, dir) {
-      var D = S.snowI.data, Tk = S.trkI.data, sum = 0;
-      for (i = 0; i < 180; i++) {
-        var pass = S.pass[dir > 0 ? i : 179-i], since = phase >= pass ? phase - pass : phase - pass + CYC, d = depth(since);
-        sum += d;
-        var a = Math.round(235 * (.22 + .78 * d));
-        D[i * 4 + 3] = a;
-        Tk[i * 4 + 3] = Math.round(a * .45 * (1 - .6 * d));
+    // Split precisely at the moving blade. Average the snow age on each
+    // side, so a clock jump needs no replay, pixel uploads or saved frames.
+    var surface=S.surface,W=surface.width;
+    function lane(phase,dir,sy,sc) {
+      var offset=120-(S.P.blade-2)*sc;
+      var dist=phase*T.vp-offset, cut=clamp(dist,0,Wd);
+      function strip(a,b,age) {
+        if(b<=a)return 0;
+        var d=depth(age),x=dir>0?a:Wd-b;
+        k.globalAlpha=.48+.52*Math.min(1,Math.sqrt(d)*1.12);
+        k.drawImage(surface,x*W/Wd,sy,(b-a)*W/Wd,23,x,141+sy,b-a,23);
+        return d*(b-a)/Wd;
       }
-      S.snowK.putImageData(S.snowI, 0, 0); S.trkK.putImageData(S.trkI, 0, 0);
-      return sum / 180;
+      return strip(0,cut,(dist-cut*.5)/T.vp)+
+             strip(cut,Wd,CYC+(dist-(cut+Wd)*.5)/T.vp);
     }
-    var dn = laneRow(T.near, 1); k.drawImage(S.snow, 0, Y(Y_MID), Wd, Y_MID - Y_ROAD0); k.drawImage(S.trk, 0, Y(Y_NEAR + 6), Wd, 2.2); k.drawImage(S.trk, 0, Y(Y_NEAR + 1.5), Wd, 2.2);
-    var df = laneRow(T.far, -1); k.drawImage(S.snow, 0, Y(Y_ROAD1), Wd, Y_ROAD1 - Y_MID); k.drawImage(S.trk, 0, Y(Y_FAR + 7), Wd, 2); k.drawImage(S.trk, 0, Y(Y_FAR + 2.5), Wd, 2);
+    var dn=lane(T.near,1,28,1),df=lane(T.far,-1,5,.92);
+    k.globalAlpha=1;
+    k.drawImage(surface,0,0,W,9,0,141,Wd,9);
+    k.drawImage(surface,0,47,W,9,0,188,Wd,9);
     var clear = 1 - (dn + df) / 2;
     /* shoppers on the far sidewalk: more come out once the street is cleared */
     var want = 4 + 7 * clamp((clear - .25) / .6, 0, 1), list = [];
