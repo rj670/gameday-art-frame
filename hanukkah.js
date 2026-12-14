@@ -172,24 +172,67 @@ function rnd4(seed){var r=[],s=seed;for(var i=0;i<4;i++){s=(s*9301+49297)%233280
 /* the burn: a 15-minute cycle on the shared clock. Lit at 1 s (shamash) and from 3 s (one candle every 1.3 s); each burns almost the
    whole cycle down to a stub and gutters out in the last half minute or so, then all relight within 15 s (Dec 12: Rj saw "the menorah
    went out"; the first version let candles go out from about 11 minutes on, so a quarter of the time some stood dark).
-   A page that opens in the dark stretch (or while relighting) starts its cycle just after the relight instead, so a fresh load always
-   shows the candles lit. Returns each candle's remaining height and flame. */
-var BURN=900,PH=null;
+   Use the same phase on every display, including during startup. */
+var BURN=900;
 function burn(n){var T=(typeof fsNow==="function"?fsNow():now())-EPOCH;
-  if(PH===null){var t0=(T%(BURN*1000))/1000;PH=(t0>BURN-45||t0<15)?((20-t0)+BURN)%BURN:0;}
-  T+=PH*1000;var cyc=Math.floor(T/(BURN*1000)),tc=(T%(BURN*1000))/1000,out=[];
+  var cyc=Math.floor(T/(BURN*1000)),tc=(T-cyc*BURN*1000)/1000,out=[];
   var list=[{x:.5,y:SH_Y,col:"s",sh:true,at:1,pos:9}];for(var j=0;j<n;j++){var i=8-n+j;list.push({x:cupX(i),y:CUP_Y,col:i%2?"w":"b",sh:false,at:3+1.3*j,pos:i});}
   list.forEach(function(c){var r=rnd4(cyc*97+c.pos*13+7),dur=(BURN-c.at-8)*(c.sh?.995:(.975+.02*r[0]));c.rnd=r;
     var b=Math.max(0,Math.min(1,(tc-c.at)/dur));c.rem=1-.86*b;
     var on=tc>=c.at&&tc<c.at+dur,since=tc-c.at,left=c.at+dur-tc;
     c.lit=on?Math.min(1,since/.9)*Math.min(1,left/2.5):0;c.gutter=on&&left<6?1-left/6:0;c.outFor=on||tc<c.at?-1:tc-(c.at+dur);out.push(c);});
-  return out;}
+  out.phase=tc;return out;}
 
 function metal(){try{return rmStyle()==="silver"?"brass":"silver";}catch(e){return "silver";}}
 var lastMetal="",still=null,lastKey="";
 function paintStill(cs){var w=GEO.w,h=GEO.h;if(!still)still=document.createElement("canvas");still.width=w;still.height=h;var k=still.getContext("2d");
   k.clearRect(0,0,w,h);k.drawImage(body(lastMetal),0,0);cs.forEach(function(c){candle(k,c);});}
 function calm(){return (typeof FX_OFF!=="undefined"&&FX_OFF)||(typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion:reduce)").matches);}
+// Two roof attendants share the wick schedule. Draw only around the relight.
+// Left attends the shamash and left bank, right attends the right bank.
+function roofCrew(k,cs,w,h){
+  var time=cs.phase,end=cs[cs.length-1].at+2;
+  if(time>BURN-3)time-=BURN;
+  if(!document.body.classList.contains("gst"))return;
+  function limit(v){return Math.max(0,Math.min(1,v));}
+  function line(x,y,X,Y,color,width){
+    k.strokeStyle=color;k.lineWidth=width;k.beginPath();k.moveTo(x,y);k.lineTo(X,Y);k.stroke();
+  }
+  k.fillStyle="#344242";k.fillRect(0,h*.975,w,h*.025);k.fillStyle="#d8b582";k.fillRect(0,h*.965,w,h*.011);
+  if(time>end+2||calm())return;
+  for(var side=0;side<2;side++){
+    var dir=side?-1:1, progress=limit((time+3)/2)-limit((time-end)/2);
+    if(progress<=0)continue;
+    var x=side?1.05-.13*progress:-.05+.13*progress;
+    var reach=0,tx=x+dir*.064,ty=.48;
+    for(var j=0;j<cs.length;j++){
+      var c=cs[j];if((c.x>.5)!==!!side)continue;
+      var a=limit((time-c.at+1.1)/.98)*limit((c.at+1.1-time)/.82);
+      if(!a)continue;
+      var weight=a/(a+reach);
+      tx+=(c.x-tx)*weight;ty+=(c.y-CH*(c.sh?1.08:1)-.02-ty)*weight;
+      reach+=a;
+    }
+    var lift=limit(reach);
+    tx=(x+dir*.064)*(1-lift)+tx*lift;ty=.48*(1-lift)+ty*lift;
+    var coat=side?"#8d2922":"#163e51", step=progress<1?Math.sin(time*9)*.04:0;
+    k.save();k.globalAlpha=limit(progress*2);k.scale(w/200,h/138);k.translate(x*200,133);k.scale(dir,1);
+    k.lineCap="round";
+    line(-3,-14,-4+step*100,0,"#151927",5);line(3,-14,4-step*100,0,"#151927",5);
+    line(-4+step*100,0,-1+step*100,0,"#090f17",4);line(4-step*100,0,7-step*100,0,"#090f17",4);
+    k.fillStyle=coat;k.strokeStyle="#101926";k.lineWidth=1;
+    k.beginPath();k.moveTo(-5,-37);k.lineTo(5,-37);k.lineTo(8,-11);k.lineTo(-8,-11);k.closePath();k.fill();k.stroke();
+    k.fillStyle="#efb687";k.beginPath();k.arc(1,-42,5,0,6.29);k.fill();
+    k.fillStyle="#141b26";k.fillRect(-5,-51,10,8);k.fillRect(-7,-45,15,2);
+    line(-4,-36,5,-35,"#e6b356",2.5);
+    var X=(tx-x)*200*dir,Y=ty*138-133,hand=-28-8*lift;
+    line(9,hand+3,X,Y,"#251b16",2.5);line(9,hand+3,X,Y,"#efbd78",1.1);
+    line(-3,-31,2,-24,coat,5);line(2,-24,10,hand,coat,5);line(10,hand,12,hand-2,"#352222",4);
+    k.drawImage(SPG,X-11,Y-12,22,22);k.drawImage(FL,X-2,Y-8,4,9);
+    k.restore();
+  }
+}
+
 function drawMen(t){var s=menState(now());
   if(!s.on){if(shown){shown=false;mc.classList.remove("on");}return;}
   build();place();if(!GEO)return;
@@ -215,7 +258,7 @@ function drawMen(t){var s=menState(now());
     k.globalAlpha=Math.min(1,.92+.08*fa*n2);k.save();k.setTransform(1,0,-lean,1,wx,wy+h*.006+GEO.pad);k.drawImage(FL,-fw/2,-fh,fw,fh);k.restore();});
   /* the flames' light on the metal */
   if(nl){k.globalAlpha=Math.min(1,.10*lit*glow/Math.max(1,nl)*(1+.15*amp*vn(5,t*3.1)));var gw=w*.95,gh=h*.75;k.drawImage(SPG,w*.5-gw/2,h*.36-gh/2,gw,gh);}
-  k.globalAlpha=1;k.globalCompositeOperation="source-over";k.restore();}
+  k.globalAlpha=1;k.globalCompositeOperation="source-over";roofCrew(k,cs,w,h);k.restore();}
 /* drawn with the other effects (about 20 times a second); with effects off, every 2 s with the flames held still */
 var RO1=room;room=function(dt,tt){RO1(dt,tt);try{drawMen(tt);}catch(e){}};
 setInterval(function(){if(calm()){try{drawMen(performance.now()/1000);}catch(e){}}},2000);
@@ -227,3 +270,4 @@ window.gafHk={state:state,men:menState,light:lightAt};   /* for checking on a co
 }
 if(typeof window.gafScope==="function")window.gafScope("("+hk+")()");
 })();
+
