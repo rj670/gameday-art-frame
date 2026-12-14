@@ -150,6 +150,13 @@
       k.drawImage(a.bg,0,280,1568,46,0,146,Wd,46);
       k.fillStyle="#e9eef5"; k.fillRect(0,192,Wd,34);
       k.drawImage(a.bg,0,326,1568,9,0,217,Wd,9);
+      // Pin HQ cornice and raised stone footing under the existing menorah.
+      var mid=356*scale;
+      k.fillStyle="#233633";k.fillRect(mid-54,24,108,8);
+      k.fillStyle="#b49053";k.fillRect(mid-55,24,110,1.5);
+      k.fillStyle="#dce6ee";k.fillRect(mid-54,23,108,1.5);
+      k.fillStyle="#243333";k.fillRect(mid-27,20,54,4);
+      k.fillStyle="#ecd59e";k.fillRect(mid-29,19,58,2);
       this.kettle=null; this.treeLit=true;
       [[504,74],[488,112],[515,125],[498,143],[528,158],[478,165],[503,182],[536,186],[467,191],[487,202],[517,211],[474,222],[541,224]].forEach(function(p,j){
         self.tree.push([p[0]*scale,(p[1]-26)*146/254,BULB[j%7]]);
@@ -980,13 +987,13 @@
       }
       S.team=[[],[]]; S.blade=[[],[]];
       for(var f=0;f<8;f++){
-        var team=sprite(106,42,s,function(c){
+        var team=sprite(106,42,s*1.35,function(c){
           c.drawImage(art.sleigh,2,4,36,36);
           c.drawImage(art.horse,(f%2)*124,(f>>1)*62,124,62,34,5,70,35);
           c.strokeStyle="#302016";c.lineWidth=.8;c.beginPath();c.moveTo(26,17);c.lineTo(92,15);c.moveTo(32,33);c.lineTo(77,21);c.stroke();
         });
         S.team[0].push(team);S.team[1].push(flip(team));
-        var blade=sprite(106,42,s,function(c){
+        var blade=sprite(106,42,s*1.35,function(c){
           c.drawImage(team,0,0,106,42);
           c.fillStyle="#673823";c.strokeStyle="#d4a267";
           c.beginPath();c.moveTo(27,27);c.lineTo(44,31);c.lineTo(40,41);c.lineTo(23,37);c.closePath();c.fill();c.stroke();
@@ -1064,22 +1071,25 @@
   Scene.prototype.traffic = function (k, ph, dir, base, sc, n, t) {
     var S = this.S, Wd = this.Wd, VP = (Wd + 260) / 46;
     function Y(y) { return BH - y; }
-    var pw = 106 * sc, ph2 = 42 * sc, cw = 74 * sc, chh = 30 * sc;
+    var pw = (S.blade?136:106) * sc, ph2 = (S.blade?54:42) * sc, cw = 74 * sc, chh = 30 * sc;
     function at(x0) { return dir > 0 ? x0 : Wd - x0; }   /* travel distance -> screen x of the vehicle's front-left */
     /* cars set off behind the plow, at these seconds into the lane's cycle */
     var dep = [58, 104, 150, 204, 262, 316], v = 40, i;
     for (i = 0; i < dep.length; i++) {
-      var d = (ph - dep[i]) * v - 110; if (d < -110 || d > Wd + 110) continue;
+      var d = (ph - dep[i]) * v - 110; if (d < -110 || d > Wd + 145) continue;
       var ci = (i + (dir > 0 ? 0 : 3)) % S.carR.length, im = (dir > 0 ? S.carR[ci] : S.carL[ci])[Math.floor(t * 4 + i) % 2];
+      var large = S.team && this.E.cars[ci][0]==="sleigh";
+      cw=(large?138:74)*sc; chh=(large?55:30)*sc;
       var x = dir > 0 ? d : Wd - d - cw;
-      if (S.team && this.E.cars[ci][0]==="sleigh") im=S.team[dir>0?0:1][Math.floor(t*10)%8];
+      if (large) im=S.team[dir>0?0:1][Math.floor(t*10)%8];
       k.drawImage(im, x, Y(base + chh - 3 * sc), cw, chh);
       if (n > .2 && this.E.cars[ci][0] !== "sleigh") this.beam(k, dir > 0 ? x + cw - 2 : x + 2, Y(base + 13 * sc), dir, n);
     }
-    var pd = ph * VP - 120; if (pd < -120 || pd > Wd + 120) return;
-    var px = dir > 0 ? pd : Wd - pd - pw;
+    var pd = ph * VP - 120; if (pd < -120 || pd > Wd + 145) return;
+    var offset=S.blade ? (pw-106*sc)*42/106 : 0;
+    var px = dir > 0 ? pd-offset : Wd-pd-pw+offset;
     /* snow thrown off the blade, to the curb side */
-    var P = S.P, bl = (P.blade - 2) * sc, bx = dir > 0 ? px + bl : px + pw - bl, by = Y(base + 8 * sc);
+    var P = S.P, bl = (P.blade - 2) * sc + offset, bx = dir > 0 ? px + bl : px + pw - bl, by = Y(base + 8 * sc);
     for (i = 0; i < 14; i++) { var f = (t * 1.7 + i / 14) % 1, sx = bx + dir * (4 + f * 10), sy = by - 10 * f + 22 * f * f * sc; k.fillStyle = "rgba(245,248,252," + (.85 * (1 - f)) + ")"; k.beginPath(); k.arc(sx + (hash(i, 3) - .5) * 6, sy, 1 + 1.6 * (1 - f), 0, 6.283); k.fill(); }
     k.drawImage(S.blade ? S.blade[dir>0?0:1][Math.floor(t*10)%8] : (dir > 0 ? S.plowR : S.plowL)[Math.floor(t * 4) % 2], px, Y(base + ph2 - 3 * sc), pw, ph2);
     /* amber beacon (from the 1950s), or a flashing light bar (1970s on) */
@@ -1159,7 +1169,7 @@
   if (curD < 0) curD = decadeNow();
 
   /* the hanukkiah (hanukkah.js) stands on the stand on Pin HQ's roof: move and shrink it from wherever hanukkah.js put it */
-  var GEOM = null, MEN_S = .55;
+  var GEOM = null, MEN_S = .64;
   function menOnRoof() {
     var mc = document.getElementById("hkMen"); if (!mc || !scene || !GEOM) return;
     var b = null; scene.B.forEach(function (o) { if (!b && o.k === "pin") b = o; }); if (!b) return;
