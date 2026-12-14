@@ -120,6 +120,8 @@ body.video #fz,body.video #fc{display:none}
 body.video .art,body.video .gilt,body.video .orn,body.video .fs{display:none}
 body.video .stage{background:#0b0906}
 body.winston:not(.video) .ytbox{z-index:6;opacity:1;width:max(calc(var(--u)*17.8),356px);height:max(calc(var(--u)*10),200px)}
+body.gdec:not(.video) .ytbox{z-index:6;opacity:1;width:max(calc(var(--u)*17.8),356px);height:max(calc(var(--u)*10),200px)}
+body.gdec.gst:not(.video) .ytbox{bottom:calc(var(--f)*1.55 + var(--u)*.6)}   /* decade music on YouTube: the small picture sits just above the Main Street */
 body.video .ytbox{left:calc(var(--u)*4.22);top:0;bottom:auto;width:calc(var(--u)*91.56);height:calc(var(--u)*51.5);border:0;box-shadow:none}
 body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-width:calc(var(--u)*35);padding:0;background:none;font-size:calc(var(--u)*.78)}
 .hint{max-width:calc(var(--u)*46);position:absolute;right:calc(var(--f) + var(--u)*1.2);bottom:calc(var(--f) + var(--u)*1.2);margin:0;
@@ -1058,7 +1060,7 @@ function spot(lens,ms){var tot=0,i;for(i=0;i<lens.length;i++)tot+=lens[i];if(!(t
 var manual=false,held=false,seekTo=-1;
 var BASE_VOL=.4;
 function play(i){setRate(1);trackIx=(i+order.length)%order.length;audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[trackIx]||1));audio.src=order[trackIx];var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
-function playSynced(){manual=false;held=false;var x=spot(CAROL_LEN,soundNow());seekTo=x.at;
+function playSynced(){manual=false;held=false;musicList();var x=spot(CAROL_LEN,soundNow());seekTo=x.at;
   if(x.i===trackIx&&audio.src&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}seekTo=-1;var p=audio.play();if(p&&p.catch)p.catch(function(){});return p;}
   return play(x.i);}
 audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(CAROL_LEN,soundNow());if(x.i===trackIx){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
@@ -1072,6 +1074,7 @@ var lastSeek=0,AU={seeks:0,stalls:0,off:0,rate:1};
 function setRate(r){if(Math.abs(audio.playbackRate-r)<.002)return;try{audio.preservesPitch=true;audio.webkitPreservesPitch=true;}catch(e){}try{audio.playbackRate=r;}catch(e){}AU.rate=r;}
 function resync(force){
   if(asleep||!started||ytOn||manual||held)return;
+  musicList();
   if(audio.paused){playSynced();return;}
   if(audio.readyState<2)return;
   var x=spot(CAROL_LEN,soundNow());if(x.i!==trackIx){setRate(1);playSynced();return;}
@@ -1082,8 +1085,8 @@ function resync(force){
 setInterval(function(){resync(false);},5000);
 window.addEventListener("hashchange",function(){readLead();var was=MUSIC;readMusic();
   if(was!==MUSIC&&started){manual=false;held=false;ytIx=0;
-    if(wantYT()&&ytReady){unlockAudio();ytStart();say(MUSIC==="winston"?"George Winston: Autumn and December.":"Back to the Christmas jazz.",6000);}
-    else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();say("Christmas jazz.",4000);}return;}
+    if(wantYT()&&ytReady){unlockAudio();ytStart();say(MUSIC==="winston"?"George Winston: Autumn and December.":(MUSIC==="decades"?decSay():"Back to the Christmas jazz."),6000);}
+    else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();say(MUSIC==="decades"?decSay():"Christmas jazz.",4000);}return;}
   resync(true);});
 var stalled=false;
 audio.addEventListener("waiting",function(){stalled=true;AU.stalls++;});
@@ -1127,13 +1130,24 @@ var WINSTON=["vx3nAN5AUUY","AhQSF53o5p8","yNurxbFSuVE","tixs_b7axjo","6ezIAy2Zap
 var WIN_VOL={"vx3nAN5AUUY":13,"AhQSF53o5p8":13,"yNurxbFSuVE":15,"tixs_b7axjo":12,"6ezIAy2Zapw":13,"HeKDGVSKAlI":12,"qGCyvUohdcw":21,"o1szl2y9jzo":23,"J16U04eUSkM":19,"me5CRo9SPdE":19,"LgeGVP0q7AI":36,"4QI6qCqE9NY":21,"HbCKHN-GanM":21,"x0D395xBY78":65,"7YpjdutOtoc":38,"NXHkXSJTIxE":22,"Dv0UoevHh28":15,"Hzk1EopXIzs":18,"mRnKObVDmVs":38};
 var MUSIC="jazz";
 function readMusic(){var m=String(location.hash||"").match(/music=(\w+)/i);
-  if(m){MUSIC=/^winston/i.test(m[1])?"winston":"jazz";try{localStorage.setItem("gaf-music",MUSIC);}catch(e){}}
-  else{try{MUSIC=localStorage.getItem("gaf-music")==="winston"?"winston":"jazz";}catch(e){MUSIC="jazz";}}
-  document.body.classList.toggle("winston",MUSIC==="winston");}
+  if(m){MUSIC=/^winston/i.test(m[1])?"winston":(/^decade/i.test(m[1])?"decades":"jazz");try{localStorage.setItem("gaf-music",MUSIC);}catch(e){}}
+  else{try{var sv=localStorage.getItem("gaf-music");MUSIC=sv==="winston"||sv==="decades"?sv:"jazz";}catch(e){MUSIC="jazz";}}
+  document.body.classList.toggle("winston",MUSIC==="winston");try{document.body.classList.toggle("gdec",!!(decEra()||{}).yt);}catch(e){}}
 readMusic();
-function wantYT(){return videoMode||!!ytOwn||MUSIC==="winston";}
+/* Decade music (Dec 14 2026, Rj's idea): with #music=decades the frame plays Christmas music of the decade the Main Street at the
+   bottom is showing (street.js turns to the next decade each hour). 1900s to 1920s: recordings of the time from the UC Santa Barbara
+   cylinder archive and the Library of Congress, played like the jazz, on the shared clock. 1930s to 1980s: official uploads on YouTube,
+   played like George Winston, with the small picture just above the street. When the street is off, or out of season, it is the jazz.
+   #music=jazz goes back to the jazz. */
+var JZ=null;
+function decEra(){try{return MUSIC==="decades"&&window.gafStreet&&gafStreet.era&&gafStreet.era()||null;}catch(e){return null;}}
+function musicList(){if(!JZ)JZ={o:order.slice(),l:CAROL_LEN.slice(),g:CAROL_GAIN.slice()};var e=decEra();
+  if(e&&e.files&&e.lens){if(order[0]!==e.files[0]){order=e.files.slice();CAROL_LEN=e.lens.slice();CAROL_GAIN=e.files.map(function(){return 1;});trackIx=-1;}}
+  else if(order[0]!==JZ.o[0]){order=JZ.o.slice();CAROL_LEN=JZ.l.slice();CAROL_GAIN=JZ.g.slice();trackIx=-1;}}
+function decSay(){var e=decEra();return e?"Christmas music of the "+e.nm+".":"Christmas jazz.";}
+function wantYT(){return videoMode||!!ytOwn||MUSIC==="winston"||!!(decEra()||{}).yt;}
 function ytVol(){try{var id=ytExpected()||(ytPlayer.getVideoData()||{}).video_id;ytPlayer.setVolume(WIN_VOL[id]||66);}catch(e){}}
-function ytSources(){return ytOwn?[ytOwn]:(videoMode?VID_PICKS:(MUSIC==="winston"?WINSTON:YT_PICKS)).map(function(v){return{v:v};});}
+function ytSources(){return ytOwn?[ytOwn]:(videoMode?VID_PICKS:(MUSIC==="winston"?WINSTON:((decEra()||{}).yt||YT_PICKS))).map(function(v){return{v:v};});}
 function setMode(v){videoMode=!!v;document.body.classList.toggle("video",videoMode&&ytOn);try{localStorage.setItem("gaf-mode",videoMode?"video":"art");}catch(e){}}
 function ytLens(){var src=ytSources(),l=[];for(var i=0;i<src.length;i++){if(!src[i].v||!YT_LEN[src[i].v])return null;l.push(YT_LEN[src[i].v]);}return l;}
 function ytLoad(i){var src=ytSources();ytIx=(i+src.length)%src.length;var x=src[ytIx];ytWant=0;
@@ -1194,6 +1208,9 @@ function ytStart(){ytOn=true;ytFails=0;ytMuted=false;ytbox.hidden=false;audio.pa
       onStateChange:function(e){if(e.data===1){ytFails=0;if(ytMuted)ytUnmute();else ytVol();}if(e.data===0&&!(ytSources()[ytIx]||{}).list){if(ytAdEnded()){setTimeout(function(){try{if(ytOn&&ytPlayer.getPlayerState()===0){if(ytLens())ytSynced();else ytLoad(ytIx+1);}}catch(x){}},15000);return;}if(ytLens())ytSynced();else ytLoad(ytIx+1);}},
       onError:function(e){ytFails++;ytLastErr=e&&e.data;manual=true;if(ytFails>=ytSources().length)ytGiveUp(YT_ERR[ytLastErr]||("YouTube refused every song (error "+ytLastErr+")"));else ytLoad(ytIx+1);}}});}
 window.onYouTubeIframeAPIReady=function(){ytReady=true;};
+window.addEventListener("gaf-decade",function(){document.body.classList.toggle("gdec",!!(decEra()||{}).yt);
+  if(MUSIC!=="decades"||!started||asleep||held)return;ytIx=0;
+  if(wantYT()&&ytReady){ytStart();}else{ytOn=false;ytbox.hidden=true;try{ytPlayer.stopVideo();}catch(e){}playSynced();}});
 if(/^https?:$/.test(location.protocol)){var tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";tag.async=true;tag.onerror=function(){};document.head.appendChild(tag);}
 
 /* remote and mouse */
@@ -1266,5 +1283,6 @@ window.gafScope=function(c){return eval(c);};   /* lets nye.js (New Year's Eve) 
 <script src="clock.js?v=1"></script>
 <script src="drift.js?v=1"></script>
 <script src="santa.js?v=1"></script>
+<script src="street.js?v=1"></script>
 </body>
 </html>
