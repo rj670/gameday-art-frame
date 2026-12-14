@@ -15,7 +15,7 @@
 */
 (function () {
   "use strict";
-  var PLACE = "Durham", LAT = 36.05, LON = -78.915, TZ = "America/New_York";
+  var PLACE = "Winter Garden", LAT = 28.565, LON = -81.586, TZ = "America/New_York";
   var START = 8 * 60, END = 10 * 60;           // minutes after midnight, Eastern
   var DATA_URL = "https://sbxogzducelntnseyfrp.supabase.co/rest/v1/rpc/gaf_board";   // private: answers only a TV that sends a valid board key
   var DATA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNieG9nemR1Y2VsbnRuc2V5ZnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODQ4NjIsImV4cCI6MjExMTQ2MDg2Mn0.w_Y1I1UM7IpusFskicQzOfZr8jTM9tpiwiJauEmmqug";  // public by design; opens nothing here without the board key
