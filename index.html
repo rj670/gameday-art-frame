@@ -1152,8 +1152,8 @@ function readMusic(){var m=String(location.hash||"").match(/music=(\w+)/i);
 readMusic();
 /* Decade music (Dec 14 2026, Rj's idea): with #music=decades the frame plays Christmas music of the decade the Main Street at the
    bottom is showing (street.js turns to the next decade each hour). 1900s to 1920s: recordings of the time from the UC Santa Barbara
-   cylinder archive and the Library of Congress, played like the jazz, on the shared clock. 1930s to 1980s: official uploads on YouTube,
-   played like George Winston, with the small picture just above the street. When the street is off, or out of season, it is the jazz.
+   cylinder archive and the Library of Congress, played like the jazz, on the shared clock. 1930s to 1980s: recordings streamed from the Internet Archive,
+   played the same way, so there is no YouTube player and no ads (Rj, Dec 14 2026: "And it's playing ads"). When the street is off, or out of season, it is the jazz.
    #music=jazz goes back to the jazz. */
 var JZ=null;
 function decEra(){try{return MUSIC==="decades"&&window.gafStreet&&gafStreet.era&&gafStreet.era()||null;}catch(e){return null;}}
@@ -1299,7 +1299,7 @@ window.gafScope=function(c){return eval(c);};   /* lets nye.js (New Year's Eve) 
 <script src="clock.js?v=1"></script>
 <script src="drift.js?v=1"></script>
 <script src="santa.js?v=1"></script>
-<script src="street.js?v=5"></script>
+<script src="street.js?v=6"></script>
 <script>
 (function(){
   var label=document.getElementById("street-era");
