@@ -84,14 +84,14 @@ body.idle{cursor:none}
   border-image:linear-gradient(to bottom,rgba(243,226,166,.8),rgba(185,151,74,.75) 45%,rgba(138,106,38,.75) 55%,rgba(216,190,120,.8)) 1;
   background:none;
   box-shadow:0 0 0 calc(var(--u)*.04) rgba(50,35,8,.5),0 calc(var(--u)*.1) calc(var(--u)*.4) rgba(0,0,0,.35)}
-/* Bottom rail: decade, countdown and clock share one row above the sales crawl. */
+/* Sales crawl stays on the bottom edge. Decade, countdown and clock share one row on the top rail
+   (Dec 14 2026, Rj: "Put the plaques on top of the screen", "The ticket stays at the bottom"). */
 body:not(.video) #stage .ticker{bottom:calc(var(--u)*.36);left:0;right:0;z-index:6}
 body:not(.video) #stage .plaque,body:not(.video) #stage .gclock,#stage .street-era{
-  bottom:calc(var(--u)*2.05);z-index:6}
-body.has-crawl:not(.video) #stage .plaque,body.has-crawl:not(.video) #stage .gclock,
-body.has-crawl #stage .street-era{bottom:calc(var(--u)*4.55)}
-body:not(.video) #stage .gclock{left:auto;right:calc(var(--u)*3);transform:translateY(50%)}
-.street-era{display:none;position:absolute;left:calc(var(--u)*3);transform:translateY(50%);
+  top:calc(var(--f)*.5);bottom:auto;z-index:6}
+body:not(.video) #stage .plaque{transform:translate(-50%,-50%)}
+body:not(.video) #stage .gclock{left:auto;right:calc(var(--f)*1.05);transform:translateY(-50%)}
+.street-era{display:none;position:absolute;left:calc(var(--f)*1.05);transform:translateY(-50%);
   padding:.23em 1.05em;white-space:nowrap;pointer-events:none;
   border:calc(var(--u)*.12) solid #cba765;border-image:linear-gradient(#f7e5aa,#936c32,#e3c383) 1;
   background:linear-gradient(#362819,#18120c);box-shadow:0 .1em .35em #0009;
