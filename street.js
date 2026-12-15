@@ -140,16 +140,100 @@
   /* ---------- still layer ---------- */
   // The paintings continue through the skyline. Trace each period's cornices
   // in source pixels once per still rebuild, keeping the lamp and tree separate.
+  // Reuse the painted window displays at their original animation coordinates.
+  // Only the still layer needs these upper stories.
+  function thirties(k,img,wd,night){
+    k.save();k.scale(wd/1568,146/254);k.translate(0,-26);
+    function box(x,y,w,h,c){k.fillStyle=c;k.fillRect(x,y,w,h);}
+    function metal(x,y,w,h,c){
+      var g=k.createLinearGradient(0,y,0,y+h);
+      g.addColorStop(0,c[0]);g.addColorStop(.28,c[1]);g.addColorStop(.76,c[2]);g.addColorStop(1,c[0]);
+      box(x,y,w,h,g);
+    }
+    var brass=['#664325','#ffda86','#936035'],silver=['#364149','#fff7dc','#84909a'];
+    function cap(x,y,w){
+      box(x,y,w,10,'#231c1a');metal(x,y,w,6,brass);
+      box(x,y-2,w,3,'#dde7ef');
+      for(var j=4;j<w;j+=8)box(x+j,y+6,4,3,'#ac895b');
+    }
+    function wall(x,y,w,c,brick){
+      box(x,y,w,178-y,c);
+      if(brick)for(var r=y;r<174;r+=5){
+        box(x,r,w,1,'rgba(255,224,178,.12)');
+        for(var t=x+((r-y)%10?6:0);t<x+w;t+=12)box(t,r,1,5,'rgba(0,0,0,.22)');
+      }
+      var g=k.createLinearGradient(x,0,x+w,0);
+      g.addColorStop(0,'#10091099');g.addColorStop(.47,'#ffcc8112');g.addColorStop(1,'#140b10aa');
+      box(x,y,w,178-y,g);cap(x,y,w);
+    }
+    function windows(x,y,w,h,count,arch){
+      var step=w/count;
+      for(var j=0;j<count;j++){
+        var left=x+step*j+4,b=step-8;
+        k.save();k.beginPath();
+        if(arch){k.arc(left+b/2,y+b/2,b/2,Math.PI,Math.PI*2);k.lineTo(left+b,y+h);k.lineTo(left,y+h);k.closePath();}
+        else k.rect(left,y,b,h);
+        k.strokeStyle='#261811';k.lineWidth=5;k.stroke();k.strokeStyle='#bc9052';k.lineWidth=2;k.stroke();k.clip();
+        k.drawImage(img,297+(j%2)*37,104,18,31,left,y,b,h);
+        if(j%3===1)box(left,y,b,h,'#251b2277');
+        k.restore();metal(left-3,y+h,b+6,4,brass);
+      }
+    }
+    function sign(x,y,w,h,c,s,font,ink){
+      box(x,y,w,h,c);metal(x,y,w,3,brass);metal(x,y+h-3,w,3,brass);
+      k.save();k.font=font;k.textAlign='center';k.textBaseline='middle';
+      k.fillStyle=ink;k.shadowColor=ink;k.shadowBlur=night?4:0;
+      k.fillText(s,x+w/2,y+h/2+1,w-12);k.restore();
+    }
+    // Five and dime with a long red fascia and brick upper floor.
+    wall(5,81,218,night?'#692e22':'#954533',true);
+    windows(14,98,200,34,7,false);
+    k.drawImage(img,6,139,217,40,6,139,217,40);
+    wall(223,119,49,'#42372b',true);
+    k.drawImage(img,223,138,49,41,223,138,49,41);
+    // Low chrome lunch car.
+    metal(742,139,119,40,silver);
+    k.drawImage(img,742,140,119,39,742,140,119,39);
+    metal(746,134,112,6,silver);
+    box(752,132,100,2,'#81fff4');
+    // Sears has paired piers and navy enamel lettering.
+    wall(861,72,166,night?'#977e5a':'#dec69c',false);
+    windows(880,90,127,36,4,false);
+    for(var j=0;j<2;j++){
+      var x=j?1007:864;metal(x,65,15,108,brass);cap(x-1,61,17);
+    }
+    sign(868,131,151,43,'#112943','S E A R S','bold 23px sans-serif','#fff2ce');
+    // Tiled pharmacy with a projecting neon cross.
+    wall(1027,105,127,'#164c44',false);
+    for(j=1030;j<1154;j+=9)box(j,115,1,56,'#092f33');
+    sign(1028,125,125,49,'#133835','Rexall','italic bold 27px serif','#ffbc72');
+    k.save();k.translate(1090,96);k.shadowBlur=night?9:2;k.shadowColor='#4dffbd';
+    box(-21,-7,42,14,'#082e25');box(-7,-21,14,42,'#082e25');
+    box(-19,-5,38,10,'#7bffcb');box(-5,-19,10,38,'#7bffcb');
+    k.restore();
+    // Macy's tall masonry arcade and Gimbels' illuminated modernist tower.
+    wall(1154,40,210,night?'#662d22':'#924831',true);
+    windows(1164,57,190,25,7,false);windows(1164,92,190,39,5,true);
+    metal(1154,85,210,4,brass);
+    sign(1155,138,209,36,'#480f1d',"M A C Y ’ S",'bold 20px serif','#ffe1a4');
+    k.drawImage(img,726,158,19,34,726,158,19,34);
+    [215,1159,1365].forEach(function(x){
+      k.save();k.beginPath();k.arc(x,169,9,0,7);k.clip();k.drawImage(img,0,0);k.restore();
+    });
+    k.restore();
+  }
+
   function decoStreet(k,a,wd,n,era){
     if(era===3){
       var edge=[0,140,9,140,10,107,32,94,35,80,111,80,117,59,140,57,146,43,159,42,160,26,173,20,184,25,185,42,199,43,204,56,226,58,233,78,300,78,311,96,330,96,335,86,349,86,352,96,378,98,378,82,383,75,403,75,406,80,520,80,520,39,540,39,540,80,625,80,625,176,636,183,636,221,651,192,641,192,657,154,648,156,668,119,661,121,685,76,694,76,717,121,710,119,730,156,722,154,738,192,730,192,749,224,749,113,772,92,777,70,819,64,819,49,844,44,847,28,865,28,870,15,888,9,902,13,911,28,930,28,935,44,956,46,960,65,997,66,1009,93,1032,105,1042,96,1081,96,1082,83,1097,81,1099,71,1120,71,1122,81,1138,83,1140,96,1190,98,1199,71,1217,62,1259,62,1266,49,1288,45,1294,37,1308,37,1314,45,1337,48,1343,62,1394,62,1410,71,1425,104,1453,90,1536,90,1537,45,1555,45,1556,91,1596,103,1606,72,1628,62,1677,62,1685,45,1732,39,1735,23,1748,14,1769,18,1781,40,1821,45,1832,63,1868,64,1889,76,1891,102,1925,91,1942,78,2004,78,2010,57,2023,57,2025,50,2043,50,2046,57,2058,57,2063,78,2123,78,2142,95,2160,104,2163,146,2172,146];
-      k.save();k.scale(wd/2172,146/338);k.beginPath();k.moveTo(0,338);
+      k.save();k.scale(wd/1568,146/254);k.beginPath();k.rect(0,152,1568,102);k.rect(272,0,470,152);k.rect(1364,0,204,152);k.clip();k.scale(1568/2172,254/338);k.beginPath();k.moveTo(0,338);
       for(var u=0;u<edge.length;u+=2)k.lineTo(edge[u],edge[u+1]);
       k.lineTo(2172,338);k.closePath();
       for(u=0;u<16;u++){var angle=u*Math.PI/8,r=u%2?6:18;
         var xx=689+r*Math.sin(angle),yy=62-r*Math.cos(angle);
         if(u)k.lineTo(xx,yy);else k.moveTo(xx,yy);}
-      k.closePath();k.clip();k.drawImage(a.bg,0,26,1568,254,0,0,2172,338);k.restore();return;
+      k.closePath();k.clip();k.drawImage(a.bg,0,26,1568,254,0,0,2172,338);k.restore();
+      thirties(k,a.bg,wd,n>=.55);return;
     }
 
     // The original painting remains visible around the stepped parapets.
