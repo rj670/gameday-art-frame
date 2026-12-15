@@ -84,7 +84,14 @@ body.idle{cursor:none}
   border-image:linear-gradient(to bottom,rgba(243,226,166,.8),rgba(185,151,74,.75) 45%,rgba(138,106,38,.75) 55%,rgba(216,190,120,.8)) 1;
   background:none;
   box-shadow:0 0 0 calc(var(--u)*.04) rgba(50,35,8,.5),0 calc(var(--u)*.1) calc(var(--u)*.4) rgba(0,0,0,.35)}
-.street-era{display:none;position:absolute;bottom:calc(100% + var(--u)*.38);left:50%;transform:translateX(-50%);
+/* Bottom rail: decade, countdown and clock share one row above the sales crawl. */
+body:not(.video) #stage .ticker{bottom:calc(var(--u)*.36);left:0;right:0;z-index:6}
+body:not(.video) #stage .plaque,body:not(.video) #stage .gclock,#stage .street-era{
+  bottom:calc(var(--u)*2.05);z-index:6}
+body.has-crawl:not(.video) #stage .plaque,body.has-crawl:not(.video) #stage .gclock,
+body.has-crawl #stage .street-era{bottom:calc(var(--u)*4.55)}
+body:not(.video) #stage .gclock{left:auto;right:calc(var(--u)*3);transform:translateY(50%)}
+.street-era{display:none;position:absolute;left:calc(var(--u)*3);transform:translateY(50%);
   padding:.23em 1.05em;white-space:nowrap;pointer-events:none;
   border:calc(var(--u)*.12) solid #cba765;border-image:linear-gradient(#f7e5aa,#936c32,#e3c383) 1;
   background:linear-gradient(#362819,#18120c);box-shadow:0 .1em .35em #0009;
@@ -156,7 +163,8 @@ body.video .hint{right:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*.7);max-w
     <div class="orn c tl" aria-hidden="true"></div><div class="orn c tr" aria-hidden="true"></div><div class="orn c bl" aria-hidden="true"></div><div class="orn c br" aria-hidden="true"></div>
     <div class="orn t" aria-hidden="true"></div><div class="orn l" aria-hidden="true"></div><div class="orn r" aria-hidden="true"></div>
   </div>
-  <div class="plaque" aria-live="polite"><span class="street-era" id="street-era"></span><b id="plaque"><span>NFL</span><span class="dot">·</span><span>Winter in the Country</span></b></div>
+  <span class="street-era" id="street-era"></span>
+  <div class="plaque" aria-live="polite"><b id="plaque"><span>NFL</span><span class="dot">·</span><span>Winter in the Country</span></b></div>
   <canvas id="fc" aria-hidden="true"></canvas><canvas id="fz" aria-hidden="true"></canvas>
   <div class="ytbox" id="ytbox" hidden><div id="yt"></div></div>
   <form class="panel" id="panel" hidden>
@@ -1294,6 +1302,14 @@ window.gafScope=function(c){return eval(c);};   /* lets nye.js (New Year's Eve) 
 <script>
 (function(){
   var label=document.getElementById("street-era");
+  var crawl=document.querySelector(".ticker");
+  function placeRow(){
+    document.body.classList.toggle("has-crawl",crawl.classList.contains("on"));
+  }
+  if(crawl){
+    new MutationObserver(placeRow).observe(crawl,{attributes:true,attributeFilter:["class"]});
+    placeRow();
+  }
   function showEra(){
     var era=window.gafStreet && window.gafStreet.era();
     label.textContent=era ? "Main Street · "+era.nm : "";
