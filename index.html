@@ -10,6 +10,7 @@
   next.search = current.search;
   if (!next.searchParams.has('tv')) next.searchParams.set('tv', '');
   if (!next.searchParams.has('lite') && !next.searchParams.has('hires')) next.searchParams.set('lite', '');
+  next.searchParams.set('v', '2');
   next.hash = current.hash;
   window.location.replace(next.href);
 })();
