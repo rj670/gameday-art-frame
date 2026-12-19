@@ -40,3 +40,6 @@ try{
   if(ready&&year&&people.length>ERAS[year].people.length){people=ERAS[year].people;if(domMode)domBuild();}
 }catch(e){}
 })();
+/* Hubcaps (Rj, Dec 19 2026: "The hubcaps are weird looking"): the cars carry their own painted wheels; the separate
+   spinning wheel pictures laid on top were stretched out of round, so their shine wobbled. Show the painted wheels only. */
+(function(){var s=document.createElement('style');s.textContent='#dom-actors .wheel{display:none!important}';document.head.appendChild(s);})();
