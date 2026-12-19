@@ -1,0 +1,33 @@
+/* TV fit fix (Rj, Dec 19 2026: "You see how it's too zoomed in?"). On the TVs the street showed about 1.8x too close:
+   Pin HQ cut to "IQ", W. T. Grant cut off, the theater sign cut at the top. The page sized the street from
+   window.innerWidth/innerHeight, which TV Bro can report differently from the screen it actually draws.
+   This measures the real screen with a full-screen probe element and fits the whole 1672x941 street to it,
+   then checks again every 2 seconds in case the TV browser settles its size late. */
+(function(){
+var W=1672,H=941,ds=document.getElementById('dom-stage');if(!ds)return;
+var pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none';
+document.body.appendChild(pr);
+function fit(){if(!document.body.classList.contains('tv-dom'))return;var r=pr.getBoundingClientRect();if(!(r.width>0&&r.height>0))return;
+  var k=Math.max(r.width/W,r.height/H),t='translate(-50%,-50%) scale('+k.toFixed(5)+')';
+  ds.style.left=(r.width/2)+'px';ds.style.top=(r.height/2)+'px';ds.style.position='fixed';
+  if(ds.style.transform!==t)ds.style.transform=t;}
+window.addEventListener('resize',function(){setTimeout(fit,0);});
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(fit,0);});
+var dg=null;if(/fitdiag/.test(location.hash)){dg=document.createElement('div');dg.style.cssText='position:fixed;left:10px;top:10px;z-index:99999;background:#000c;color:#ff0;font:20px monospace;padding:8px;white-space:pre';document.body.appendChild(dg);}
+function diag(){if(!dg)return;var r=pr.getBoundingClientRect(),d=document.documentElement;dg.textContent='inner '+innerWidth+'x'+innerHeight+'\nprobe '+Math.round(r.width)+'x'+Math.round(r.height)+'\nclient '+d.clientWidth+'x'+d.clientHeight+'\nscreen '+screen.width+'x'+screen.height+' dpr '+devicePixelRatio+'\nvv '+(window.visualViewport?Math.round(visualViewport.width)+'x'+Math.round(visualViewport.height)+' s'+visualViewport.scale:'-')+'\n'+ds.style.transform;}
+setInterval(function(){fit();diag();},2000);setTimeout(fit,0);setTimeout(fit,500);
+})();
+/* Sales ticker (Rj, Dec 19 2026: "I need the ticker"): the same GoPinPro numbers crawl as the old frame (ticker.js),
+   along the bottom edge; the decade plaque moves to the top (Rj, Dec 14: plaques on top, "The ticket stays at the bottom").
+   ticker.js needs a #stage box and the --u / --f sizes the old frame had; the TV's saved board key works unchanged. */
+(function(){
+if(document.getElementById('stage'))return;
+var css=document.createElement('style');
+css.textContent=':root{--u:min(1vw,1.7778vh);--f:0px}'+
+  '#stage{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;pointer-events:none}'+
+  '#stage .ticker{bottom:0;left:0;right:0}'+
+  '#plaque .ticker{display:none!important}'+
+  '#plaque{top:0!important;bottom:auto!important;background:linear-gradient(rgba(10,13,18,.87),transparent)!important}';
+document.head.appendChild(css);
+var st=document.createElement('div');st.id='stage';document.body.appendChild(st);
+})();
