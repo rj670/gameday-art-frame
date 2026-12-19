@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Christmas on Main Street: TV entry point. Legacy gallery remains at ?gallery=1. -->
+<script>
+(function () {
+  var current = new URL(window.location.href);
+  if (current.searchParams.get('gallery') === '1') return;
+  var next = new URL('christmas-main-street.html', current);
+  next.search = current.search;
+  if (!next.searchParams.has('tv')) next.searchParams.set('tv', '');
+  if (!next.searchParams.has('lite') && !next.searchParams.has('hires')) next.searchParams.set('lite', '');
+  next.hash = current.hash;
+  window.location.replace(next.href);
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gameday Art Frame</title>
