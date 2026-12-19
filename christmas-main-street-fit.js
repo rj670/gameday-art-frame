@@ -31,3 +31,12 @@ css.textContent=':root{--u:min(1vw,1.7778vh);--f:0px}'+
 document.head.appendChild(css);
 var st=document.createElement('div');st.id='stage';document.body.appendChild(st);
 })();
+/* Fewer repeat walkers (Rj, Dec 19 2026: "There's too many of the same guy walking", "Way too many of the same guy").
+   Most decades have only three walker drawings (man, man in navy, family) used ten times over. Keep each
+   drawing once, plus a second family, so the street never shows the same man twice at once. */
+(function(){
+try{
+  var y;for(y in ERAS){var seen={},keep=[];ERAS[y].people.forEach(function(q){var n=seen[q.k]||0,max=q.k==='family'?2:1;if(n<max){keep.push(q);seen[q.k]=n+1;}});ERAS[y].people=keep;}
+  if(ready&&year&&people.length>ERAS[year].people.length){people=ERAS[year].people;if(domMode)domBuild();}
+}catch(e){}
+})();
