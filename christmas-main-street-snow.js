@@ -1,0 +1,133 @@
+/* Round, turning wheels, plus snow on the street and plows that clear it (Rj, Dec 19 2026: "These wheels don't turn
+   at all. We need snow and plows.", "The snow should be accumulating ... in the street for the plow to plow",
+   "The hubcaps are weird looking").
+   Wheels: each car's hubcap picture was drawn into an oval box and the whole oval was rotated, so it tipped and
+   wobbled as it turned. Now the picture turns inside a round box that is then squashed back to the oval, so the hub
+   keeps its exact painted shape and position while it spins, in the direction the car is driving.
+   Snow: each lane collects snow in four stages over about five minutes. A plow (the decade's plow truck from the
+   earlier painted street; a horse-drawn wagon plow for the 1900s and 1910s) then drives the lane at traffic speed,
+   in a gap between the cars, and leaves bare road behind its blade. Everything runs from the shared clock, so every
+   TV shows the same snow and the same plow at the same moment. TV (DOM) mode only. */
+(function(){
+'use strict';
+if(typeof domMode==='undefined'||!domMode||typeof domDraw!=='function'||typeof domBuild!=='function')return;
+var A='street-snow/',AV='?v=1',SW=1672,PAD=680,LOOP=SW+PAD*2;
+var ds=document.getElementById('dom-stage'),da=document.getElementById('dom-actors');if(!ds||!da)return;
+var css=document.createElement('style');
+css.textContent='#street-snow{position:absolute;left:0;top:0;width:1672px;height:941px;z-index:1;pointer-events:none}'+
+ '#street-snow .band,#street-snow .win{position:absolute;overflow:hidden}'+
+ '#street-snow .tex{position:absolute;top:0;width:1672px;height:100%;background-repeat:no-repeat;background-size:1672px 100%}'+
+ '#dom-stage .plow .body,#dom-stage .plow .horse,#dom-stage .plow .hub>div{position:absolute;background-repeat:no-repeat}'+
+ '#dom-stage .plow .hub{position:absolute;border-radius:50%;overflow:hidden}'+
+ '#dom-stage .plow .trace{position:absolute;height:2px;background:#362119;transform-origin:0 50%}'+
+ '#dom-stage .plow .puff{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,249,255,.95),rgba(246,249,255,0) 68%)}'+
+ '#dom-stage .plow .beacon{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,196,64,.95),rgba(255,170,40,0) 70%)}';
+document.head.appendChild(css);
+var preload={};function url(n){return A+n+'.webp'+AV}
+function warm(n){if(!preload[n]){var im=new Image();im.src=url(n);preload[n]=im}return preload[n]}
+
+/* ---------- wheels ---------- */
+function squareWheels(){for(var i=0;i<domCars.length;i++){var a=domCars[i];for(var j=0;j<a.wheels.length;j++){var w=a.wheels[j];if(w.sq)continue;var s=w.wh.style,
+ wd=parseFloat(s.width),ht=parseFloat(s.height),cx=parseFloat(s.left)+wd/2,cy=parseFloat(s.top)+ht/2;
+ s.left=(cx-wd/2)+'px';s.top=(cy-wd/2)+'px';s.height=wd+'px';w.k=ht/wd;w.sq=1;w.last=''}}}
+function turnWheels(t){for(var i=0;i<domCars.length;i++){var a=domCars[i],q=a.q;for(var j=0;j<a.wheels.length;j++){var w=a.wheels[j];
+ // spin as a tyre about 1.8 hubcaps wide would roll, turning the way the car is driving on screen
+ var ang=(q.flip?-1:1)*t*q.v/(w.r*1.8),tf='scaleY('+w.k.toFixed(4)+') rotate('+(ang%(Math.PI*2)).toFixed(3)+'rad)';
+ w.wh.style.transform=tf}}}
+
+/* ---------- snow ---------- */
+var snow=document.createElement('div');snow.id='street-snow';
+var dn=document.getElementById('dom-night');ds.insertBefore(snow,dn.nextSibling);
+var BANDS={far:{y0:700,h:112},near:{y0:792,h:134}};
+function tex(parent,name,h){var d=document.createElement('div');d.className='tex';d.style.backgroundImage='url("'+url(name)+'")';d.style.left='0px';parent.appendChild(d);return d}
+function win(parent,h){var d=document.createElement('div');d.className='win';d.style.top='0px';d.style.height=h+'px';d.style.left='0px';d.style.width=SW+'px';parent.appendChild(d);return d}
+var lanesUI={};
+['far','near'].forEach(function(k){var b=BANDS[k],band=document.createElement('div');band.className='band';band.style.left='0px';band.style.top=b.y0+'px';band.style.width=SW+'px';band.style.height=b.h+'px';snow.appendChild(band);
+ var old=win(band,b.h),fresh=win(band,b.h),ui={band:band,old:old,fresh:fresh,oldTex:tex(old,'snow-'+k+'-full',b.h),lv:[],st:{}};
+ for(var i=1;i<=4;i++)ui.lv.push(tex(fresh,'snow-'+k+'-'+i,b.h));lanesUI[k]=ui});
+function set(ui,key,el,prop,val){if(ui.st[key]!==val){ui.st[key]=val;el.style[prop]=val}}
+function clip(ui,key,w,x0,x1){x0=Math.max(0,Math.min(SW,x0));x1=Math.max(0,Math.min(SW,x1));
+ if(x1-x0<1){set(ui,key+'d',w,'display','none');return}set(ui,key+'d',w,'display','block');
+ var l=Math.round(x0)+'px';set(ui,key+'l',w,'left',l);set(ui,key+'w',w,'width',Math.round(x1-x0)+'px');
+ for(var i=0;i<w.children.length;i++){var c=w.children[i];if(c._l!==l){c._l=l;c.style.left=(-Math.round(x0))+'px'}}}
+
+/* ---------- plows ---------- */
+var P1900={img:'plow-1905',sw:350,sh:172,horse:1,hubs:[[46,133.5,39.5],[174,142.5,31]],lamp:[111,51]};
+var PLOWS={1905:P1900,1915:P1900,
+ 1925:{img:'plow-1925',sw:190,sh:90,hubs:[[32,72.5,18],[130,72.5,18]],lamp:[96,3]},
+ 1935:{img:'plow-1935',sw:191,sh:83,hubs:[[32.5,66,15.8],[122.5,65.5,15.8]],lamp:[81,3]},
+ 1945:{img:'plow-1945',sw:171,sh:90,hubs:[[25,73,15.6],[107.5,73,15.6]],lamp:[72.5,3]},
+ 1955:{img:'plow-1955',sw:350,sh:174,hubs:[[70,142.5,26.5],[221,143,26.5]],lamp:[156,7]},
+ 1965:{img:'plow-1965',sw:350,sh:172,hubs:[[72.5,142,27.5],[231,142,27.5]],lamp:[167,6]},
+ 1975:{img:'plow-1975',sw:350,sh:178,hubs:[[67.5,144.5,30],[224,144.5,30]],lamp:[169,8]},
+ 1985:{img:'plow-1985',sw:350,sh:166,hubs:[[69,136,28],[227.5,136,28]],lamp:[157,8]}};
+var mod=function(n,m){return ((n%m)+m)%m};
+var lanes=[],builtFor=null;
+function div(cls,parent){var d=document.createElement('div');d.className=cls;parent.appendChild(d);return d}
+function px(d,x,y,w,h){d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.style.height=h+'px'}
+function makeLanes(y){
+ var cs=carList(y),groups={};cs.forEach(function(c){var k=c.v>0?'r':'l';(groups[k]=groups[k]||[]).push(c)});
+ var gs=Object.keys(groups).map(function(k){var g=groups[k],ys=g.map(function(c){return c.y});return {cars:g,v:g[0].v,y:ys.reduce(function(a,b){return a+b},0)/ys.length,wRef:Math.max.apply(null,g.map(function(c){return c.w}))}});
+ gs.sort(function(a,b){return a.y-b.y});
+ return gs.map(function(g,i){
+  var near=i===gs.length-1,spec=PLOWS[y],dir=g.v>0?1:-1;
+  var w=spec.horse?g.wRef*(y===1905?.62:.62):g.wRef*(near?.86:.95);
+  var sc=w/spec.sw,h=spec.sh*sc,hs=w/205,hh=103*hs,hw=hh*206/146,hx=w+104*hs;
+  var ahead=spec.horse?(hx+hw/2-w):0; // how far the rig reaches past the blade
+  // Put the plow in the middle of the widest gap between this lane's cars, so it travels with traffic and never meets a car.
+  var ph=g.cars.map(function(c){return mod(c.x+PAD,LOOP)}).sort(function(a,b){return a-b}),best=-1,mid=0;
+  for(var j=0;j<ph.length;j++){var a=ph[j],b=j+1<ph.length?ph[j+1]:ph[0]+LOOP,gap=b-a;if(gap>best){best=gap;mid=a+gap/2}}
+  var x0=mod(mid-dir*ahead/2,LOOP)-PAD,pass=LOOP/Math.abs(g.v),every=Math.max(1,Math.round(330/pass));
+  return {band:near?'near':'far',v:g.v,dir:dir,y:g.y,w:w,h:h,sc:sc,spec:spec,x0:x0,pass:pass,every:every,off:near?0:Math.floor(every/2),
+   hs:hs,hh:hh,hw:hw,hx:hx,ahead:ahead,el:null}});
+}
+function buildPlow(L){
+ var s=L.spec,b=div('actor plow',da);px(b,0,0,L.w,L.h);b.style.zIndex=String(Math.floor(L.y));b.style.display='none';
+ var sh=div('shadow',b);px(sh,L.w*.04,L.h-12,L.w*.92+(s.horse?L.hx+L.hw*.4-L.w:0),26);
+ var body=div('body',b);px(body,0,0,L.w,L.h);body.style.backgroundImage='url("'+url(s.img)+'")';body.style.backgroundSize=L.w+'px '+L.h+'px';
+ L.hubs=s.hubs.map(function(q){var r=q[2]*L.sc,hb=div('hub',b),inner=div('',hb);px(hb,q[0]*L.sc-r,q[1]*L.sc-r,r*2,r*2);
+  px(inner,-(q[0]*L.sc-r),-(q[1]*L.sc-r),L.w,L.h);inner.style.backgroundImage=body.style.backgroundImage;inner.style.backgroundSize=L.w+'px '+L.h+'px';return {el:hb,r:r}});
+ if(s.horse){
+  var hx0=L.hx-L.hw/2,tx=L.w*.75,ty=L.h-L.h*.61,ex=L.hx+49*L.hs,ey=L.h-L.hh*.69,tr=div('trace',b);
+  px(tr,tx,ty,Math.hypot(ex-tx,ey-ty),2);tr.style.transform='rotate('+Math.atan2(ey-ty,ex-tx)+'rad)';
+  L.horse=div('horse',b);px(L.horse,hx0,L.h-L.hh*146/144,L.hw,L.hh*146/144);L.horse.style.backgroundImage='url("'+url('horse')+'")';L.horse.style.backgroundSize=(L.hw*6)+'px 100%';
+ }
+ L.beacon=div('beacon',b);var bs=(s.horse?44:36)*L.w/420;px(L.beacon,s.lamp[0]*L.sc-bs/2,s.lamp[1]*L.sc-bs/2,bs,bs);
+ L.puffs=[];for(var i=0;i<7;i++)L.puffs.push(div('puff',b));
+ L.body=body;L.el=b;L.st={};
+}
+function build(){
+ if(!ready||!year||!PLOWS[year])return;
+ lanes.forEach(function(L){if(L.el&&L.el.parentNode)L.el.parentNode.removeChild(L.el)});lanes=makeLanes(year);lanes.forEach(buildPlow);builtFor=year;
+ warm(PLOWS[year].img);if(PLOWS[year].horse)warm('horse');
+}
+function depth(age,cycle){var t=(age-8)/(cycle*.92-8);t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+function drawLane(L,t,n){
+ var ui=lanesUI[L.band],cycle=L.pass*L.every,u=L.x0+PAD+L.v*t,k=Math.floor(u/LOOP),active,start;
+ if(L.dir>0){active=mod(k-L.off,L.every)===0;var ka=k-mod(k-L.off,L.every);start=(ka*LOOP-L.x0-PAD)/L.v}
+ else{active=mod(k-L.off,L.every)===0;var kb=k+mod(L.off-k,L.every);start=((kb+1)*LOOP-L.x0-PAD)/L.v}
+ var age=t-start,d=depth(age,cycle),X=u-k*LOOP-PAD,blade=X+L.dir*L.w/2;
+ // fresh snow since the last plow, in four stacked stages
+ for(var i=0;i<4;i++){var o=Math.max(0,Math.min(1,d*4-i)),q=Math.round(o*50)/50;set(ui,'o'+i,ui.lv[i],'opacity',String(q));set(ui,'v'+i,ui.lv[i],'visibility',q>0?'visible':'hidden')}
+ if(active){ // the blade splits the lane: old deep snow ahead, bare road behind
+  if(L.dir>0){clip(ui,'f',ui.fresh,0,blade);clip(ui,'o',ui.old,blade,SW)}else{clip(ui,'f',ui.fresh,blade,SW);clip(ui,'o',ui.old,0,blade)}
+ }else{clip(ui,'f',ui.fresh,0,SW);clip(ui,'o',ui.old,0,0)}
+ var nf='brightness('+(1-.43*n).toFixed(2)+') saturate('+(1-.25*n).toFixed(2)+')';set(ui,'flt',ui.band,'filter',nf);
+ // the plow itself
+ var e=L.el;if(!e)return;var vis=active&&X>-L.w-L.ahead-40&&X<SW+L.w+L.ahead+40;
+ if(!vis){if(L.st.vis!==0){L.st.vis=0;e.style.display='none'}return}
+ if(L.st.vis!==1){L.st.vis=1;e.style.display='block'}
+ e.style.transform='translate('+(X-L.w/2).toFixed(1)+'px,'+(L.y-L.h).toFixed(1)+'px) scaleX('+L.dir+')';
+ var f='brightness('+(1-.42*n).toFixed(2)+')';if(L.st.f!==f){L.st.f=f;L.body.style.filter=f;L.hubs.forEach(function(h){h.el.style.filter=f});if(L.horse)L.horse.style.filter=f}
+ var dist=Math.abs(L.v)*t;
+ for(var j=0;j<L.hubs.length;j++){var hb=L.hubs[j];hb.el.style.transform='rotate('+((dist/hb.r)%(Math.PI*2)).toFixed(3)+'rad)'}
+ if(L.horse){var fr=Math.floor(dist/(17*L.hs))%6;L.horse.style.backgroundPosition=(fr*20)+'% 0'}
+ var pulse=.5+.5*Math.sin(t*6.3);L.beacon.style.opacity=String(((.25+.75*n)*(L.spec.horse?.55+.15*pulse:pulse)).toFixed(2));
+ for(var p=0;p<L.puffs.length;p++){var ph=mod(t*1.3+p/L.puffs.length,1),sz=(8+ph*30)*Math.max(.6,L.w/420),pf=L.puffs[p];
+  px(pf,L.w-6+ph*38*L.w/420-sz/2,L.h-6-Math.sin(ph*Math.PI)*(16+p*4)*L.w/420-sz/2,sz,sz);pf.style.opacity=String((.85*(1-ph)*(1-.35*n)).toFixed(2))}
+}
+var baseBuild=domBuild,baseDraw=domDraw;
+domBuild=function(){baseBuild.apply(this,arguments);try{squareWheels();build()}catch(e){console.error('street snow build',e)}};
+domDraw=function(t,n){baseDraw(t,n);try{if(builtFor!==year||!lanes.length||!lanes[0].el||!lanes[0].el.parentNode){squareWheels();build()}turnWheels(t);for(var i=0;i<lanes.length;i++)drawLane(lanes[i],t,n)}catch(e){console.error('street snow draw',e)}};
+window.streetSnow={lanes:function(){return lanes},ui:lanesUI};
+})();
