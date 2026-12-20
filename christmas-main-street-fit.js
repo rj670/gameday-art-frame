@@ -40,7 +40,6 @@ try{
   if(ready&&year&&people.length>ERAS[year].people.length){people=ERAS[year].people;if(domMode)domBuild();}
 }catch(e){}
 })();
-/* Hubcaps (Rj, Dec 19 2026: "The hubcaps are weird looking"): the cars carry their own painted wheels; the separate
-   spinning wheel pictures laid on top were stretched out of round, so their shine wobbled. Show the painted wheels only. */
-(function(){var s=document.createElement('style');s.textContent='#dom-actors .wheel{display:none!important}';document.head.appendChild(s);})();
+/* Hubcaps (Rj, Dec 19 2026: "The hubcaps are weird looking", then "These wheels don't turn at all"): the spinning hubcaps
+   are back on, now kept round and turning the right way; see christmas-main-street-snow.js. */
 ;(function(){try{if(typeof facts==='function'){facts=function(){const e=ERAS[year];return ['Now playing at the '+e.name+': '+e.film,'Christmas gifts, bright windows and winter snow','Main Street in the '+decadeLabel(year)]}}}catch(e){}})();
