@@ -49,18 +49,31 @@ var EPOCH=Date.UTC(2026,11,1),BASE_VOL=.4;
 function now(){var f=0;try{if(typeof clockFix==="number")f=clockFix;}catch(e){}return Date.now()+f;}
 function spot(ms){var tot=0,i;for(i=0;i<CAROL_LEN.length;i++)tot+=CAROL_LEN[i];var p=((ms-EPOCH)/1000)%tot;
   for(i=0;i<CAROL_LEN.length;i++){if(p<CAROL_LEN[i])return{i:i,at:p};p-=CAROL_LEN[i];}return{i:0,at:0};}
-var audio=new Audio(),ix=-1,seekTo=-1,lastSeek=0;audio.preload="auto";
+var audio=new Audio(),ix=-1,seekTo=-1,lastSeek=0,bad={},filler=-1,lastT=-1,lastMove=Date.now(),cur="";audio.preload="auto";
 window.gafMusic=audio;
 function setRate(r){if(Math.abs(audio.playbackRate-r)<.002)return;try{audio.preservesPitch=true;}catch(e){}try{audio.playbackRate=r;}catch(e){}}
 function go(){var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+/* A song that stalls or fails on this TV is skipped for the rest of its slot: the next song plays from its start
+   until the shared clock reaches the next song, then the TVs line up again (Rj, Dec 20: music went silent on one song). */
+function playFiller(i,from){var k=(from+1)%CAROLS.length,g=0;while(bad[CAROLS[k]]&&g++<CAROLS.length)k=(k+1)%CAROLS.length;
+  filler=i;ix=k;cur=CAROLS[k];seekTo=-1;setRate(1);audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[k]||1));audio.src=CAROLS[k];lastMove=Date.now();lastT=-1;go();}
 function playSynced(){var x=spot(now());
+  if(bad[CAROLS[x.i]]){if(filler===x.i&&!audio.paused)return;playFiller(x.i,x.i);return;}
+  filler=-1;
   if(x.i===ix&&audio.readyState>0){try{audio.currentTime=x.at;}catch(e){}go();return;}
-  ix=x.i;seekTo=x.at;setRate(1);audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[ix]||1));audio.src=CAROLS[ix];go();}
+  ix=x.i;cur=CAROLS[ix];seekTo=x.at;setRate(1);audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[ix]||1));audio.src=CAROLS[ix];lastMove=Date.now();lastT=-1;go();}
 audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(now());if(x.i===ix){try{audio.currentTime=x.at;}catch(e){}}seekTo=-1;}});
-audio.addEventListener("ended",playSynced);
-audio.addEventListener("error",function(){setTimeout(function(){ix=-1;playSynced();},3000);});
-function resync(){if(audio.paused){playSynced();return;}if(audio.readyState<2)return;
-  var x=spot(now());if(x.i!==ix){playSynced();return;}
+audio.addEventListener("ended",function(){if(filler>=0&&spot(now()).i===filler){playFiller(filler,ix);return;}playSynced();});
+audio.addEventListener("error",function(){if(cur)bad[cur]=1;setTimeout(playSynced,1000);});
+audio.addEventListener("timeupdate",function(){if(audio.currentTime!==lastT){lastT=audio.currentTime;lastMove=Date.now();}});
+function resync(){var t0=Date.now();
+  /* stuck: not moving for 15 s while it should be playing */
+  if(!audio.paused&&t0-lastMove>15000){if(cur)bad[cur]=1;lastMove=t0;playSynced();return;}
+  if(audio.paused){playSynced();return;}
+  var x=spot(now());
+  if(filler>=0){if(x.i!==filler)playSynced();return;}
+  if(audio.readyState<2)return;
+  if(x.i!==ix){playSynced();return;}
   var d=x.at-audio.currentTime,t=Date.now();
   if(Math.abs(d)>3&&t-lastSeek>60000){lastSeek=t;setRate(1);try{audio.currentTime=x.at+.05;}catch(e){}return;}
   if(Math.abs(d)<.08){setRate(1);return;}setRate(1+Math.max(-.03,Math.min(.03,d/12)));}
