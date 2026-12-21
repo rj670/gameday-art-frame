@@ -123,7 +123,7 @@ function domBuild(){
  for(let i=0;i<cars.length;i++){const q=cars[i],m=M[q.k],w=q.w,h=m.horse?w*m.frame[1]/m.frame[0]:w*m.size[1]/m.size[0],b=el('actor',da);pos(b,0,0,w,h);b.style.zIndex=String(Math.floor(q.y));const sh=el('shadow',b);pos(sh,w*.04,h-14,w*.92,30);const a={q,m,w,h,b,pair:pair(b,q.k,w,h,m.horse?m.cols:1,m.horse?m.rows:1),wheels:[]};
  if(!m.horse)for(let j=0;j<m.wheels.length;j++){const d=m.wheels[j],sx=w/m.size[0],sy=h/m.size[1],wh=el('wheel',b),wd=d[2]*sx*2,ht=d[3]*sy*2;pos(wh,d[0]*sx-wd/2,d[1]*sy-ht/2,wd,ht);const day=el('sprite',wh),night=el('sprite',wh);art(day,q.k+'-day-wheel'+j,1,1);art(night,q.k+'-night-wheel'+j,1,1);a.wheels.push({wh,night,r:d[2]*sx});}
  domCars.push(a)}
- for(let i=0;i<60;i++){const f=flakes[i],a=el('flake',da);pos(a,0,0,f.s*1.6,f.s*2);a.style.opacity=String(.18+f.depth*.38);domFlakes.push(a)}
+ for(let i=0;i<150;i++){const f=flakes[i],a=el('flake',da);pos(a,0,0,f.s*1.9,f.s*2.3);a.style.opacity=String(.38+f.depth*.5);domFlakes.push(a)}
  for(let i=0;i<tree.length;i++){const a=el('light',da),d=tree[i],r=d[2]*4;pos(a,d[0]-r,d[1]-r,r*2,r*2);a.style.background='radial-gradient(circle,rgba(255,210,130,.8),rgba(255,190,85,0) 70%)';domLights.push(a)}
 }
 function domDraw(t,n){const now=performance.now();dn.style.opacity=String(n);
@@ -148,4 +148,4 @@ document.getElementById('era-select').onchange=e=>setEra(e.target.value);
 document.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key))setEra(YEARS[+e.key-1]);if(e.key==='0')setEra('auto')});
 window.mainStreet={years:YEARS,era:setEra,cast(){return people.map(q=>({type:q.k,group:M[q.k].group,direction:q.v<0?'left':'right'}))},theater(){return year?{year,name:ERAS[year].name,film:ERAS[year].film}:null},at(t){forced=t;if(ready)draw(t==null?p(sharedNow()/1000,86400):t,lighting(sharedNow()))},cue:setCue,metrics(){return{ready,year,frames,meanDrawMs:mean,peakDrawMs:peak,loadMs:loadingTime,width:c.width,height:c.height,mode:cue,renderer:domMode?'DOM':'canvas',loadedAssets:Object.keys(photos).length,clockOffsetMs:clockFix,heap:(performance.memory&&performance.memory.usedJSHeapSize)||null}}};
 loadEra(targetYear(sharedNow()));requestAnimationFrame(tick);
-</script><script src="christmas-main-street-music.js?v=2"></script><script src="christmas-main-street-fit.js?v=5"></script><script src="christmas-main-street-snow.js?v=2"></script><script src="ticker.js?v=3"></script></body></html>
+</script><script src="christmas-main-street-music.js?v=2"></script><script src="christmas-main-street-fit.js?v=5"></script><script src="christmas-main-street-snow.js?v=3"></script><script src="ticker.js?v=3"></script></body></html>

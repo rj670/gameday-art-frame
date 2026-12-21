@@ -75,7 +75,7 @@ function makeLanes(y){
  return gs.map(function(g,i){
   var near=i===gs.length-1,spec=PLOWS[y],dir=g.v>0?1:-1;
   var w=spec.horse?g.wRef*(y===1905?.62:.62):g.wRef*(near?.86:.95);
-  var sc=w/spec.sw,h=spec.sh*sc,hs=w/205,hh=103*hs,hw=hh*206/146,hx=w+hw/2+14*hs;
+  var sc=w/spec.sw,h=spec.sh*sc,hs=w/205*(spec.horse?1.3:1),hh=103*hs,hw=hh*206/146,hx=w+hw/2+14*hs;
   var ahead=spec.horse?(hx+hw/2-w):0; // how far the rig reaches past the blade
   // Put the plow in the middle of the widest gap between this lane's cars, so it travels with traffic and never meets a car.
   var ph=g.cars.map(function(c){return mod(c.x+PAD,LOOP)}).sort(function(a,b){return a-b}),best=-1,mid=0;
