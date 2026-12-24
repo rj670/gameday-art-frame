@@ -45,7 +45,7 @@ function carList(y){
  const early=y<1930;return [
  {k:'estate',x:1230,y:820,w:early?438:478,v:-68,flip:y!==1955},
  {k:'coupe',x:530,y:855,w:early?480:552,v:-68,flip:y!==1955},
- {k:'coupe',x:-550,y:770,w:early?335:382,v:54,flip:y===1955}];
+ {k:'coupe',x:-550,y:770,w:early?335:382,v:-54,flip:y!==1955}/* one-way street: the painted cars only have the driver on the left (US) side when they face left */];
 }
 let activeLoad=null;
 async function loadEra(y){
@@ -148,4 +148,4 @@ document.getElementById('era-select').onchange=e=>setEra(e.target.value);
 document.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key))setEra(YEARS[+e.key-1]);if(e.key==='0')setEra('auto')});
 window.mainStreet={years:YEARS,era:setEra,cast(){return people.map(q=>({type:q.k,group:M[q.k].group,direction:q.v<0?'left':'right'}))},theater(){return year?{year,name:ERAS[year].name,film:ERAS[year].film}:null},at(t){forced=t;if(ready)draw(t==null?p(sharedNow()/1000,86400):t,lighting(sharedNow()))},cue:setCue,metrics(){return{ready,year,frames,meanDrawMs:mean,peakDrawMs:peak,loadMs:loadingTime,width:c.width,height:c.height,mode:cue,renderer:domMode?'DOM':'canvas',loadedAssets:Object.keys(photos).length,clockOffsetMs:clockFix,heap:(performance.memory&&performance.memory.usedJSHeapSize)||null}}};
 loadEra(targetYear(sharedNow()));requestAnimationFrame(tick);
-</script><script src="christmas-main-street-music.js?v=2"></script><script src="christmas-main-street-fit.js?v=5"></script><script src="christmas-main-street-snow.js?v=3"></script><script src="ticker.js?v=3"></script></body></html>
+</script><script src="christmas-main-street-music.js?v=2"></script><script src="christmas-main-street-fit.js?v=5"></script><script src="christmas-main-street-snow.js?v=4"></script><script src="ticker.js?v=3"></script></body></html>

@@ -69,7 +69,7 @@ var lanes=[],builtFor=null;
 function div(cls,parent){var d=document.createElement('div');d.className=cls;parent.appendChild(d);return d}
 function px(d,x,y,w,h){d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.style.height=h+'px'}
 function makeLanes(y){
- var cs=carList(y),groups={};cs.forEach(function(c){var k=c.v>0?'r':'l';(groups[k]=groups[k]||[]).push(c)});
+ var cs=carList(y),groups={};cs.forEach(function(c){var k=c.y<800?'far':'near'; /* by lane, since both lanes can run the same way */(groups[k]=groups[k]||[]).push(c)});
  var gs=Object.keys(groups).map(function(k){var g=groups[k],ys=g.map(function(c){return c.y});return {cars:g,v:g[0].v,y:ys.reduce(function(a,b){return a+b},0)/ys.length,wRef:Math.max.apply(null,g.map(function(c){return c.w}))}});
  gs.sort(function(a,b){return a.y-b.y});
  return gs.map(function(g,i){
