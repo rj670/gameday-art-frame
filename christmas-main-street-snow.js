@@ -63,7 +63,9 @@ var PLOWS={1905:P1900,1915:P1900,
  1955:{img:'plow-1955',sw:350,sh:174,hubs:[[70,142.5,26.5],[221,143,26.5]],lamp:[156,7]},
  1965:{img:'plow-1965',sw:350,sh:172,hubs:[[72.5,142,27.5],[231,142,27.5]],lamp:[167,6]},
  1975:{img:'plow-1975',sw:350,sh:178,hubs:[[67.5,144.5,30],[224,144.5,30]],lamp:[169,8]},
- 1985:{img:'plow-1985',sw:350,sh:166,hubs:[[69,136,28],[227.5,136,28]],lamp:[157,8]}};
+ 1985:{img:'plow-1985',sw:350,sh:166,hubs:[[69,136,28],[227.5,136,28]],lamp:[157,8]},
+ 1995:{img:'plow-1995',sw:350,sh:128,hubs:[[66.0, 100.5, 24.0], [238.5, 99.5, 26.0]],lamp:[160.8, 4.5]},
+ 2005:{img:'plow-2005',sw:350,sh:115,hubs:[[49.5, 87.0, 20.5], [236.5, 86.5, 25.0]],lamp:[157.9, 3.7]}};
 var mod=function(n,m){return ((n%m)+m)%m};
 var lanes=[],builtFor=null;
 function div(cls,parent){var d=document.createElement('div');d.className=cls;parent.appendChild(d);return d}
