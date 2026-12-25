@@ -52,12 +52,27 @@ function spot(ms){var tot=0,i;for(i=0;i<CAROL_LEN.length;i++)tot+=CAROL_LEN[i];v
 var audio=new Audio(),ix=-1,seekTo=-1,lastSeek=0,bad={},filler=-1,lastT=-1,lastMove=Date.now(),cur="";audio.preload="auto";
 window.gafMusic=audio;window.gafMusicSync=function(){ix=-1;filler=-1;playSynced();};
 function setRate(r){if(Math.abs(audio.playbackRate-r)<.002)return;try{audio.preservesPitch=true;}catch(e){}try{audio.playbackRate=r;}catch(e){}}
-function go(){var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+/* Stay out of the way of other apps (Rj, Dec 25: the basement TV kept pausing on Netflix). The music plays only while the
+   street is really on the screen. If something else pauses it, it stays quiet until the street is shown again or someone taps.
+   A TV browser may not say that it is covered, so a street that has stopped drawing for 4 seconds counts as covered too. */
+var yielded=false,covered=false,own=false,seenFrames=-1,idle=0;
+function ok(){return !document.hidden&&!covered&&!yielded;}
+window.gafMusicOK=ok;
+function hush(){if(!audio.paused){own=true;audio.pause();}}
+function shown(){yielded=false;covered=false;idle=0;if(ok()&&audio.paused)playSynced();}
+audio.addEventListener("pause",function(){if(own){own=false;return;}if(audio.ended||!audio.paused)return;yielded=true;});
+audio.addEventListener("playing",function(){own=false;yielded=false;});
+function drawn(){try{return typeof frames==="number"?frames:-1;}catch(e){return -1;}}
+setInterval(function(){var f=drawn();if(f<0)return;
+  if(f!==seenFrames){seenFrames=f;idle=0;if(covered&&!document.hidden)shown();}
+  else if(++idle>=2&&!covered){covered=true;hush();}},2000);
+function go(){if(!ok())return;lastMove=Date.now(); /* a pause is not a stall */
+  var p=audio.play();if(p&&p.catch)p.catch(function(){});}
 /* A song that stalls or fails on this TV is skipped for the rest of its slot: the next song plays from its start
    until the shared clock reaches the next song, then the TVs line up again (Rj, Dec 20: music went silent on one song). */
 function playFiller(i,from){var k=(from+1)%CAROLS.length,g=0;while(bad[CAROLS[k]]&&g++<CAROLS.length)k=(k+1)%CAROLS.length;
   filler=i;ix=k;cur=CAROLS[k];seekTo=-1;setRate(1);audio.volume=Math.min(1,BASE_VOL*(CAROL_GAIN[k]||1));audio.src=CAROLS[k];lastMove=Date.now();lastT=-1;go();}
-function playSynced(){if(window.gafMusicHold)return; /* Auld Lang Syne has the player at New Year (christmas-main-street-nye.js) */
+function playSynced(){if(!ok()||window.gafMusicHold)return; /* Auld Lang Syne has the player at New Year (christmas-main-street-nye.js) */
   var x=spot(now());
   if(bad[CAROLS[x.i]]){if(filler===x.i&&!audio.paused)return;playFiller(x.i,x.i);return;}
   filler=-1;
@@ -67,7 +82,7 @@ audio.addEventListener("loadedmetadata",function(){if(seekTo>=0){var x=spot(now(
 audio.addEventListener("ended",function(){if(filler>=0&&spot(now()).i===filler){playFiller(filler,ix);return;}playSynced();});
 audio.addEventListener("error",function(){if(window.gafMusicHold)return;if(cur)bad[cur]=1;setTimeout(playSynced,1000);});
 audio.addEventListener("timeupdate",function(){if(audio.currentTime!==lastT){lastT=audio.currentTime;lastMove=Date.now();}});
-function resync(){if(window.gafMusicHold)return;var t0=Date.now();
+function resync(){if(!ok()||window.gafMusicHold)return;var t0=Date.now();
   /* stuck: not moving for 15 s while it should be playing */
   if(!audio.paused&&t0-lastMove>15000){if(cur)bad[cur]=1;lastMove=t0;playSynced();return;}
   if(audio.paused){playSynced();return;}
@@ -79,8 +94,9 @@ function resync(){if(window.gafMusicHold)return;var t0=Date.now();
   if(Math.abs(d)>3&&t-lastSeek>60000){lastSeek=t;setRate(1);try{audio.currentTime=x.at+.05;}catch(e){}return;}
   if(Math.abs(d)<.08){setRate(1);return;}setRate(1+Math.max(-.03,Math.min(.03,d/12)));}
 setInterval(resync,5000);
-function unlock(){if(audio.paused)playSynced();}
+function unlock(){yielded=false;if(audio.paused)playSynced();}
 ["click","keydown","touchstart"].forEach(function(e){window.addEventListener(e,unlock,true);});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)resync();});
+document.addEventListener("visibilitychange",function(){if(document.hidden)hush();else shown();});
+window.addEventListener("focus",shown);window.addEventListener("pageshow",shown);
 setTimeout(playSynced,1500);
 })();

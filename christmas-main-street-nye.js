@@ -2,11 +2,13 @@
    Everything runs from the shared clock in Eastern time, so every TV is in step. TV view only. Any other day this file does nothing.
    Dec 31, 6 PM: a lit gold ball sits on the theater tower, the marquee trades the film title for "NEW YEAR'S EVE" now and then, and the
      top line counts down to midnight.
-   11 PM: the street holds on the 1950s and the Bijou until 1 AM, so no decade change lands on midnight. The marquee counts minutes and seconds.
+   11 PM: the street walks through all 11 decades in order, about five minutes each, with the minutes and seconds on every marquee
+     (Rj, Dec 25: "It needs to be on all decades"). It reaches the 2000s at 11:53:40 and stays there through midnight.
    11:55 PM: the view tilts up to the sky and the ball climbs its pole.
    11:59 PM: the ball drops for one minute with big gold numbers beside it.
-   Midnight: fireworks behind the rooftops for 10 minutes, confetti, the new year in the sky and Auld Lang Syne. At 12:10 the view comes back
-     down to a street littered with confetti. All gone at 2 AM.
+   Midnight: fireworks behind the rooftops for 10 minutes, confetti, the new year in the sky and Auld Lang Syne, while the street rewinds
+     from the 2000s to the 1900s, just under a minute each. At 12:10 the view comes back down to a street littered with confetti, and at
+     12:11 the usual decade schedule takes over again. All gone at 2 AM.
    Test on a computer: add #nye=90 to the address to start 90 seconds before midnight (#nye=-30 is 30 seconds after), with &year=1920 to pick a
      decade. #nye=off turns the show off.
    The pictures are drawn on canvases on purpose: the TV browser darkens light CSS colors but leaves pictures alone. */
@@ -73,10 +75,11 @@ function setup(){
  U.marq=cv('marq',660,380,220,50,2,2);U.marq.style.opacity='0';
  U.lit=cv('litter',0,640,W,301,.8,1);U.lit.style.display='none';
  U.cf=cv('cf',0,-C,W,H,.6,2400);U.cf.style.display='none';
+ for(var y in ERA)patchImg(y);
  var s=document.createElement('span');s.id='nye-line';var ck=document.getElementById('clock');plaque.insertBefore(s,ck);U.line=s;
 }
 function teardown(){
- if(!U)return;var u=U;U=null;
+ if(!U)return;dropVeil();var u=U;U=null;
  u.cam.parentNode.insertBefore(ds,u.cam);u.cam.parentNode.removeChild(u.cam);ds.style.overflow='';
  ['sky','fw','flash','pole','box','num','marq','lit','cf','line'].forEach(function(k){var e=u[k];if(e&&e.parentNode)e.parentNode.removeChild(e)});
 }
@@ -116,10 +119,11 @@ function drawSky(y){
 
 /* ---------- the marquee ---------- */
 var PATCH={},FONT="'sans-serif-condensed','Arial Narrow','Roboto Condensed',Arial,sans-serif";
+function patchImg(y){if(!ERA[y].p)return null;var im=PATCH[y];if(!im){im=PATCH[y]=new Image();im.onload=function(){im.ok=1;if(U&&+y===year){U.mk='';sec()}};im.src='data:image/webp;base64,'+ERA[y].p}return im}
 function marqueeRect(y){return ERA[y].m||[660,326,226,128]}
 function drawMarquee(y,txt){
  var key=y+'|'+txt;if(U.mk===key)return;var c=U.marq,m=marqueeRect(y),k=c.getContext('2d'),im=PATCH[y];
- if(ERA[y].p){if(!im){im=PATCH[y]=new Image();im.onload=function(){im.ok=1;if(U){U.mk='';sec()}};im.src='data:image/webp;base64,'+ERA[y].p}if(!im.ok)return}
+ if(ERA[y].p){im=patchImg(y);if(!im.ok)return}
  U.mk=key;c.width=m[2]*2;c.height=m[3]*2;c.style.left=m[0]+'px';c.style.top=m[1]+'px';c.style.width=m[2]+'px';c.style.height=m[3]+'px';
  var w=c.width,h=c.height;
  if(im)k.drawImage(im,0,0,w,h);
@@ -159,13 +163,48 @@ function drawLitter(p){var n=Math.round(560*p);if(U.ln===n)return;U.ln=n;var c=U
  for(var i=0;i<n;i++){var y=q(),x=q()*W,z=20+y*y*270+q()*12,sz=5+z/301*8,a=q()*3.14,f=.3+.3*q(),ci=(q()*7)|0;k.save();k.translate(x,z);k.scale(1,.55);k.rotate(a);k.globalAlpha=.95;k.fillStyle=COL[ci];k.fillRect(-sz/2,-sz*f/2,sz,sz*f);k.restore()}}
 
 /* ---------- every second ---------- */
-var pinned=false;
+/* the walk through the decades. Seconds from midnight; every change falls on a whole second of the shared clock, so the TVs change together */
+var STEP=322,BACK=54,LAST=660,ALL=YEARS.slice().sort(function(a,b){return a-b}),NY=ALL.length;
+function natural(ms){return YEARS[Math.floor(ms/interval)%YEARS.length]}
+function walkAt(s){ /* the decade for that second, or 0 for the usual schedule */
+ if(!(s>=-3600&&s<LAST))return 0;
+ if(s<60)return ALL[Math.max(0,Math.min(NY-1,Math.floor((s+3600)/STEP)))];
+ return ALL[Math.max(0,NY-2-Math.floor((s-60)/BACK))]}
+function nextTurn(s){ /* when the next change comes, and to what */
+ var at;if(s<-3600)at=-3600;else if(s<-3600+STEP*(NY-1))at=-3600+STEP*(Math.floor((s+3600)/STEP)+1);else if(s<60)at=60;
+ else if(s<60+BACK*(NY-2))at=60+BACK*(Math.floor((s-60)/BACK)+1);else if(s<LAST)at=LAST;else return null;
+ return{at:at,y:walkAt(at)||natural(midOf(T())+at*1000)}}
+/* the next decade is fetched and unpacked ahead of its turn, one picture at a time, so the change itself costs one frame */
+var PRE={},media0=prepareMedia,image0=image;
+prepareMedia=function(y){return PRE[y]?PRE[y].media:media0(y)};
+image=function(y,name,m){var q=PRE[y]&&PRE[y].imgs[name];return q?Promise.resolve([name,q]):image0(y,name,m)};
+function preload(y){if(PRE[y]||y===year||loadingYear===y)return;var q=PRE[y]={imgs:{},done:false};q.media=media0(y);
+ q.media.then(function(m){var names=['night','day'].concat(ERAS[y].assets.filter(function(n){return n!=='day'&&n!=='night'})),i=0;
+  (function go(){if(i>=names.length||PRE[y]!==q){q.done=true;return}var n=names[i++];
+   image0(y,n,m).then(function(a){var im=a[1];return(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){q.imgs[n]=im})}).catch(function(){}).then(function(){setTimeout(go,60)})})()
+ }).catch(function(){if(PRE[y]===q)delete PRE[y]})}
+/* the old street stays on top for a moment and fades, so the change is a dissolve and never a blank */
+var veil=null;
+function dropVeil(){if(veil&&veil.parentNode)veil.parentNode.removeChild(veil);veil=null}
+function makeVeil(){if(veil||!U)return;var v=veil=document.createElement('img');v.className='plate';v.id='nye-veil';v.alt='';v._y=year;v.style.transition='opacity 1.3s ease';v.src=dn.src;
+ (v.decode?v.decode():Promise.resolve()).catch(function(){}).then(function(){if(veil===v&&U&&v._y===year)ds.insertBefore(v,dn.nextSibling);else if(veil===v)veil=null})}
+var build0=domBuild;domBuild=function(){build0.apply(this,arguments);delete PRE[year];
+ if(!U)return;
+ try{if(U.era&&U.era!==year)sec();var v=veil;if(v&&v._y!==year){if(!v.parentNode){dropVeil();return}setTimeout(function(){v.style.opacity='0'},250);setTimeout(function(){if(veil===v)dropVeil();else if(v.parentNode)v.parentNode.removeChild(v)},1800)}}catch(e){console.error('nye build',e)}};
+var pinned='';
+function walk(r){
+ var s=Math.floor(r/1000+.02),y=DEAD||r!==r?0:walkAt(s);
+ if(y&&(requested==='auto'||pinned&&requested===pinned)){pinned=requested=String(y)}
+ else if(!y&&pinned){if(requested===pinned)requested='auto';pinned=''}
+ if(DEAD||r!==r||!(requested==='auto'||pinned)||s<-3600-90||s>=LAST)return;
+ var n=nextTurn(s);if(!n||n.y===year)return;var left=n.at-s,lead=n.at===60?300:n.at>60?44:60;
+ if(left<=lead&&year&&(!y||y===year))preload(n.y);
+ if(left<=6&&left>0&&(!y||y===year))makeVeil()}
 function cls(e,c,on){if(e.classList.contains(c)!==on)e.classList.toggle(c,on)}
 function show(e,on){var d=on?'':'none';if(e.style.display!==d)e.style.display=d}
 function sec(){
  var r=rel(),on=within(r,-6*HR,2*HR);
- /* hold the 1950s, home of the Bijou, from 11 PM to 1 AM */
- var hold=within(r,-HR,HR);if(hold&&!pinned&&requested==='auto'){requested='1955';pinned=true}else if(!hold&&pinned){pinned=false;if(requested==='1955')requested='auto'}
+ walk(r);
  music(r);
  if(!on){if(U)teardown();return}
  if(!ready||!year||!ERA[year])return;
@@ -256,17 +295,18 @@ function music(r){
  var a=au();if(!a||!window.gafMusicSync)return;
  if(within(r,-2*MIN,0)&&!pre&&!failed){try{pre=new Audio();pre.preload='auto';pre.src=ALS}catch(e){}} /* fetch it ahead of time */
  var on=within(r,0,LEN*1000)&&!failed;
- if(on&&!mine){mine=true;window.gafMusicHold=true;want=r/1000;try{a.playbackRate=1}catch(e){}a.volume=.4*.3;a.src=ALS;play()}
- else if(on&&mine){if(a.paused&&!a.ended)play();else if(a.readyState>=2&&Math.abs(r/1000-a.currentTime)>1.5&&!a.ended){try{a.currentTime=r/1000}catch(e){}}}
+ if(on&&!mine&&canPlay()){mine=true;window.gafMusicHold=true;want=r/1000;try{a.playbackRate=1}catch(e){}a.volume=.4*.3;a.src=ALS;play()}
+ else if(on&&mine){if(!canPlay())return;if(a.paused&&!a.ended)play();else if(a.readyState>=2&&Math.abs(r/1000-a.currentTime)>1.5&&!a.ended){try{a.currentTime=r/1000}catch(e){}}}
  else if(!on&&mine)release();
  if(r>10e3&&pre)pre=null}
-function play(){var a=au(),q=a.play();if(q&&q.catch)q.catch(function(){})}
+function canPlay(){return !document.hidden&&(!window.gafMusicOK||window.gafMusicOK())} /* never over another app */
+function play(){if(!canPlay())return;var a=au(),q=a.play();if(q&&q.catch)q.catch(function(){})}
 function release(){mine=false;window.gafMusicHold=false;window.gafMusicSync()}
 if(au()){au().addEventListener('loadedmetadata',function(){if(mine&&want>=0){want=-1;var r=rel()/1000;if(r>.6)try{au().currentTime=r}catch(e){}}});
  au().addEventListener('error',function(){if(mine){failed=true;release()}});
  ['click','keydown','touchstart'].forEach(function(e){window.addEventListener(e,function(){if(mine&&au().paused)play()},true)})}
 
-window.addEventListener('hashchange',function(){if(!/nye=/i.test(location.hash))return;readHash();if(U)teardown();if(mine)release();failed=false;sec()});
-window.mainStreetNye={rel:rel,state:function(){return{sec:rel()/1000,year:year,up:U&&U.up,quality:qual,drawMs:cost,frameMs:slow,song:mine}},jump:function(s){location.hash='nye='+s}};
+window.addEventListener('hashchange',function(){if(!/nye=/i.test(location.hash))return;readHash();PRE={};if(U)teardown();if(mine)release();failed=false;sec()});
+window.mainStreetNye={rel:rel,state:function(){return{sec:rel()/1000,year:year,walk:walkAt(Math.floor(rel()/1000)),next:nextTurn(Math.floor(rel()/1000)),ready:Object.keys(PRE).map(function(k){return k+(PRE[k].done?' ready':' loading')}),veil:!!veil,up:U&&U.up,quality:qual,drawMs:cost,frameMs:slow,song:mine}},jump:function(s){location.hash='nye='+s}};
 tick();
 })();
