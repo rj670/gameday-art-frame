@@ -60,7 +60,7 @@ function helloAt(u,n){var e=n-u;return u<2?u:u<6?2+u%2:u<18?u-2:e<=2?e-1:e<=5?2+
 var FSTEP=9,STOP=590,LEG=[[73,'walk',-67,1],[104,'ball',STOP,1],[78,'walk',STOP,1],[72,'wave',1292,1],[92,'walk',1292,1],[12,''],[157,'walk',1743,-1],[84,'wave',330,-1],[110,'walk',330,-1],[8,'']],FC=LEG.reduce(function(a,b){return a+b[0]},0);
 /* the snowball itself once it leaves the mitten, where it bursts, and the cotton that is shaken off */
 function tuft(s,z){var d=div(ds,z),p=pair(d,'flakes',0,0,s,s,s*M.flakes);box(d,0,0,s,s);d.style.display='none';return{d:d,p:p,s:s}}
-var flying=div(ds,47),drop=[],ARC={15:[162,560],16:[170,562],17:[172,564],18:[297,528],19:[352,498],20:[407,516],21:[440,566]};box(flying,0,0,34,34);pic(flying,'ball9',34,34);SOFT.push(flying);
+var flying=div(ds,47),drop=[],ARC={15:[170,581],16:[177,583],17:[179,585],18:[290,540],19:[349,503],20:[407,516],21:[440,566]};box(flying,0,0,34,34);pic(flying,'ball9',34,34);SOFT.push(flying);
 for(var i=0;i<24;i++){var ds2=tuft(12+rnd(i,51)*19,i%4?47:42);both(ds2.p,'backgroundPosition',(-(i%6)*ds2.s)+'px 0');ds2.burst=i<15;ds2.x=430+rnd(i,52)*75;ds2.y=560+rnd(i,53)*60;ds2.t=ds2.burst?21:25+Math.floor(rnd(i,54)*4);ds2.a=rnd(i,55)*6.28;ds2.r=6+rnd(i,56)*11;drop.push(ds2)}
 function snowball(f){var c=ARC[f];set(flying,'display',c?'block':'none');if(c)set(flying,'transform','translate('+(c[0]-17)+'px,'+(c[1]-17)+'px) rotate('+f*70+'deg)'+(f===21?' scale(.8)':''));
  drop.forEach(function(q,i){var u=f-q.t,on=f>=0&&u>=0,x,y;
