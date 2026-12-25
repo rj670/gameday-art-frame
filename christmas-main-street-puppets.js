@@ -51,13 +51,28 @@ function show(a,k,x,f,dir){var m=a.m,q=Math.floor(f/m.per),i=f%m.per;set(a.b,'di
 /* there and back over frames a..b, for laughing and waving on */
 function sway(u,a,b){var n=b-a,v=mod(u,2*n);return a+(v<n?v:2*n-v)}
 /* Santa joins them for the walk back, last in line, and waves and laughs with them at the stop */
-function solo(name,z){var m=M[name],w=m.w*FS,h=m.h*FS,b=actor(z),sh,d;box(b,0,0,w,h);sh=div(b);box(sh,m.ax*FS-78,m.ay*FS-12,156,20);pic(sh,'shadow',156,20);d=div(b);box(d,0,0,w,h);d.style.transformOrigin=(m.ax/m.w*100).toFixed(1)+'% 97%';pic(d,name,w*m.c,h*m.rows);SOFT.push(d);return{b:b,d:d,m:m,w:w,h:h}}
+function solo(name,z){var m=M[name],w=m.w*FS,h=m.h*FS,b=actor(z),sh,d;box(b,0,0,w,h);sh=div(b);box(sh,m.ax*FS-78,m.ay*FS-12,156,20);pic(sh,'shadow',156,20);d=div(b);box(d,0,0,w,h);d.style.transformOrigin=(m.ax/m.w*100).toFixed(1)+'% 97%';pic(d,name,w*m.c,h*m.rows);SOFT.push(d);return{b:b,d:d,sh:sh,m:m,w:w,h:h}}
 var SANTA=solo('santa',44),HELLO=solo('hello',44),SBACK=GAP*483/165+172;
 function putSolo(a,k,x,f,dir){var m=a.m,on=x>-a.w&&x<SW+a.w;set(a.b,'display',on?'block':'none');if(!on)return;
  set(a.b,'transform','translate('+(x-m.ax*FS+(rnd(k,11)-.5)*1.2).toFixed(1)+'px,'+(FY-m.ay*FS).toFixed(1)+'px)');set(a.d,'transform','translateY('+((rnd(k,12)-.5)*.9).toFixed(1)+'px) scaleX('+dir+') rotate('+((rnd(k,13)-.5)*1.2).toFixed(2)+'deg)');
  set(a.d,'backgroundPosition',(-(f%m.c)*a.w).toFixed(2)+'px '+(-Math.floor(f/m.c)*a.h).toFixed(2)+'px')}
 function helloAt(u,n){var e=n-u;return u<2?u:u<6?2+u%2:u<18?u-2:e<=2?e-1:e<=5?2+u%2:e===6?4:e===7?5:sway(u-18+16,16,23)}
-var FSTEP=9,STOP=590,LEG=[[73,'walk',-67,1],[104,'ball',STOP,1],[78,'walk',STOP,1],[72,'wave',1292,1],[92,'walk',1292,1],[12,''],[157,'walk',1743,-1],[84,'wave',330,-1],[110,'walk',330,-1],[8,'']],FC=LEG.reduce(function(a,b){return a+b[0]},0);
+/* Santa's own team, our own puppets: a very big sleepy one in front with fairy lights caught in the antlers, who never
+   notices them; a short cheerful one who carries the parcels and hops; and a lanky one in earmuffs who looks at everything.
+   Their pictures face left, the way they walk. */
+function deer(name,back,slow,sw){var a=solo(name+'-walk',44),b=solo(name+'-rest',44),o={walk:a,rest:b,back:SBACK+back,slow:slow,seed:sw};
+ [a,b].forEach(function(q){var sh=q.sh;box(sh,q.m.ax*FS-sw/2,q.m.ay*FS-13,sw,20);sh.style.backgroundSize=sw+'px 20px';
+  if(q.m.b){q.g=[];for(var i=0;i<15;i++){var g=['red','gold','green','blue'].map(function(c){var d=div(q.d);box(d,-15,-15,30,30);pic(d,'glow-'+c,30,30);d.style.display='none';return d});q.g.push(g)}}});return o}
+var TEAM=[deer('big',236,.5,215),deer('stout',462,1,150),deer('lanky',664,.7,160)];
+function putDeer(a,o,k,x,f){var m=a.m,on=x>-a.w&&x<SW+a.w;set(a.b,'display',on?'block':'none');if(!on)return;
+ set(a.b,'transform','translate('+(x-m.ax*FS+(rnd(k,o.seed)-.5)*1.2).toFixed(1)+'px,'+(FY-m.ay*FS).toFixed(1)+'px)');set(a.d,'transform','translateY('+((rnd(k,o.seed+1)-.5)*.9).toFixed(1)+'px) rotate('+((rnd(k,o.seed+2)-.5)*.9).toFixed(2)+'deg)');
+ set(a.d,'backgroundPosition',(-(f%m.c)*a.w).toFixed(2)+'px '+(-Math.floor(f/m.c)*a.h).toFixed(2)+'px');
+ if(a.g){var B=m.b[f],blink=(k>>2)&1;a.g.forEach(function(g,i){var q=B[i];g.forEach(function(d,c){var lit=q&&q[0]===c&&((c===0||c===3)?blink:!blink);set(d,'display',lit?'block':'none');if(lit)set(d,'transform','translate('+(q[1]*FS).toFixed(0)+'px,'+(q[2]*FS).toFixed(0)+'px)')})})}}
+/* at the stop: a long slow yawn, happy little hops, and a good look round */
+var REST=[function(u,n){return u<12?u>>3:u<32?1+(u-12>>1):u<36?11:n-u<=3?0:sway((u-36)>>2,12,15)},function(u,n){return u<6||n-u<=2?0:1+(u-6)%15},function(u,n){return n-u<=2?0:sway(u>>1,0,15)}];
+function team(k,act,u,n,x){TEAM.forEach(function(o,i){var w=act==='walk';if(!act){set(o.walk.b,'display','none');set(o.rest.b,'display','none');return}
+ set((w?o.rest:o.walk).b,'display','none');putDeer(w?o.walk:o.rest,o,k,x+o.back,w?Math.floor(mod(k*o.slow,o.walk.m.n)):REST[i](u,n))})}
+var FSTEP=9,STOP=590,LEG=[[73,'walk',-67,1],[104,'ball',STOP,1],[78,'walk',STOP,1],[72,'wave',1292,1],[92,'walk',1292,1],[12,''],[157,'walk',1743,-1],[84,'wave',330,-1],[185,'walk',330,-1],[8,'']],FC=LEG.reduce(function(a,b){return a+b[0]},0);
 /* the snowball itself once it leaves the mitten, where it bursts, and the cotton that is shaken off */
 function tuft(s,z){var d=div(ds,z),p=pair(d,'flakes',0,0,s,s,s*M.flakes);box(d,0,0,s,s);d.style.display='none';return{d:d,p:p,s:s}}
 var flying=div(ds,47),drop=[],ARC={15:[170,581],16:[177,583],17:[179,585],18:[290,540],19:[349,503],20:[407,516],21:[440,566]};box(flying,0,0,34,34);pic(flying,'ball9',34,34);SOFT.push(flying);
@@ -76,7 +91,7 @@ function family(k){
  if(act==='wave')show(WAVE,k,x,u<32?u:sway(u-31+5,26,31),dir);else set(WAVE.b,'display','none');
  if(act==='walk'&&dir<0)putSolo(SANTA,k,x+SBACK,mod(k,SANTA.m.n),dir);else set(SANTA.b,'display','none');
  if(act==='wave'&&dir<0)putSolo(HELLO,k,x+SBACK,helloAt(u,L[0]),dir);else set(HELLO.b,'display','none');
- snowball(act==='ball'?u:-1)}
+ team(k,dir<0?act:'',u,L[0],x);snowball(act==='ball'?u:-1)}
 /* the other townspeople: one of each, never two alike on the street */
 var FOLK=[[puppet('gent',.96,738,38),7,1,3100,300],[puppet('lady',.96,734,34),7.2,-1,2900,1500],[puppet('boy',.96,748,48),8,1,3700,2050],[puppet('mail',.96,740,40),7.4,-1,3300,2500]];
 function folk(k){FOLK.forEach(function(q){var L=q[3],d=mod(k*q[1]+q[4],L)-160;pose(q[0],k,q[2]>0?d:SW-d,k,q[2],0,0)})}

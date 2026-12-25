@@ -16,7 +16,7 @@ function drop(){on=false;ds.classList.remove('puppets');if(!fr)return;try{fr.con
 function check(){try{
  var want=ready&&year===1965&&targetYear(sharedNow())===1965&&!party();
  if(!want){if(fr)drop();return}
- if(!fr){if(Date.now()<sleepUntil)return;fr=document.createElement('iframe');fr.id='puppet-frame';fr.setAttribute('scrolling','no');fr.setAttribute('aria-hidden','true');fr.src='christmas-main-street-puppets.html?embed&v=3';born=Date.now();ds.appendChild(fr);return}
+ if(!fr){if(Date.now()<sleepUntil)return;fr=document.createElement('iframe');fr.id='puppet-frame';fr.setAttribute('scrolling','no');fr.setAttribute('aria-hidden','true');fr.src='christmas-main-street-puppets.html?embed&v=4';born=Date.now();ds.appendChild(fr);return}
  if(!on){var p=null;try{p=fr.contentWindow.puppetStreet}catch(e){}
   if(p&&p.ready){p.now();on=true;ds.classList.add('puppets')}
   else if(Date.now()-born>90000){drop();sleepUntil=Date.now()+10*60000}}
