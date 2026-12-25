@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Christmas on Main Street: the puppet show</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#15110f}body{font-family:Georgia,serif;color:#fff}
+#dom-stage{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:center;transform:translate(-50%,-50%);overflow:hidden;pointer-events:none}
+#dom-stage div,#dom-stage img{position:absolute;left:0;top:0}
+.plate{width:1672px;height:941px}.pic{background-repeat:no-repeat}
+#plaque{position:absolute;top:0;left:0;right:0;padding:12px 2.4% 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;color:#fff6df;text-shadow:0 2px 8px #08090a;font-size:clamp(11px,1.08vw,20px);background:linear-gradient(rgba(10,13,18,.87),transparent)}#plaque .label{font-weight:bold;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}#clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+#status{position:absolute;left:0;right:0;top:46%;text-align:center;color:#dfcba6;font-size:18px;letter-spacing:.06em}
+.embed #plaque,.embed #status{display:none!important}.embed #dom-stage{left:0;top:0;transform:none}</style></head><body class="tv-dom"><div id="dom-stage" aria-label="Main Street as a handmade puppet set"></div><div id="status">Setting the stage…</div><div id="plaque"><span id="era-label" class="label">Christmas on Main Street · 1960s</span><time id="clock"></time></div>
+<script src="christmas-main-street-puppets-art1.js?v=1"></script><script src="christmas-main-street-puppets-art2.js?v=1"></script><script src="christmas-main-street-puppets-art3.js?v=1"></script><script src="christmas-main-street-puppets.js?v=1"></script>
+<script>/* inside the street's own page (?embed) that page already has the music, the top line and the ticker */
+if(/[?&]embed/.test(location.search)&&parent!==window){document.body.className='embed'}else document.write('<script src="christmas-main-street-music.js?v=4"><\/script><script src="christmas-main-street-fit.js?v=7"><\/script><script src="ticker.js?v=3"><\/script>')</script></body></html>
