@@ -25,7 +25,7 @@ if(document.getElementById('stage'))return;
 var css=document.createElement('style');
 css.textContent=':root{--u:min(1vw,1.7778vh);--f:0px}'+
   '#stage{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;pointer-events:none}'+
-  '#stage .ticker{bottom:0;left:0;right:0;--u:min(2vw,3.5556vh)}'+ /* Rj, Dec 25 2026: "The ticker needs to be bigger": 2x */
+  '#stage .ticker{bottom:0;left:0;right:0;--u:min(2vw,3.5556vh);background:linear-gradient(to bottom,rgba(34,25,16,.9),rgba(22,16,10,.94))}'+ /* Rj, Dec 25 2026: "Put ticker in front": near-solid strip so walkers don't show through the words */ /* Rj, Dec 25 2026: "The ticker needs to be bigger": 2x */
   '#plaque .ticker{display:none!important}'+
   '#plaque{top:0!important;bottom:auto!important;background:linear-gradient(rgba(10,13,18,.87),transparent)!important}';
 document.head.appendChild(css);
